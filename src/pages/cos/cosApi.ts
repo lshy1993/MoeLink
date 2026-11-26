@@ -1,6 +1,6 @@
-import axios, { type AxiosRequestConfig } from 'axios'
-import { GetApi, GetToken, IsLocalAccess } from '@/utils'
-import { refreshAccessToken } from '@/utils/auth'
+import axios from 'axios'
+import { GetApi, IsLocalAccess } from '@/utils'
+import { adminRequest } from '@/utils/adminRequest'
 
 export interface Prefecture {
   ja: string
@@ -98,26 +98,6 @@ export function feedBase(): string {
 
 export function feedPath(slug: string): string {
   return slug ? `/calendar/${slug}.ics` : '/calendar.ics'
-}
-
-async function adminRequest<T>(
-  config: AxiosRequestConfig,
-  retried = false,
-): Promise<T> {
-  try {
-    const res = await axios.request<T>({
-      ...config,
-      headers: { ...config.headers, Authorization: `Bearer ${GetToken()}` },
-    })
-    return res.data
-  } catch (err) {
-    // access token 很短命：先用会话 Cookie 续期，再重试一次
-    if (!retried && axios.isAxiosError(err) && err.response?.status === 401) {
-      if ((await refreshAccessToken()) === 'ok')
-        return adminRequest<T>(config, true)
-    }
-    throw err
-  }
 }
 
 export function errorMessage(err: unknown): string {

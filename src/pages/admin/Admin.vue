@@ -18,6 +18,9 @@
         <router-link to="/admin/cos" class="adminLink" :class="{ active: $route.path.indexOf('/admin/cos') === 0 }">
           <span>🎭 {{ $t('adminLayout.menu.cos') }}</span>
         </router-link>
+        <router-link to="/admin/home" class="adminLink" :class="{ active: $route.path.indexOf('/admin/home') === 0 }">
+          <span>🧱 {{ $t('adminLayout.menu.home') }}</span>
+        </router-link>
         <router-link to="/admin/moecoin" class="adminLink" :class="{ active: $route.path.indexOf('/admin/moecoin') === 0 }">
           <span>🪙 {{ $t('adminLayout.menu.moecoin') }}</span>
         </router-link>

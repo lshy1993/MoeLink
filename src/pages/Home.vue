@@ -10,77 +10,45 @@
       </div>
     </section>
 
-    <section class="sectionGrid">
-      <!-- 讨论区 -->
-      <router-link class="card cardWide" to="/threads">
-        <div class="cardHead"><span class="icon">💬</span><h2>{{ $t('nav.forum') }}</h2></div>
-        <p>{{ $t('home.forumDesc') }}</p>
-        <div class="cardTag">{{ $t('home.comingSoon') }}</div>
-      </router-link>
+    <!-- 区块的显示顺序与启用状态由后台（/admin/home）决定 -->
+    <section v-if="cards.length" class="sectionGrid">
+      <template v-for="b in cards" :key="b.key">
+        <!-- 博客：显示最新文章 -->
+        <router-link v-if="b.special === 'blog'" class="card cardWide" :to="b.to">
+          <div class="cardHead"><span class="icon">{{ b.icon }}</span><h2>{{ $t(b.titleKey) }}</h2></div>
+          <template v-if="posts.length">
+            <ul class="postLine">
+              <li v-for="p in posts" :key="p.id">
+                <router-link :to="'/blog/' + p.id">{{ p.title }}</router-link>
+                <span class="postDate">{{ formatDate(p.published_at) }}</span>
+              </li>
+            </ul>
+            <span class="cardTag">{{ $t('home.blogEnter') }}</span>
+          </template>
+          <template v-else>
+            <p>{{ $t('home.blogDesc') }}</p>
+            <span class="cardTag">{{ $t('home.blogFirstPost') }}</span>
+          </template>
+        </router-link>
 
-      <!-- 博客 -->
-      <router-link class="card cardWide" to="/blog">
-        <div class="cardHead"><span class="icon">📝</span><h2>{{ $t('nav.blog') }}</h2></div>
-        <template v-if="posts.length">
-          <ul class="postLine">
-            <li v-for="p in posts" :key="p.id">
-              <router-link :to="'/blog/' + p.id">{{ p.title }}</router-link>
-              <span class="postDate">{{ formatDate(p.published_at) }}</span>
-            </li>
-          </ul>
-          <span class="cardTag">{{ $t('home.blogEnter') }}</span>
-        </template>
-        <template v-else>
-          <p>{{ $t('home.blogDesc') }}</p>
-          <span class="cardTag">{{ $t('home.blogFirstPost') }}</span>
-        </template>
-      </router-link>
+        <!-- 外链：原神问答 -->
+        <a v-else-if="b.external" class="card" :href="quizUrl" target="_blank" rel="noopener">
+          <div class="cardHead"><span class="icon">{{ b.icon }}</span><h2>{{ $t(b.titleKey) }}</h2></div>
+          <p>{{ $t(b.descKey) }}</p>
+          <div class="cardTag">{{ $t(b.tagKey) }}</div>
+        </a>
 
-      <!-- 萌购 -->
-      <router-link class="card" to="/shop">
-        <div class="cardHead"><span class="icon">🛒</span><h2>{{ $t('nav.shop') }}</h2></div>
-        <p>{{ $t('home.shopDesc') }}</p>
-        <div class="cardTag">{{ $t('home.enter') }}</div>
-      </router-link>
-
-      <!-- Cos 日程 -->
-      <router-link class="card" to="/cos">
-        <div class="cardHead"><span class="icon">🎭</span><h2>{{ $t('nav.cos') }}</h2></div>
-        <p>{{ $t('home.cosDesc') }}</p>
-        <div class="cardTag">{{ $t('home.enter') }}</div>
-      </router-link>
-
-      <!-- 模拟股市 -->
-      <router-link class="card" to="/stocks">
-        <div class="cardHead"><span class="icon">📈</span><h2>{{ $t('nav.stocks') }}</h2></div>
-        <p>{{ $t('home.stocksDesc') }}</p>
-        <div class="cardTag">{{ $t('home.enter') }}</div>
-      </router-link>
-
-      <!-- genshin quiz -->
-      <a class="card" :href="quizUrl" target="_blank" rel="noopener">
-        <div class="cardHead"><span class="icon">🎯</span><h2>{{ $t('nav.quiz') }}</h2></div>
-        <p>{{ $t('home.quizDesc') }}</p>
-        <div class="cardTag">{{ $t('home.tryNow') }}</div>
-      </a>
-
-      <!-- AlphaSoul -->
-      <router-link class="card" to="/alphasoul">
-        <div class="cardHead"><span class="icon">🀄</span><h2>AlphaSoul</h2></div>
-        <p>{{ $t('home.alphasoulDesc') }}</p>
-        <div class="cardTag">{{ $t('home.enter') }}</div>
-      </router-link>
+        <router-link v-else class="card" :class="{ cardWide: b.wide }" :to="b.to">
+          <div class="cardHead"><span class="icon">{{ b.icon }}</span><h2>{{ $t(b.titleKey) }}</h2></div>
+          <p>{{ $t(b.descKey) }}</p>
+          <div class="cardTag">{{ $t(b.tagKey) }}</div>
+        </router-link>
+      </template>
     </section>
 
-    <nav class="quickNav" :aria-label="$t('home.moreAria')">
-      <router-link class="quickLink" to="/links">
-        <span aria-hidden="true">🔗</span>{{ $t('nav.links') }}
-      </router-link>
-      <router-link class="quickLink" to="/miao">
-        <span aria-hidden="true">🏠</span>{{ $t('nav.cabin') }}
-      </router-link>
-      <router-link class="quickLink" to="/sudoku">
-        <span aria-hidden="true">🧩</span>{{ $t('nav.sudoku') }}
+    <nav v-if="quick.length" class="quickNav" :aria-label="$t('home.moreAria')">
+      <router-link v-for="b in quick" :key="b.key" class="quickLink" :to="b.to">
+        <span aria-hidden="true">{{ b.icon }}</span>{{ $t(b.titleKey) }}
       </router-link>
     </nav>
 
@@ -95,12 +63,14 @@
 import axios from 'axios'
 import { localeTag } from '@/i18n'
 import { GetApi, GetQuizUrl } from '@/utils'
+import { DEFAULT_LAYOUT, HOME_BLOCKS } from './home/blocks'
 
 export default {
   name: 'HomePage',
   data() {
     return {
       posts: [],
+      layout: DEFAULT_LAYOUT,
       stats: null,
       quizUrl: GetQuizUrl(),
       currentYear: new Date().getFullYear(),
@@ -109,6 +79,13 @@ export default {
     }
   },
   computed: {
+    // 只保留前端认识的区块；接口返回的未知 key 直接忽略
+    cards() {
+      return this.layout.map((b) => HOME_BLOCKS[b.key]).filter((b) => b?.section === 'card')
+    },
+    quick() {
+      return this.layout.map((b) => HOME_BLOCKS[b.key]).filter((b) => b?.section === 'quick')
+    },
     buildTimeLabel() {
       const d = new Date(this.buildTime)
       return Number.isNaN(d.getTime())
@@ -117,10 +94,20 @@ export default {
     },
   },
   mounted() {
+    this.loadLayout()
     this.loadBlog()
     this.loadStats()
   },
   methods: {
+    async loadLayout() {
+      try {
+        const res = await axios.get(GetApi('/home-layout'))
+        if (Array.isArray(res.data?.blocks)) this.layout = res.data.blocks
+      } catch (err) {
+        // 取不到布局时保持默认顺序，首页照常可用
+        console.log('首页布局加载失败', err)
+      }
+    },
     async loadBlog() {
       try {
         const res = await axios.get(GetApi('/blog/list'), {

@@ -1,0 +1,16 @@
+{
+  "title": "Home Blocks",
+  "desc": "Change the order of the home page cards and bottom shortcuts, or hide a block for now. Block text and links cannot be edited here.",
+  "cards": "Home cards",
+  "quick": "Bottom shortcuts",
+  "shown": "Shown",
+  "hidden": "Hidden",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "save": "Save",
+  "saved": "Saved",
+  "unsaved": "You have unsaved changes",
+  "reset": "Reset to default",
+  "resetConfirm": "Restore the default order and show all blocks?",
+  "resetDone": "Restored to default"
+}

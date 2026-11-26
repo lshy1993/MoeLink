@@ -202,6 +202,11 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('../pages/admin/ThreadsAdmin.vue'),
       },
       {
+        path: 'home',
+        name: 'admin-home-layout',
+        component: () => import('../pages/admin/HomeAdmin.vue'),
+      },
+      {
         path: 'cos',
         name: 'admin-cos',
         component: () => import('../pages/admin/CosAdmin.vue'),
