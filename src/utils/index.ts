@@ -328,6 +328,7 @@ export {
   GetApi,
   GetWebSocketUrl,
   GetQuizUrl,
+  IsLocalAccess,
   GetPostObject,
   GetGetObject,
   GetToken,

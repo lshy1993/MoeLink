@@ -15,6 +15,9 @@
         <router-link to="/admin/threads" class="adminLink" :class="{ active: $route.path.indexOf('/admin/threads') === 0 }">
           <span>💬 讨论区管理</span>
         </router-link>
+        <router-link to="/admin/cos" class="adminLink" :class="{ active: $route.path.indexOf('/admin/cos') === 0 }">
+          <span>🎭 Cos 抓取源</span>
+        </router-link>
         <router-link to="/admin/moecoin" class="adminLink" :class="{ active: $route.path.indexOf('/admin/moecoin') === 0 }">
           <span>🪙 MoeCoin 管理</span>
         </router-link>

@@ -15,6 +15,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('../pages/Home.vue'),
   },
   {
+    path: '/cos',
+    name: 'cos',
+    component: () => import('../pages/cos/CosEvents.vue'),
+  },
+  {
     path: '/blog',
     name: 'blog',
     component: () => import('../pages/blog/BlogList.vue'),
@@ -195,6 +200,11 @@ const routes: Array<RouteRecordRaw> = [
         path: 'threads',
         name: 'admin-threads',
         component: () => import('../pages/admin/ThreadsAdmin.vue'),
+      },
+      {
+        path: 'cos',
+        name: 'admin-cos',
+        component: () => import('../pages/admin/CosAdmin.vue'),
       },
       {
         path: 'moecoin',

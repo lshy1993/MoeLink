@@ -43,6 +43,13 @@
         <div class="cardTag">进入</div>
       </router-link>
 
+      <!-- Cos 日程 -->
+      <router-link class="card" to="/cos">
+        <div class="cardHead"><span class="icon">🎭</span><h2>Cos 日程</h2></div>
+        <p>日本 Cosplay 活动聚合，支持按地区检索与 .ics 日历订阅。</p>
+        <div class="cardTag">进入</div>
+      </router-link>
+
       <!-- 模拟股市 -->
       <router-link class="card" to="/stocks">
         <div class="cardHead"><span class="icon">📈</span><h2>模拟股市</h2></div>

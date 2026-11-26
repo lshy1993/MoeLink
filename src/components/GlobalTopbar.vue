@@ -182,6 +182,7 @@ export default {
         { to: '/blog', label: '博客' },
         { to: '/shop', label: '萌购' },
         { to: '/stocks', label: '模拟股市' },
+        { to: '/cos', label: 'Cos日程' },
         { to: '/sudoku', label: '数独世界' },
         { to: '/alphasoul', label: 'AlphaSoul' },
       ],

@@ -38,6 +38,12 @@ export default defineConfig(({ mode }) => {
       host: true,
       allowedHosts: ['moelink.site', 'www.moelink.site'],
       proxy: {
+        // cos-service 经网关的 /cos 前缀接入：/api/cos/* -> gateway /cos/*
+        '/api/cos': {
+          target: process.env.COS_GATEWAY_URL || 'http://localhost:8000',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, ''),
+        },
         '/api': {
           target: process.env.VITE_API_URL || 'http://localhost:8020',
           changeOrigin: true,
