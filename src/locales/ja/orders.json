@@ -1,0 +1,25 @@
+{
+  "login": {
+    "title": "先にログインしてください",
+    "hint": "ログインすると注文を確認できます",
+    "back": "萌購に戻る"
+  },
+  "title": "注文履歴",
+  "groupRecords": "グループ購入の履歴",
+  "item": "x{quantity} · {price}/点",
+  "contact": "メッセージ：{contact}",
+  "empty": "注文はまだありません。萌購をのぞいてみましょう",
+  "goShop": "萌購へ →",
+  "loadMore": "もっと見る",
+  "payStatus": {
+    "pending": "支払い待ち",
+    "paid": "支払い済み",
+    "refunded": "返金済み"
+  },
+  "fulfillStatus": {
+    "pending_ship": "発送待ち",
+    "shipped": "発送済み",
+    "done": "完了",
+    "cancelled": "キャンセル済み"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "tabs": {
+    "products": "🛍️ 商品管理",
+    "orders": "📦 订单管理",
+    "settings": "⚙️ 设置"
+  },
+  "stats": {
+    "products": "商品（{published} 上架）",
+    "orders": "订单总数",
+    "pendingShip": "待发货",
+    "revenueTotal": "累计收入",
+    "revenueToday": "今日收入"
+  },
+  "products": {
+    "title": "全部商品",
+    "new": "上架新商品",
+    "product": "商品",
+    "price": "价格",
+    "stock": "库存",
+    "unlimited": "不限",
+    "sold": "已售",
+    "status": "状态",
+    "actions": "操作",
+    "edit": "编辑",
+    "publish": "上架",
+    "archive": "下架",
+    "delete": "删除"
+  },
+  "productStatus": {
+    "published": "已上架",
+    "draft": "草稿",
+    "archived": "已下架"
+  },
+  "statusOptions": {
+    "draft": "草稿",
+    "published": "上架",
+    "archived": "下架"
+  },
+  "dialog": {
+    "editTitle": "编辑商品 #{id}",
+    "titlePlaceholder": "商品名称",
+    "emojiPlaceholder": "封面 emoji",
+    "pricePlaceholder": "价格 MoeCoin",
+    "stockPlaceholder": "库存(-1不限)",
+    "imagePlaceholder": "图片链接（可选，缺省用 emoji 封面）",
+    "detailLabel": "商品详情（Markdown）",
+    "contentPlaceholder": "# 商品介绍\n\n**材质**、尺寸、发货说明等",
+    "preview": "预览",
+    "previewEmpty": "输入 Markdown 即时预览",
+    "cancel": "取消",
+    "saveChanges": "保存修改",
+    "create": "创建商品"
+  },
+  "orders": {
+    "title": "订单列表",
+    "allStatuses": "全部状态",
+    "orderNo": "单号",
+    "buyer": "买家",
+    "product": "商品",
+    "amount": "金额",
+    "payment": "支付",
+    "fulfillment": "履约",
+    "createdAt": "下单时间",
+    "actions": "操作",
+    "ship": "发货",
+    "complete": "完成",
+    "refund": "退款"
+  },
+  "payment": {
+    "paid": "已支付",
+    "refunded": "已退款",
+    "pending": "待支付"
+  },
+  "fulfillment": {
+    "pending_ship": "待发货",
+    "shipped": "已发货",
+    "done": "已完成",
+    "cancelled": "已取消"
+  },
+  "settings": {
+    "title": "萌购设置",
+    "revenueUid": "销售收入入账账户 UID",
+    "hint": "所有商品销售收入（MoeCoin）将进入该账户钱包；退款时也从该账户扣回。",
+    "save": "保存设置"
+  },
+  "confirm": {
+    "deleteHeader": "删除商品",
+    "deleteMessage": "彻底删除「{title}」？历史订单仍会保留该商品快照。",
+    "refundHeader": "订单退款",
+    "refundMessage": "退款订单 {orderNo}（{amount} MoeCoin 将退回买家 UID {uid}，库存恢复）？",
+    "refundAccept": "确认退款"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "productsLoadFailed": "商品列表加载失败",
+    "ordersLoadFailed": "订单加载失败",
+    "productUpdated": "商品已更新",
+    "productCreated": "商品已创建",
+    "saveFailed": "保存失败",
+    "status": {
+      "published": "已上架",
+      "archived": "已下架"
+    },
+    "statusFailed": {
+      "published": "上架失败",
+      "archived": "下架失败"
+    },
+    "deleted": "已删除",
+    "deleteFailed": "删除失败",
+    "shipped": "已发货",
+    "shipFailed": "发货失败",
+    "actionFailed": "操作失败",
+    "orderCompleted": "订单已完成",
+    "refunded": "已退款",
+    "refundFailed": "退款失败",
+    "settingsSaved": "设置已保存"
+  }
+}

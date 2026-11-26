@@ -2,27 +2,27 @@
   <div class="blogAdminPage">
     <!-- 编辑器 -->
     <div v-if="form.id || (allowCreate && !createInModal)" class="editorCard">
-      <h2>{{ form.id ? '编辑' + heading + ' #' + form.id : '新建' + heading }}</h2>
+      <h2>{{ form.id ? $t('blogAdmin.editor.editTitle', { heading: headingOne, id: form.id }) : $t('blogAdmin.editor.newTitle', { heading: headingOne }) }}</h2>
       <div class="formRow">
-        <InputText v-model="form.title" placeholder="标题" maxlength="200" class="titleInput" />
+        <InputText v-model="form.title" :placeholder="$t('blogAdmin.editor.titlePlaceholder')" maxlength="200" class="titleInput" />
         <Select v-model="form.status" :options="statusOptions" optionLabel="label" optionValue="value"
           style="width: 120px" />
         <Select v-if="withCategory" v-model="form.category" :options="categoryOptions" optionLabel="label"
           optionValue="value" style="width: 100px" />
-        <Button label="保存" :disabled="!form.title || !form.content" @click="save" />
-        <Button v-if="form.id && allowCreate" label="新建" severity="secondary" outlined @click="startNew" />
+        <Button :label="$t('blogAdmin.editor.save')" :disabled="!form.title || !form.content" @click="save" />
+        <Button v-if="form.id && allowCreate" :label="$t('blogAdmin.editor.new')" severity="secondary" outlined @click="startNew" />
       </div>
       <div style="margin-top: 10px">
-        <InputText v-model="form.summary" placeholder="摘要（留空自动截取正文）" maxlength="500" class="w-full" />
+        <InputText v-model="form.summary" :placeholder="$t('blogAdmin.editor.summaryPlaceholder')" maxlength="500" class="w-full" />
       </div>
       <div class="editorPane">
         <div class="editorCol">
-          <div class="paneLabel">Markdown 正文</div>
+          <div class="paneLabel">{{ $t('blogAdmin.editor.markdownLabel') }}</div>
           <Textarea v-model="form.content" autoResize
-            placeholder="# 标题&#10;支持 Markdown 语法" class="mdInput" />
+            :placeholder="$t('blogAdmin.editor.contentPlaceholder')" class="mdInput" />
         </div>
         <div class="editorCol">
-          <div class="paneLabel">预览</div>
+          <div class="paneLabel">{{ $t('blogAdmin.editor.preview') }}</div>
           <div class="mdPreview" v-html="editorPreviewHtml"></div>
         </div>
       </div>
@@ -31,12 +31,12 @@
     <!-- 文章列表 -->
     <div class="listCard">
       <div class="listHeader">
-        <h2>{{ scope === 'mine' ? '我的' + heading : '全部' + heading }}</h2>
-        <Button v-if="allowCreate && createInModal" :label="'新建' + heading" icon="pi pi-plus" @click="openCreateDialog" />
+        <h2>{{ scope === 'mine' ? $t('blogAdmin.list.mine', { heading: headingText }) : $t('blogAdmin.list.all', { heading: headingText }) }}</h2>
+        <Button v-if="allowCreate && createInModal" :label="$t('blogAdmin.editor.newTitle', { heading: headingOne })" icon="pi pi-plus" @click="openCreateDialog" />
       </div>
       <DataTable :value="posts" :loading="loading" dataKey="id">
         <Column field="id" header="ID" style="width: 56px" />
-        <Column header="标题" style="min-width: 200px">
+        <Column :header="$t('blogAdmin.list.title')" style="min-width: 200px">
           <template #body="{ data }">
             <span v-if="quickPreviewEnabled" class="postTitleText">
               {{ data.title }}
@@ -44,65 +44,65 @@
             <a v-else class="postTitleLink" :href="`${base}/${data.id}`" target="_blank" rel="noopener noreferrer">
               {{ data.title }}
             </a>
-            <Tag v-if="withCategory" :value="data.category === 'works' ? '作品' : '消息'" severity="info" style="margin-left: 4px" />
-            <Tag v-if="data.status === 'published'" value="已发布" severity="success" style="margin-left: 4px" />
-            <Tag v-else value="草稿" severity="secondary" style="margin-left: 4px" />
+            <Tag v-if="withCategory" :value="data.category === 'works' ? $t('blogAdmin.category.works') : $t('blogAdmin.category.news')" severity="info" style="margin-left: 4px" />
+            <Tag v-if="data.status === 'published'" :value="$t('blogAdmin.status.published')" severity="success" style="margin-left: 4px" />
+            <Tag v-else :value="$t('blogAdmin.status.draft')" severity="secondary" style="margin-left: 4px" />
           </template>
         </Column>
-        <Column header="作者" style="width: 70px">
+        <Column :header="$t('blogAdmin.list.author')" style="width: 70px">
           <template #body="{ data }">{{ data.author_uid || '—' }}</template>
         </Column>
-        <Column header="更新时间" style="width: 100px">
+        <Column :header="$t('blogAdmin.list.updatedAt')" style="width: 100px">
           <template #body="{ data }">{{ formatDate(data.updated_at) }}</template>
         </Column>
-        <Column header="操作" style="width: 260px">
+        <Column :header="$t('blogAdmin.list.actions')" style="width: 260px">
           <template #body="{ data }">
-            <Button label="编辑" size="small" outlined @click="editPost(data)" />
-            <Button v-if="quickPreviewEnabled" label="快速浏览" size="small" text @click="previewPost(data)" />
-            <Button label="删除" size="small" severity="danger" outlined style="margin-left: 8px" @click="deletePost(data)" />
+            <Button :label="$t('blogAdmin.list.edit')" size="small" outlined @click="editPost(data)" />
+            <Button v-if="quickPreviewEnabled" :label="$t('blogAdmin.list.quickPreview')" size="small" text @click="previewPost(data)" />
+            <Button :label="$t('blogAdmin.list.delete')" size="small" severity="danger" outlined style="margin-left: 8px" @click="deletePost(data)" />
           </template>
         </Column>
       </DataTable>
     </div>
 
     <Dialog v-if="createInModal" v-model:visible="editorDialogVisible" modal
-      :header="'新建' + heading" :style="{ width: 'min(900px, 94vw)' }">
+      :header="$t('blogAdmin.editor.newTitle', { heading: headingOne })" :style="{ width: 'min(900px, 94vw)' }">
       <div class="editorCard dialogEditor">
         <div class="formRow">
-          <InputText v-model="form.title" placeholder="标题" maxlength="200" class="titleInput" />
+          <InputText v-model="form.title" :placeholder="$t('blogAdmin.editor.titlePlaceholder')" maxlength="200" class="titleInput" />
           <Select v-model="form.status" :options="statusOptions" optionLabel="label" optionValue="value"
             style="width: 120px" />
           <Select v-if="withCategory" v-model="form.category" :options="categoryOptions" optionLabel="label"
             optionValue="value" style="width: 100px" />
         </div>
         <div style="margin-top: 10px">
-          <InputText v-model="form.summary" placeholder="摘要（留空自动截取正文）" maxlength="500" class="w-full" />
+          <InputText v-model="form.summary" :placeholder="$t('blogAdmin.editor.summaryPlaceholder')" maxlength="500" class="w-full" />
         </div>
         <div class="editorPane">
           <div class="editorCol">
-            <div class="paneLabel">Markdown 正文</div>
+            <div class="paneLabel">{{ $t('blogAdmin.editor.markdownLabel') }}</div>
             <Textarea v-model="form.content" autoResize
-              placeholder="# 标题&#10;支持 Markdown 语法" class="mdInput" />
+              :placeholder="$t('blogAdmin.editor.contentPlaceholder')" class="mdInput" />
           </div>
           <div class="editorCol">
-            <div class="paneLabel">预览</div>
+            <div class="paneLabel">{{ $t('blogAdmin.editor.preview') }}</div>
             <div class="mdPreview" v-html="editorPreviewHtml"></div>
           </div>
         </div>
       </div>
       <template #footer>
-        <Button label="取消" severity="secondary" text @click="closeCreateDialog" />
-        <Button label="创建文章" icon="pi pi-check" :disabled="!form.title || !form.content" @click="save" />
+        <Button :label="$t('blogAdmin.editor.cancel')" severity="secondary" text @click="closeCreateDialog" />
+        <Button :label="$t('blogAdmin.editor.create')" icon="pi pi-check" :disabled="!form.title || !form.content" @click="save" />
       </template>
     </Dialog>
 
-    <Dialog v-model:visible="previewVisible" modal header="快速浏览文章" :style="{ width: 'min(820px, 92vw)' }">
+    <Dialog v-model:visible="previewVisible" modal :header="$t('blogAdmin.preview.title')" :style="{ width: 'min(820px, 92vw)' }">
       <div v-if="previewPostData" class="quickPreview">
         <h1>{{ previewPostData.title }}</h1>
         <div class="previewMeta">
-          作者 {{ previewPostData.author_uid || '—' }} · 更新于 {{ formatDate(previewPostData.updated_at) }}
+          {{ $t('blogAdmin.preview.meta', { author: previewPostData.author_uid || '—', date: formatDate(previewPostData.updated_at) }) }}
         </div>
-        <div v-if="previewLoading" class="previewLoading">正在加载文章内容...</div>
+        <div v-if="previewLoading" class="previewLoading">{{ $t('blogAdmin.preview.loading') }}</div>
         <div v-else class="previewContent" v-html="previewHtml"></div>
       </div>
     </Dialog>
@@ -110,20 +110,21 @@
 </template>
 
 <script>
-import axios from 'axios';
-import DOMPurify from 'dompurify';
-import { marked } from 'marked';
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import InputText from 'primevue/inputtext';
-import Textarea from 'primevue/textarea';
-import Select from 'primevue/select';
-import Button from 'primevue/button';
-import Tag from 'primevue/tag';
-import Dialog from 'primevue/dialog';
-import { useToast } from 'primevue/usetoast';
-import { useConfirm } from 'primevue/useconfirm';
-import { GetApi, GetToken } from '@/utils';
+import axios from 'axios'
+import DOMPurify from 'dompurify'
+import { marked } from 'marked'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import InputText from 'primevue/inputtext'
+import Textarea from 'primevue/textarea'
+import Select from 'primevue/select'
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
+import Dialog from 'primevue/dialog'
+import { useToast } from 'primevue/usetoast'
+import { useConfirm } from 'primevue/useconfirm'
+import { GetApi, GetToken } from '@/utils'
+import { localeTag } from '@/i18n'
 
 export default {
   name: 'AdminBlog',
@@ -150,7 +151,7 @@ export default {
   setup() {
     return {
       toast: useToast(),
-      confirmService: useConfirm()
+      confirmService: useConfirm(),
     }
   },
   data() {
@@ -162,147 +163,226 @@ export default {
       previewLoading: false,
       previewPostData: null,
       previewHtml: '',
-      statusOptions: [
-        { label: '草稿', value: 'draft' },
-        { label: '已发布', value: 'published' }
-      ],
       form: {
         id: null,
         title: '',
         summary: '',
         content: '',
         status: 'draft',
-        category: 'news'
+        category: 'news',
       },
-      categoryOptions: [
-        { label: '消息', value: 'news' },
-        { label: '作品', value: 'works' }
-      ],
     }
   },
   computed: {
+    statusOptions() {
+      return [
+        { label: this.$t('blogAdmin.status.draft'), value: 'draft' },
+        { label: this.$t('blogAdmin.status.published'), value: 'published' },
+      ]
+    },
+    categoryOptions() {
+      return [
+        { label: this.$t('blogAdmin.category.news'), value: 'news' },
+        { label: this.$t('blogAdmin.category.works'), value: 'works' },
+      ]
+    },
+    // 路由 / 其他页面以中文字面量传入的标题，按已知值翻译；其他值原样显示
+    headingKey() {
+      return { 博客文章: 'blog', 小屋文章: 'miao', 文章: 'post' }[this.heading]
+    },
+    headingText() {
+      return this.headingKey
+        ? this.$t(`blogAdmin.heading.${this.headingKey}`)
+        : this.heading
+    },
+    headingOne() {
+      return this.headingKey
+        ? this.$t(`blogAdmin.headingOne.${this.headingKey}`)
+        : this.heading
+    },
     editorPreviewHtml() {
-      if (!this.form.content) return '<p class="ph">输入 Markdown 即时预览</p>';
-      return DOMPurify.sanitize(marked.parse(this.form.content));
+      if (!this.form.content)
+        return `<p class="ph">${this.$t('blogAdmin.editor.previewEmpty')}</p>`
+      return DOMPurify.sanitize(marked.parse(this.form.content))
     },
   },
   mounted() {
-    this.load();
+    this.load()
   },
   methods: {
     headers() {
-      return { Authorization: `Bearer ${GetToken()}` };
+      return { Authorization: `Bearer ${GetToken()}` }
     },
     async load() {
-      this.loading = true;
+      this.loading = true
       try {
-        const res = await axios.get(GetApi(`${this.base}/${this.scope}`), { headers: this.headers() });
-        this.posts = res.data.posts || [];
+        const res = await axios.get(GetApi(`${this.base}/${this.scope}`), {
+          headers: this.headers(),
+        })
+        this.posts = res.data.posts || []
       } catch (err) {
-        this.toast.add({ severity: 'error', summary: '加载失败', detail: '文章列表加载失败', life: 3000 });
+        this.toast.add({
+          severity: 'error',
+          summary: this.$t('blogAdmin.toast.loadFailed'),
+          detail: this.$t('blogAdmin.toast.listLoadFailed'),
+          life: 3000,
+        })
       }
-      this.loading = false;
+      this.loading = false
     },
     async save() {
-      if (!this.form.id && !this.allowCreate) return;
+      if (!this.form.id && !this.allowCreate) return
       const payload = {
         title: this.form.title,
         summary: this.form.summary || undefined,
         content: this.form.content,
-        status: this.form.status
-      };
-      if (this.withCategory) payload.category = this.form.category;
+        status: this.form.status,
+      }
+      if (this.withCategory) payload.category = this.form.category
       try {
         if (this.form.id) {
-          await axios.put(GetApi(`${this.base}/${this.form.id}`), payload, { headers: this.headers() });
-          this.toast.add({ severity: 'success', summary: '已保存', life: 2000 });
+          await axios.put(GetApi(`${this.base}/${this.form.id}`), payload, {
+            headers: this.headers(),
+          })
+          this.toast.add({
+            severity: 'success',
+            summary: this.$t('blogAdmin.toast.saved'),
+            life: 2000,
+          })
         } else {
-          await axios.post(GetApi(this.base), payload, { headers: this.headers() });
-          this.toast.add({ severity: 'success', summary: '已创建', life: 2000 });
+          await axios.post(GetApi(this.base), payload, {
+            headers: this.headers(),
+          })
+          this.toast.add({
+            severity: 'success',
+            summary: this.$t('blogAdmin.toast.created'),
+            life: 2000,
+          })
         }
-        this.resetForm();
-        this.load();
+        this.resetForm()
+        this.load()
       } catch (err) {
-        const msg = (err.response && err.response.data && err.response.data.error) || '保存失败';
-        this.toast.add({ severity: 'error', summary: '保存失败', detail: msg, life: 3000 });
+        const msg =
+          (err.response && err.response.data && err.response.data.error) ||
+          this.$t('blogAdmin.toast.saveFailed')
+        this.toast.add({
+          severity: 'error',
+          summary: this.$t('blogAdmin.toast.saveFailed'),
+          detail: msg,
+          life: 3000,
+        })
       }
     },
     editPost(row) {
-      this.editorDialogVisible = false;
-      this.form.id = row.id;
-      this.form.title = row.title;
-      this.form.summary = row.summary || '';
-      this.form.status = row.status;
-      this.form.category = row.category || 'news';
+      this.editorDialogVisible = false
+      this.form.id = row.id
+      this.form.title = row.title
+      this.form.summary = row.summary || ''
+      this.form.status = row.status
+      this.form.category = row.category || 'news'
       // 正文再从详情接口取
-      axios.get(GetApi(`${this.base}/post/${row.id}`), { headers: this.headers() })
+      axios
+        .get(GetApi(`${this.base}/post/${row.id}`), { headers: this.headers() })
         .then((res) => {
-          this.form.content = (res.data.post && res.data.post.content_md) || '';
+          this.form.content = (res.data.post && res.data.post.content_md) || ''
         })
         .catch(() => {
-          this.toast.add({ severity: 'error', summary: '加载失败', detail: '正文加载失败', life: 3000 });
-        });
-      (document.getElementById('appBody') || window).scrollTo({ top: 0, behavior: 'smooth' });
+          this.toast.add({
+            severity: 'error',
+            summary: this.$t('blogAdmin.toast.loadFailed'),
+            detail: this.$t('blogAdmin.toast.contentLoadFailed'),
+            life: 3000,
+          })
+        })
+      ;(document.getElementById('appBody') || window).scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      })
     },
     openCreateDialog() {
-      this.resetForm();
-      this.editorDialogVisible = true;
+      this.resetForm()
+      this.editorDialogVisible = true
     },
     closeCreateDialog() {
-      this.editorDialogVisible = false;
-      this.resetForm();
+      this.editorDialogVisible = false
+      this.resetForm()
     },
     startNew() {
       if (this.createInModal) {
-        this.openCreateDialog();
-        return;
+        this.openCreateDialog()
+        return
       }
-      this.resetForm();
+      this.resetForm()
     },
     async previewPost(row) {
-      this.previewPostData = row;
-      this.previewHtml = '';
-      this.previewLoading = true;
-      this.previewVisible = true;
+      this.previewPostData = row
+      this.previewHtml = ''
+      this.previewLoading = true
+      this.previewVisible = true
       try {
-        const res = await axios.get(GetApi(`${this.base}/post/${row.id}`), { headers: this.headers() });
-        const content = res.data.post?.content_md || '';
-        this.previewHtml = DOMPurify.sanitize(marked.parse(content));
+        const res = await axios.get(GetApi(`${this.base}/post/${row.id}`), {
+          headers: this.headers(),
+        })
+        const content = res.data.post?.content_md || ''
+        this.previewHtml = DOMPurify.sanitize(marked.parse(content))
       } catch (_err) {
-        this.previewVisible = false;
-        this.toast.add({ severity: 'error', summary: '加载失败', detail: '文章内容加载失败', life: 3000 });
+        this.previewVisible = false
+        this.toast.add({
+          severity: 'error',
+          summary: this.$t('blogAdmin.toast.loadFailed'),
+          detail: this.$t('blogAdmin.toast.articleLoadFailed'),
+          life: 3000,
+        })
       } finally {
-        this.previewLoading = false;
+        this.previewLoading = false
       }
     },
     deletePost(row) {
       this.confirmService.require({
-        message: `确认删除「${row.title}」?`,
-        header: '删除文章',
+        message: this.$t('blogAdmin.confirm.message', { title: row.title }),
+        header: this.$t('blogAdmin.confirm.header'),
         icon: 'pi pi-exclamation-triangle',
-        acceptLabel: '删除',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('blogAdmin.list.delete'),
+        rejectLabel: this.$t('blogAdmin.editor.cancel'),
         accept: () => {
-          axios.delete(GetApi(`${this.base}/${row.id}`), { headers: this.headers() })
+          axios
+            .delete(GetApi(`${this.base}/${row.id}`), {
+              headers: this.headers(),
+            })
             .then(() => {
-              this.toast.add({ severity: 'success', summary: '已删除', life: 2000 });
-              if (this.form.id === row.id) this.resetForm();
-              this.load();
+              this.toast.add({
+                severity: 'success',
+                summary: this.$t('blogAdmin.toast.deleted'),
+                life: 2000,
+              })
+              if (this.form.id === row.id) this.resetForm()
+              this.load()
             })
             .catch(() => {
-              this.toast.add({ severity: 'error', summary: '删除失败', life: 3000 });
-            });
+              this.toast.add({
+                severity: 'error',
+                summary: this.$t('blogAdmin.toast.deleteFailed'),
+                life: 3000,
+              })
+            })
         },
-      });
+      })
     },
     resetForm() {
-      this.editorDialogVisible = false;
-      this.form = { id: null, title: '', summary: '', content: '', status: 'draft', category: 'news' };
+      this.editorDialogVisible = false
+      this.form = {
+        id: null,
+        title: '',
+        summary: '',
+        content: '',
+        status: 'draft',
+        category: 'news',
+      }
     },
     formatDate(d) {
-      if (!d) return '—';
-      return new Date(d).toLocaleDateString('zh-CN');
-    }
+      if (!d) return '—'
+      return new Date(d).toLocaleDateString(localeTag.value)
+    },
   },
 }
 </script>

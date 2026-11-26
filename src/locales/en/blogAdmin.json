@@ -1,0 +1,65 @@
+{
+  "heading": {
+    "blog": "Blog Posts",
+    "miao": "Cabin Posts",
+    "post": "Posts"
+  },
+  "headingOne": {
+    "blog": "Blog Post",
+    "miao": "Cabin Post",
+    "post": "Post"
+  },
+  "editor": {
+    "editTitle": "Edit {heading} #{id}",
+    "newTitle": "New {heading}",
+    "titlePlaceholder": "Title",
+    "summaryPlaceholder": "Summary (auto-generated from content if empty)",
+    "markdownLabel": "Markdown content",
+    "contentPlaceholder": "# Title\nMarkdown is supported",
+    "preview": "Preview",
+    "previewEmpty": "Type Markdown to see a live preview",
+    "save": "Save",
+    "new": "New",
+    "cancel": "Cancel",
+    "create": "Create post"
+  },
+  "list": {
+    "mine": "My {heading}",
+    "all": "All {heading}",
+    "title": "Title",
+    "author": "Author",
+    "updatedAt": "Updated",
+    "actions": "Actions",
+    "edit": "Edit",
+    "quickPreview": "Quick preview",
+    "delete": "Delete"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published"
+  },
+  "category": {
+    "news": "News",
+    "works": "Works"
+  },
+  "preview": {
+    "title": "Quick preview",
+    "meta": "Author {author} · Updated {date}",
+    "loading": "Loading post content..."
+  },
+  "confirm": {
+    "header": "Delete post",
+    "message": "Delete \"{title}\"?"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "listLoadFailed": "Failed to load the post list",
+    "contentLoadFailed": "Failed to load the content",
+    "articleLoadFailed": "Failed to load the post content",
+    "saved": "Saved",
+    "created": "Created",
+    "saveFailed": "Failed to save",
+    "deleted": "Deleted",
+    "deleteFailed": "Failed to delete"
+  }
+}

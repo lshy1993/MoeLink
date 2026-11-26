@@ -17,92 +17,97 @@
                 </div>
             </div>
         </div>
-        <div v-else class="miniGrid" :class="{ solved: puzzle.status === 1 }" title="放大后可填写"></div>
+        <div v-else class="miniGrid" :class="{ solved: puzzle.status === 1 }" :title="$t('sudoku.common.zoomedInToFill')"></div>
 
         <div v-if="puzzle.status === 1" class="solvedBadge">
             <i class="pi pi-check"></i>
         </div>
         <div v-if="puzzle.status === 1" class="solvedTip">
-            <span class="solvedName">{{ puzzle.solvedByName || '玩家' }}</span>
+            <span class="solvedName">{{ puzzle.solvedByName || $t('sudoku.common.player') }}</span>
             <span class="solvedTime">{{ formatSolvedAt(puzzle.solvedAt) }}</span>
         </div>
     </article>
 </template>
 
 <script>
-export default {
-    name: 'SudokuPuzzle',
-    props: {
-        puzzle: { type: Object, required: true },
-        selectedCell: { type: Number, default: null },
-        showDigits: { type: Boolean, default: true },
-    },
-    emits: ['select'],
-    computed: {
-        solvedText() {
-            const name = this.puzzle.solvedByName || '玩家';
-            return `已由 ${name} 完成 · ${this.formatSolvedAt(this.puzzle.solvedAt)}`;
-        },
-    },
-    methods: {
-        index(box, k) {
-            const boxRow = Math.floor(box / 3);
-            const boxCol = box % 3;
-            return (boxRow * 3 + Math.floor(k / 3)) * 9 + boxCol * 3 + (k % 3);
-        },
-        value(index) {
-            const v = this.puzzle.cells[index];
-            return v === '0' ? '' : v;
-        },
-        cellClass(index) {
-            return {
-                given: this.puzzle.puzzle[index] !== '0',
-                filled: this.puzzle.cells[index] !== '0',
-                selected: this.selectedCell === index,
-                locked: this.puzzle.status === 1,
-                conflict: this.isConflict(index),
-            };
-        },
-        isConflict(index) {
-            if (this.puzzle.status === 1) return false;
-            if (this.puzzle.puzzle[index] !== '0') return false;
-            const value = this.puzzle.cells[index];
-            if (value === '0') return false;
+import { localeTag } from '@/i18n'
 
-            const row = Math.floor(index / 9);
-            const col = index % 9;
-            for (let i = 0; i < 9; i++) {
-                if (i !== col && this.puzzle.cells[row * 9 + i] === value) return true;
-                if (i !== row && this.puzzle.cells[i * 9 + col] === value) return true;
-            }
-            const boxRow = Math.floor(row / 3) * 3;
-            const boxCol = Math.floor(col / 3) * 3;
-            for (let r = 0; r < 3; r++) {
-                for (let c = 0; c < 3; c++) {
-                    const peer = (boxRow + r) * 9 + boxCol + c;
-                    if (peer !== index && this.puzzle.cells[peer] === value) return true;
-                }
-            }
-            return false;
-        },
-        formatSolvedAt(value) {
-            if (!value) return '';
-            const d = new Date(value);
-            if (Number.isNaN(d.getTime())) return '';
-            return d.toLocaleString('zh-CN', {
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-            });
-        },
-        onCell(index) {
-            // 题面固定数字不可选中，避免误以为可以修改。
-            if (this.puzzle.puzzle[index] !== '0') return;
-            this.$emit('select', index);
-        },
+export default {
+  name: 'SudokuPuzzle',
+  props: {
+    puzzle: { type: Object, required: true },
+    selectedCell: { type: Number, default: null },
+    showDigits: { type: Boolean, default: true },
+  },
+  emits: ['select'],
+  computed: {
+    solvedText() {
+      const name = this.puzzle.solvedByName || this.$t('sudoku.common.player')
+      return this.$t('sudoku.common.solvedByAt', {
+        name,
+        time: this.formatSolvedAt(this.puzzle.solvedAt),
+      })
     },
-};
+  },
+  methods: {
+    index(box, k) {
+      const boxRow = Math.floor(box / 3)
+      const boxCol = box % 3
+      return (boxRow * 3 + Math.floor(k / 3)) * 9 + boxCol * 3 + (k % 3)
+    },
+    value(index) {
+      const v = this.puzzle.cells[index]
+      return v === '0' ? '' : v
+    },
+    cellClass(index) {
+      return {
+        given: this.puzzle.puzzle[index] !== '0',
+        filled: this.puzzle.cells[index] !== '0',
+        selected: this.selectedCell === index,
+        locked: this.puzzle.status === 1,
+        conflict: this.isConflict(index),
+      }
+    },
+    isConflict(index) {
+      if (this.puzzle.status === 1) return false
+      if (this.puzzle.puzzle[index] !== '0') return false
+      const value = this.puzzle.cells[index]
+      if (value === '0') return false
+
+      const row = Math.floor(index / 9)
+      const col = index % 9
+      for (let i = 0; i < 9; i++) {
+        if (i !== col && this.puzzle.cells[row * 9 + i] === value) return true
+        if (i !== row && this.puzzle.cells[i * 9 + col] === value) return true
+      }
+      const boxRow = Math.floor(row / 3) * 3
+      const boxCol = Math.floor(col / 3) * 3
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const peer = (boxRow + r) * 9 + boxCol + c
+          if (peer !== index && this.puzzle.cells[peer] === value) return true
+        }
+      }
+      return false
+    },
+    formatSolvedAt(value) {
+      if (!value) return ''
+      const d = new Date(value)
+      if (Number.isNaN(d.getTime())) return ''
+      return d.toLocaleString(localeTag.value, {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    },
+    onCell(index) {
+      // 题面固定数字不可选中，避免误以为可以修改。
+      if (this.puzzle.puzzle[index] !== '0') return
+      this.$emit('select', index)
+    },
+  },
+}
 </script>
 
 <style lang="scss" scoped>

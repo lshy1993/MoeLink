@@ -1,0 +1,150 @@
+{
+  "common": {
+    "title": "模拟股市",
+    "buy": "买入",
+    "sell": "卖出",
+    "depositWithdraw": "入金 / 出金",
+    "shares": "{n} 股",
+    "wallet": "钱包 {amount}",
+    "updatedAt": "更新于 {time}"
+  },
+  "range": {
+    "1h": "1小时",
+    "1d": "1天",
+    "7d": "7天"
+  },
+  "volume": {
+    "yi": "{n}亿",
+    "wan": "{n}万"
+  },
+  "status": {
+    "active": "正常交易",
+    "halted": "停牌中",
+    "delisted": "已退市",
+    "unknown": "未知"
+  },
+  "accountTx": {
+    "deposit": "入金",
+    "withdraw": "出金",
+    "buy": "买入股票",
+    "sell": "卖出股票",
+    "other": "其他"
+  },
+  "cashTransfer": {
+    "title": "证券账户 · 入金 / 出金",
+    "deposit": "入金",
+    "withdraw": "出金",
+    "wallet": "MoeCoin 钱包",
+    "account": "证券账户",
+    "amount": "金额（MoeCoin）",
+    "all": "全部",
+    "depositHint": "从 MoeCoin 钱包转入证券账户，用于买卖股票。",
+    "withdrawHint": "从证券账户转回 MoeCoin 钱包，卖出所得也可随时转出。",
+    "instantNote": "即时到账，暂不收费。",
+    "cancel": "取消",
+    "confirmDeposit": "确认入金",
+    "confirmWithdraw": "确认出金",
+    "depositSuccess": "入金成功",
+    "withdrawSuccess": "出金成功",
+    "depositFailed": "入金失败",
+    "withdrawFailed": "出金失败"
+  },
+  "market": {
+    "subtitle": "用 MoeCoin 交易虚拟股票 · 你的买卖会真实推动股价 · 页面每 10 秒刷新",
+    "summary": {
+      "totalAssets": "证券总资产",
+      "totalAssetsHint": "可用 + 持仓市值",
+      "available": "账户可用",
+      "availableHint": "证券账户 MoeCoin",
+      "marketValue": "持仓市值",
+      "totalPnl": "累计盈亏",
+      "pnlHint": "浮动 {unrealized} · 已实现 {realized}"
+    },
+    "cashNote": "钱包余额 {amount} MoeCoin · 点击「入金 / 出金」在钱包与证券账户之间划转",
+    "loginHint": "登录后即可入金、查看持仓并用 MoeCoin 买卖股票（点击右上角「登录 / 注册」）",
+    "quotes": {
+      "title": "行情",
+      "refreshing": "刷新中…",
+      "holdBadge": "持 {n} 股",
+      "high": "高 {price}",
+      "low": "低 {price}",
+      "volume": "量 {volume}",
+      "loading": "行情加载中…"
+    },
+    "holdings": {
+      "title": "我的持仓",
+      "count": "{n} 只",
+      "stock": "股票",
+      "held": "持有",
+      "avgCost": "成本价",
+      "price": "现价",
+      "marketValue": "市值",
+      "unrealizedPnl": "浮动盈亏",
+      "pct": "（{pct}）",
+      "trade": "交易",
+      "empty": "还没有持仓，去上面的行情里挑一只吧"
+    },
+    "trades": {
+      "title": "最近成交",
+      "qty": "{shares} 股 {'@'} {price}",
+      "empty": "还没有成交记录"
+    },
+    "account": {
+      "title": "证券账户流水",
+      "balance": "余额 {amount}",
+      "empty": "暂无资金流水，先入金开始交易吧"
+    }
+  },
+  "detail": {
+    "back": "← 返回模拟股市",
+    "quoteHint": "MoeCoin / 股 · {updated}",
+    "stats": {
+      "prevClose": "昨收",
+      "open": "今开",
+      "high": "最高",
+      "low": "最低",
+      "volume": "成交量",
+      "liquidity": "做市深度",
+      "status": "状态"
+    },
+    "chart": {
+      "title": "走势",
+      "empty": "暂无走势数据",
+      "price": "价格",
+      "prevClose": "昨收 {price}"
+    },
+    "trade": {
+      "title": "交易",
+      "price": "现价",
+      "account": "证券账户",
+      "holding": "我的持仓",
+      "quantity": "数量（股）",
+      "estimateBuy": "预计花费",
+      "estimateSell": "预计到手",
+      "execPrice": "预计成交价 {from} → {to}",
+      "confirmBuy": "确认买入",
+      "confirmSell": "确认卖出",
+      "halted": "该股票已停牌，暂停交易",
+      "noHolding": "当前没有持仓，无法卖出",
+      "insufficient": "证券账户余额不足，请先入金",
+      "rule": "成交价含买卖冲击（单笔最多 ±5%）· 买贵卖便宜 · 暂不收手续费",
+      "loginRequired": "请点击右上角「登录 / 注册」后交易",
+      "buySuccess": "买入成功",
+      "sellSuccess": "卖出成功",
+      "failed": "交易失败",
+      "fillMoved": "{from} → {to} MoeCoin · {shares} 股",
+      "fill": "{shares} 股 {'@'} {price} MoeCoin"
+    },
+    "holding": {
+      "title": "我的持仓",
+      "held": "持有",
+      "avgCost": "成本价",
+      "marketValue": "市值",
+      "unrealizedPnl": "浮动盈亏"
+    },
+    "notFound": {
+      "message": "股票不存在或已退市",
+      "back": "返回行情"
+    }
+  }
+}

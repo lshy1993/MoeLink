@@ -1,0 +1,104 @@
+{
+  "login": {
+    "title": "请先登录",
+    "desc": "登录后即可使用 MoeCoin 钱包",
+    "backToForum": "回到讨论区"
+  },
+  "title": "MoeCoin 钱包",
+  "transfer": {
+    "button": "转账",
+    "dialogTitle": "转账给其他用户 🪙",
+    "toUid": "对方用户 UID",
+    "amount": "MoeCoin 数量",
+    "message": "附言（可选，200 字以内）",
+    "myUid": "我的 UID：{uid}（对方可在个人资料中查看 UID）",
+    "cancel": "取消",
+    "confirm": "确认转账"
+  },
+  "balance": {
+    "label": "MoeCoin 余额",
+    "unlimited": "不限",
+    "limitLine": "今日已转出 {todaySent} / {todayLimit} · 本月 {monthSent} / {monthLimit}"
+  },
+  "checkin": {
+    "title": "每日签到",
+    "hint": "连续签到奖励更多",
+    "now": "立即签到",
+    "doneButton": "今天已签到 · 连续 {n} 天",
+    "rule": "奖励 = {base} + 连击加成 （每天 +{bonus}，封顶 {cap} 天）",
+    "calendarTitle": "已签到日期",
+    "calendarLegend": "已签到"
+  },
+  "tx": {
+    "title": "收支明细",
+    "incomeTotal": "累计收入",
+    "expenseTotal": "累计支出",
+    "incomePeriod": "期间收入",
+    "expensePeriod": "期间支出",
+    "filterAria": "按收支筛选",
+    "filters": {
+      "all": "全部",
+      "income": "收入",
+      "expense": "支出"
+    },
+    "granularityAria": "时间范围",
+    "granularity": {
+      "all": "全部时间",
+      "month": "按月",
+      "year": "按年"
+    },
+    "yearAria": "年份",
+    "monthAria": "月份",
+    "yearOption": "{n}年",
+    "monthOption": "{n}月",
+    "counterparty": "对方 UID {uid}",
+    "emptyAll": "还没有收支记录，去签到赚第一枚 MoeCoin 吧",
+    "emptyFiltered": "没有符合条件的收支记录",
+    "loadMore": "加载更多"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "calendarLoadFailed": "签到日历加载失败",
+    "walletLoadFailed": "钱包信息加载失败",
+    "txLoadFailed": "收支明细加载失败",
+    "checkinSuccess": "签到成功 +{reward} MoeCoin",
+    "checkinStreak": "已连续签到 {streak} 天",
+    "alreadyCheckedIn": "今天已经签到过了",
+    "checkinFailed": "签到失败",
+    "transferSuccess": "已转账 {amount} MoeCoin",
+    "transferSuccessDetail": "对方余额已到账，当前余额 {balance}",
+    "transferFailed": "转账失败"
+  },
+  "time": {
+    "justNow": "刚刚",
+    "minutesAgo": "{n} 分钟前",
+    "hoursAgo": "{n} 小时前",
+    "daysAgo": "{n} 天前"
+  },
+  "txTypes": {
+    "initial": "新手礼包",
+    "checkin": "签到奖励",
+    "stock_buy": "买入股票",
+    "stock_sell": "卖出股票",
+    "stock_deposit": "转入证券账户",
+    "stock_withdraw": "证券账户转回",
+    "tip_sent": "打赏支出",
+    "tip_received": "获得打赏",
+    "transfer_sent": "转账支出",
+    "transfer_received": "转账收入",
+    "bounty_escrow": "悬赏托管",
+    "bounty_received": "获得悬赏",
+    "bounty_refund": "悬赏退回",
+    "purchase": "购买商品",
+    "sale": "商品销售收入",
+    "refund": "订单退款",
+    "refund_out": "退款支出",
+    "group_buy_hold": "拼团预付款",
+    "group_buy_sale": "拼团购买收入",
+    "group_buy_payout": "拼团分发结算",
+    "group_buy_refund": "拼团退款",
+    "admin_grant": "管理员发放",
+    "admin_deduct": "管理员扣减",
+    "other": "其他"
+  }
+}

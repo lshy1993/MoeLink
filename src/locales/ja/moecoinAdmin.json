@@ -1,0 +1,57 @@
+{
+  "stats": {
+    "totalSupply": "MoeCoin 総発行量",
+    "wallets": "ウォレット数",
+    "checkinsToday": "本日のチェックイン",
+    "tipsToday": "本日の投げ銭額",
+    "transfersToday": "本日の送金額"
+  },
+  "settings": {
+    "title": "チェックインと上限の設定",
+    "save": "設定を保存",
+    "unlimited": "無制限",
+    "hint": "現在のチェックインの1日あたり最大報酬は約 {maxReward} MoeCoin です。一般ユーザーの送金上限は1日 {daily}、1か月 {monthly}（管理者は制限なし）。",
+    "fields": {
+      "checkin_base_reward": "チェックイン基本報酬",
+      "checkin_streak_bonus": "連続チェックインの1日ごとの追加報酬",
+      "checkin_streak_cap": "連続ボーナスの上限日数",
+      "transfer_daily_limit": "1日の送金上限（0=無制限）",
+      "transfer_monthly_limit": "1か月の送金上限（0=無制限）",
+      "transfer_min": "1回の送金の最小額",
+      "tip_min": "1回の投げ銭の最小額",
+      "bounty_min": "懸賞投稿の最低額",
+      "initial_bonus": "新規ユーザーのウォレット特典"
+    }
+  },
+  "grant": {
+    "title": "MoeCoin の付与 / 減額",
+    "desc": "管理者の操作には上限が適用されません。金額がマイナスの場合は減額になります（残高不足の場合は失敗します）。",
+    "targetUid": "対象ユーザー UID",
+    "amount": "金額（マイナス可）",
+    "note": "メモ",
+    "notePlaceholder": "操作の理由（任意）",
+    "confirm": "実行",
+    "confirmGrant": "付与を実行",
+    "confirmDeduct": "減額を実行"
+  },
+  "tx": {
+    "title": "最近の取引履歴（全ユーザー）",
+    "time": "日時",
+    "user": "ユーザー",
+    "type": "種別",
+    "amount": "金額",
+    "balance": "残高",
+    "counterparty": "相手",
+    "note": "メモ"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "settingsLoadFailed": "設定の読み込みに失敗しました",
+    "txLoadFailed": "取引履歴の読み込みに失敗しました",
+    "settingsSaved": "設定を保存しました",
+    "saveFailed": "保存に失敗しました",
+    "grantSuccess": "操作が完了しました",
+    "grantDetail": "UID {uid} の残高は {balance} MoeCoin になりました",
+    "actionFailed": "操作に失敗しました"
+  }
+}

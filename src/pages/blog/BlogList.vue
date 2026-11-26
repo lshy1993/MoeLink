@@ -1,9 +1,9 @@
 <template>
   <div class="blogListPage">
     <header class="pageHead">
-      <h1>博客</h1>
-      <p>技术笔记 · 项目日志 · 日常</p>
-      <router-link v-if="logined" to="/blog/manage" class="writeBtn">✏️ 写文章 / 我的文章</router-link>
+      <h1>{{ $t('blog.list.title') }}</h1>
+      <p>{{ $t('blog.list.subtitle') }}</p>
+      <router-link v-if="logined" to="/blog/manage" class="writeBtn">{{ $t('blog.list.write') }}</router-link>
     </header>
 
     <div v-if="posts.length" class="postCards">
@@ -12,26 +12,27 @@
         <p class="postSummary">{{ p.summary }}</p>
         <div class="postMeta">
           <span>{{ formatDate(p.published_at) }}</span>
-          <span class="readMore">阅读全文 →</span>
+          <span class="readMore">{{ $t('blog.list.readMore') }}</span>
         </div>
       </router-link>
     </div>
 
     <div v-else-if="!loading" class="emptyBox">
-      <p>还没有已发布的文章，敬请期待。</p>
+      <p>{{ $t('blog.list.empty') }}</p>
     </div>
 
     <div class="pager" v-if="posts.length && total > posts.length">
-      <button v-if="canLoadMore" @click="loadMore">加载更多</button>
+      <button v-if="canLoadMore" @click="loadMore">{{ $t('blog.list.loadMore') }}</button>
     </div>
   </div>
 </template>
 
 <script>
-import axios from 'axios';
-import { GetApi, GetToken } from '@/utils';
+import axios from 'axios'
+import { localeTag } from '@/i18n'
+import { GetApi, GetToken } from '@/utils'
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 10
 
 export default {
   name: 'BlogList',
@@ -40,42 +41,43 @@ export default {
       posts: [],
       total: 0,
       offset: 0,
-      loading: true
+      loading: true,
     }
   },
   computed: {
     logined() {
-      return !!GetToken();
+      return !!GetToken()
     },
     canLoadMore() {
-      return this.posts.length < this.total;
-    }
+      return this.posts.length < this.total
+    },
   },
   mounted() {
-    this.load();
+    this.load()
   },
   methods: {
     async load() {
-      this.loading = true;
+      this.loading = true
       try {
-        const res = await axios.get(GetApi('/blog/list'),
-          { params: { limit: PAGE_SIZE, offset: this.offset } });
-        this.posts = this.posts.concat(res.data.posts || []);
-        this.total = res.data.total || 0;
+        const res = await axios.get(GetApi('/blog/list'), {
+          params: { limit: PAGE_SIZE, offset: this.offset },
+        })
+        this.posts = this.posts.concat(res.data.posts || [])
+        this.total = res.data.total || 0
       } catch (err) {
-        console.error('博客列表加载失败', err);
+        console.error('博客列表加载失败', err)
       }
-      this.loading = false;
+      this.loading = false
     },
     loadMore() {
-      this.offset += PAGE_SIZE;
-      this.load();
+      this.offset += PAGE_SIZE
+      this.load()
     },
     formatDate(d) {
-      if (!d) return '';
-      return new Date(d).toLocaleDateString('zh-CN');
-    }
-  }
+      if (!d) return ''
+      return new Date(d).toLocaleDateString(localeTag.value)
+    },
+  },
 }
 </script>
 

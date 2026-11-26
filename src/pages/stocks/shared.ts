@@ -1,4 +1,5 @@
 // 模拟股市（MoeStock）共享类型与展示工具
+import { currentLang, t } from '@/i18n'
 
 export interface StockQuote {
   id: number
@@ -67,13 +68,15 @@ export interface AccountTxRecord {
 }
 
 export const RANGE_OPTIONS = [
-  { label: '1小时', value: '1h' },
-  { label: '1天', value: '1d' },
-  { label: '7天', value: '7d' },
+  { labelKey: 'stocks.range.1h', value: '1h' },
+  { labelKey: 'stocks.range.1d', value: '1d' },
+  { labelKey: 'stocks.range.7d', value: '7d' },
 ]
 
 /** 涨跌配色：红涨绿跌（A 股习惯） */
-export function changeClass(value: number | null | undefined): 'up' | 'down' | 'flat' {
+export function changeClass(
+  value: number | null | undefined,
+): 'up' | 'down' | 'flat' {
   const n = Number(value) || 0
   if (n > 0) return 'up'
   if (n < 0) return 'down'
@@ -92,27 +95,34 @@ export function signedPct(value: number | null | undefined): string {
   return `${n > 0 ? '+' : ''}${n.toFixed(2)}%`
 }
 
-/** 成交量简写：1.23万 / 4.56亿 */
+/** 成交量简写：中日 1.23万 / 4.56亿，英文 1.23K / 4.56M */
 export function formatVolume(value: number | null | undefined): string {
   const n = Number(value) || 0
-  if (n >= 100000000) return `${(n / 100000000).toFixed(2)}亿`
-  if (n >= 10000) return `${(n / 10000).toFixed(2)}万`
+  if (currentLang.value === 'en') {
+    if (n >= 1000000000) return `${(n / 1000000000).toFixed(2)}B`
+    if (n >= 1000000) return `${(n / 1000000).toFixed(2)}M`
+    if (n >= 1000) return `${(n / 1000).toFixed(2)}K`
+    return String(n)
+  }
+  if (n >= 100000000)
+    return t('stocks.volume.yi', { n: (n / 100000000).toFixed(2) })
+  if (n >= 10000) return t('stocks.volume.wan', { n: (n / 10000).toFixed(2) })
   return String(n)
 }
 
 export function stockStatusLabel(status: string): string {
-  if (status === 'active') return '正常交易'
-  if (status === 'halted') return '停牌中'
-  if (status === 'delisted') return '已退市'
-  return status || '未知'
+  if (status === 'active') return t('stocks.status.active')
+  if (status === 'halted') return t('stocks.status.halted')
+  if (status === 'delisted') return t('stocks.status.delisted')
+  return status || t('stocks.status.unknown')
 }
 
 export function accountTxLabel(type: string): string {
-  if (type === 'deposit') return '入金'
-  if (type === 'withdraw') return '出金'
-  if (type === 'buy') return '买入股票'
-  if (type === 'sell') return '卖出股票'
-  return type || '其他'
+  if (type === 'deposit') return t('stocks.accountTx.deposit')
+  if (type === 'withdraw') return t('stocks.accountTx.withdraw')
+  if (type === 'buy') return t('stocks.accountTx.buy')
+  if (type === 'sell') return t('stocks.accountTx.sell')
+  return type || t('stocks.accountTx.other')
 }
 
 // 与后端 service/stockMarket/trading.js 保持一致
@@ -136,7 +146,10 @@ export function estimateExecPrice(
   const depth = Math.max(1, stock.liquidity || 1)
   const direction = side === 'buy' ? 1 : -1
   const rawRatio = (PRICE_IMPACT_K * notional * direction) / depth
-  const ratio = Math.max(-MAX_IMPACT_PER_TRADE, Math.min(MAX_IMPACT_PER_TRADE, rawRatio))
+  const ratio = Math.max(
+    -MAX_IMPACT_PER_TRADE,
+    Math.min(MAX_IMPACT_PER_TRADE, rawRatio),
+  )
   const prevClose = stock.prev_close || market
   const floor = Math.max(1, Math.round(prevClose * 0.9))
   const ceiling = Math.max(floor + 1, Math.round(prevClose * 1.1))

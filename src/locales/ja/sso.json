@@ -1,0 +1,15 @@
+{
+  "backHome": "ホームに戻る",
+  "title": {
+    "login": "まず MoeLink にログインしてください",
+    "error": "続行できません",
+    "loggingInto": "{client} にログインしています…",
+    "verifying": "確認しています…"
+  },
+  "message": {
+    "missingClient": "アプリ情報が不足しています。アプリからもう一度ログインを開始してください。",
+    "unknownClient": "不明なアプリのため、ログインを続行できません。",
+    "loginHint": "ログイン後、自動的に {client} に戻ります。右上の「ログイン / 新規登録」をクリックしてください。",
+    "authorizeFailed": "認可に失敗しました。しばらくしてからもう一度お試しください。"
+  }
+}

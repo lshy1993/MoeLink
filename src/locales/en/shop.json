@@ -1,0 +1,65 @@
+{
+  "common": {
+    "backToShop": "← Back to Moe Shop",
+    "backToShopPlain": "Back to Moe Shop",
+    "free": "Free",
+    "stockPlenty": "In stock",
+    "soldOut": "Sold out",
+    "stockLeft": "{n} left",
+    "sold": "Sold: {n}"
+  },
+  "list": {
+    "title": "Moe Shop",
+    "subtitle": "Browse Moe Shop and Group Buy items, and get your favorites with MoeCoin",
+    "publishGroup": "List a Group Buy item",
+    "searchPlaceholder": "Search by product name or description",
+    "search": "Search",
+    "clear": "Clear",
+    "groupBadge": "Group Buy",
+    "perPerson": "MoeCoin / person",
+    "groupTotal": "Group total {price} MoeCoin",
+    "members": "{current}/{target} joined",
+    "deadlineTooltip": "Deadline: {time}",
+    "emptySearch": "No matching products found",
+    "emptyShelf": "The shelves are empty — products are coming soon",
+    "prev": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {page} / {pages} · Items: {total}",
+    "groupPriceSuccessful": "Current solo purchase price",
+    "groupPricePrepaid": "Current prepaid price",
+    "groupStatus": {
+      "pendingReview": "Pending review",
+      "successful": "Formed",
+      "ended": "Group Buy ended"
+    },
+    "deadline": {
+      "soon": "Ending soon",
+      "minutes": "In {n} min",
+      "hours": "In {n} hr",
+      "days": "In {n} days"
+    }
+  },
+  "detail": {
+    "buyNow": "Buy now",
+    "loginToBuy": "Log in to buy",
+    "cannotBuy": "This product is currently unavailable (sold out or removed)",
+    "sectionTitle": "Product details",
+    "perItem": "{price} MoeCoin / item",
+    "dialogTitle": "Confirm purchase 🛒",
+    "quantity": "Quantity",
+    "paymentMethod": "Payment method",
+    "contact": "Contact / Message",
+    "contactPlaceholder": "Shipping info or contact (optional for virtual items)",
+    "total": "Total {amount} MoeCoin",
+    "balance": "(Balance {balance})",
+    "cancel": "Cancel",
+    "confirmPay": "Confirm payment",
+    "notFound": "This product does not exist or has been removed",
+    "comingSoon": "{label} (coming soon)",
+    "moecoinPay": "Pay with MoeCoin balance",
+    "loginFirst": "Please log in first",
+    "buySuccess": "Purchase successful",
+    "buySuccessDetail": "Order {orderNo} paid: {total} MoeCoin",
+    "buyFailed": "Purchase failed"
+  }
+}

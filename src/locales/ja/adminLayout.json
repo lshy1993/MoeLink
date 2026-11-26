@@ -1,0 +1,15 @@
+{
+  "title": "MoeLink 管理画面",
+  "menu": {
+    "users": "ユーザー一覧",
+    "blog": "ブログ管理",
+    "miao": "小屋管理",
+    "threads": "フォーラム管理",
+    "cos": "Cos クロール元",
+    "moecoin": "MoeCoin 管理",
+    "shop": "EC 管理",
+    "groupBuys": "グループ購入の審査",
+    "announcements": "全体のお知らせ"
+  },
+  "exitAdminMode": "管理モードを終了"
+}

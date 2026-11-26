@@ -8,8 +8,8 @@
       <div class="content" v-html="html"></div>
     </div>
     <div v-else-if="!loading" class="emptyBox">
-      <p>文章不存在或尚未发布。</p>
-      <router-link to="/miao">← 返回小屋</router-link>
+      <p>{{ $t('miao.detail.notFound') }}</p>
+      <router-link to="/miao">{{ $t('miao.detail.back') }}</router-link>
     </div>
   </div>
 </template>
@@ -17,6 +17,7 @@
 <script>
 import axios from 'axios'
 import { marked } from 'marked'
+import { localeTag } from '@/i18n'
 import { GetApi } from '@/utils'
 
 export default {
@@ -26,7 +27,9 @@ export default {
   },
   computed: {
     catLabel() {
-      return this.post?.category === 'works' ? '作品' : '消息'
+      return this.post?.category === 'works'
+        ? this.$t('miao.list.works')
+        : this.$t('miao.list.news')
     },
   },
   async mounted() {
@@ -41,7 +44,7 @@ export default {
   },
   methods: {
     formatDate(d) {
-      return d ? new Date(d).toLocaleDateString('zh-CN') : ''
+      return d ? new Date(d).toLocaleDateString(localeTag.value) : ''
     },
   },
 }

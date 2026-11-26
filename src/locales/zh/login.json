@@ -1,0 +1,18 @@
+{
+  "email": "邮箱",
+  "password": "密码",
+  "emailPlaceholder": "邮箱",
+  "passwordPlaceholder": "密码",
+  "signUp": "注册",
+  "logIn": "登录",
+  "signUpOrLogIn": "注册 or 登录",
+  "orThirdParty": "或使用第三方账号",
+  "withGoogle": "使用 Google 登录",
+  "withGitHub": "使用 GitHub 登录",
+  "errors": {
+    "emailRequired": "邮箱不能为空",
+    "emailInvalid": "邮箱格式不正确",
+    "passwordRequired": "请输入密码",
+    "passwordTooShort": "密码长度过小"
+  }
+}

@@ -45,6 +45,7 @@ import loginBox from '@/components/LoginBox.vue'
 import { userInstance as User } from '@/types/User'
 import { ClearToken, GetApi, GetToken, SaveToken } from '@/utils' // 路径根据你的实际位置调整
 import { endSession, GetAuthBase, syncSession } from '@/utils/auth'
+import { localeTag } from '@/i18n'
 import { initGlobalLanguage } from '@/utils/language'
 const SEEN_KEY = 'moelink_seen_announcement'
 
@@ -77,7 +78,9 @@ export default {
       const date = new Date(__BUILD_TIME__)
       return Number.isNaN(date.getTime())
         ? ''
-        : `构建时间：${date.toLocaleString('zh-CN', { hour12: false })}`
+        : this.$t('app.buildTime', {
+            time: date.toLocaleString(localeTag.value, { hour12: false }),
+          })
     },
   },
   created() {
@@ -123,13 +126,10 @@ export default {
       // 第三方登录成功后，会话 Cookie 已由 auth-service 下发，启动时的续期已经拿到 token
       if (loginDone) return
 
-      const messages = {
-        authorization_denied: '已取消第三方登录',
-        invalid_state: '登录验证已过期，请重试',
-        provider_failed: '第三方账号验证失败，请重试',
-        account_failed: '账号登录失败，请联系管理员',
-      }
-      window.alert(messages[oauthError] || '第三方登录失败，请重试')
+      const known = ['authorization_denied', 'invalid_state', 'provider_failed', 'account_failed']
+      window.alert(
+        this.$t(known.includes(oauthError) ? `app.oauthErrors.${oauthError}` : 'app.oauthErrors.default'),
+      )
     },
     // ── 全局公告 ──
     async loadAnnouncement() {
@@ -253,11 +253,11 @@ export default {
     async authenticate(path, formdata) {
       const response = await axios.post(
         `${GetAuthBase()}${path}`,
-        { email: formdata.email, password: formdata.password, language: 'zh' },
+        { email: formdata.email, password: formdata.password, language: localeTag.value },
         { withCredentials: true },
       )
       const token = response.data?.token
-      if (!token) throw new Error('响应缺少 token')
+      if (!token) throw new Error('missing token in response')
       SaveToken(token)
       await this.initLoginStatus()
     },
@@ -268,7 +268,7 @@ export default {
         if (page?.loginDone) page.loginDone()
       } catch (err) {
         console.error('登录失败', err)
-        this.loginError = err.response?.data?.error || '登录失败：邮箱或密码错误'
+        this.loginError = err.response?.data?.error || this.$t('app.loginFailed')
       }
     },
     async signUp(formdata) {
@@ -277,7 +277,7 @@ export default {
         await this.authenticate('/auth/register', formdata)
       } catch (err) {
         console.error('注册失败', err)
-        this.loginError = err.response?.data?.error || '注册失败：该邮箱可能已被占用'
+        this.loginError = err.response?.data?.error || this.$t('app.signUpFailed')
       }
     },
     async logOut() {

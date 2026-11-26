@@ -1,0 +1,123 @@
+{
+  "title": "プロフィール",
+  "loginPrompt": {
+    "title": "ログインしてください",
+    "desc": "ログインすると、プロフィールの管理やアカウント連携ができます",
+    "backHome": "ホームに戻る"
+  },
+  "avatar": {
+    "change": "クリックしてアイコンを変更"
+  },
+  "info": {
+    "noNickname": "ニックネーム未設定",
+    "registeredAt": "登録日時：",
+    "lastLogin": "前回のログイン：",
+    "loginIp": "ログイン IP：",
+    "hideIp": "非表示",
+    "showIp": "クリックで表示"
+  },
+  "email": {
+    "verified": "認証済み",
+    "unverified": "未認証",
+    "sendVerify": "確認メールを送信"
+  },
+  "form": {
+    "nickname": "ニックネーム",
+    "bio": "自己紹介",
+    "email": "メールアドレス",
+    "gender": "性別",
+    "birthday": "誕生日",
+    "country": "国 / 地域",
+    "notSet": "未設定",
+    "language": "言語",
+    "save": "プロフィールを保存"
+  },
+  "gender": {
+    "unknown": "非公開",
+    "male": "男性",
+    "female": "女性",
+    "other": "その他"
+  },
+  "visibility": {
+    "private": "自分のみ",
+    "public": "公開"
+  },
+  "password": {
+    "changeTitle": "パスワードを変更",
+    "setTitle": "パスワードを設定",
+    "noPasswordHint": "このアカウントは外部サービスでログインしており、パスワードが未設定です。設定すると、メールアドレス {email} とパスワードでログインできます。",
+    "newPassword": "新しいパスワード（6文字以上）",
+    "confirmPassword": "新しいパスワード（確認）",
+    "currentPassword": "現在のパスワード"
+  },
+  "providers": {
+    "title": "外部アカウント連携",
+    "hint": "連携すると、各サービスで直接ログインできます。各サービスにつき 1 アカウントのみ連携できます。",
+    "linked": "連携済み",
+    "notLinked": "未連携",
+    "unlink": "連携解除",
+    "link": "連携",
+    "onlyLoginMethod": "これが唯一のログイン方法です。連携を解除する前に、他のアカウントを連携してください。"
+  },
+  "countries": {
+    "CN": "中国",
+    "TW": "台湾（中国）",
+    "HK": "香港（中国）",
+    "MO": "マカオ（中国）",
+    "JP": "日本",
+    "KR": "韓国",
+    "US": "アメリカ",
+    "CA": "カナダ",
+    "GB": "イギリス",
+    "DE": "ドイツ",
+    "FR": "フランス",
+    "AU": "オーストラリア",
+    "SG": "シンガポール",
+    "MY": "マレーシア",
+    "TH": "タイ",
+    "VN": "ベトナム",
+    "ID": "インドネシア",
+    "PH": "フィリピン",
+    "IN": "インド",
+    "RU": "ロシア",
+    "BR": "ブラジル"
+  },
+  "toast": {
+    "loadFailed": "読み込み失敗",
+    "profileLoadFailed": "プロフィールの読み込みに失敗しました",
+    "identitiesLoadFailed": "連携情報の読み込みに失敗しました",
+    "fileTooLarge": "ファイルが大きすぎます",
+    "avatarTooLarge": "アイコンは 2MB 以下にしてください",
+    "updated": "更新しました",
+    "avatarUpdated": "アイコンを更新しました",
+    "uploadFailed": "アップロード失敗",
+    "avatarUploadFailed": "アイコンのアップロードに失敗しました",
+    "saved": "保存しました",
+    "profileSaved": "プロフィールを更新しました",
+    "saveFailed": "保存失敗",
+    "profileSaveFailed": "プロフィールの保存に失敗しました",
+    "sent": "送信しました",
+    "verifySent": "確認メールをメールアドレス宛に送信しました",
+    "sendFailed": "送信失敗",
+    "verifySendFailed": "確認メールの送信に失敗しました",
+    "mismatch": "入力が一致しません",
+    "mismatchDetail": "新しいパスワードをもう一度確認してください",
+    "changed": "変更しました",
+    "passwordChanged": "パスワードを変更しました",
+    "changeFailed": "変更失敗",
+    "passwordChangeFailed": "パスワードの変更に失敗しました。現在のパスワードを確認してください",
+    "setDone": "設定しました",
+    "passwordSet": "パスワードを設定しました。メールアドレスとパスワードでログインできます",
+    "setFailed": "設定失敗",
+    "passwordSetFailed": "パスワードの設定に失敗しました",
+    "linkSuccess": "連携しました",
+    "linked": "{provider} アカウントを連携しました",
+    "thirdParty": "外部サービス",
+    "linkFailed": "連携失敗",
+    "linkFailedRetry": "連携に失敗しました。もう一度お試しください",
+    "confirmUnlink": "{provider} アカウントの連携を解除しますか？",
+    "unlinked": "連携を解除しました",
+    "unlinkedDetail": "{provider} アカウントの連携を解除しました",
+    "unlinkFailed": "連携解除に失敗しました"
+  }
+}

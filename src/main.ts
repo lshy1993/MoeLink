@@ -2,8 +2,10 @@ import Aura from '@primeuix/themes/aura'
 import PrimeVue from 'primevue/config'
 import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
-import { createApp } from 'vue'
+import { createApp, watch } from 'vue'
 import App from './App.vue'
+import { currentLang, i18n } from './i18n'
+import { PRIME_LOCALES } from './i18n/primevue'
 import router from './router'
 import 'primeicons/primeicons.css'
 
@@ -43,10 +45,14 @@ axios.interceptors.response.use(undefined, async (error) => {
     config.__retried = true
     const result = await refreshAccessToken()
     if (result === 'ok') {
-      config.headers = { ...config.headers, Authorization: `Bearer ${func.GetToken()}` }
+      config.headers = {
+        ...config.headers,
+        Authorization: `Bearer ${func.GetToken()}`,
+      }
       return axios(config)
     }
-    if (result === 'none') window.dispatchEvent(new Event('moelink:session-expired'))
+    if (result === 'none')
+      window.dispatchEvent(new Event('moelink:session-expired'))
   }
   throw error
 })
@@ -57,11 +63,22 @@ async function bootstrap() {
   const app = createApp(App)
 
   app.use(router)
+  app.use(i18n)
   app.use(PrimeVue, {
     theme: { preset: Aura },
     ripple: true,
     license: import.meta.env.VITE_PRIMEUI_LICENSE_KEY || undefined,
   })
+  // PrimeVue 内置组件文案跟随界面语言
+  watch(
+    currentLang,
+    (lang) =>
+      Object.assign(
+        app.config.globalProperties.$primevue.config.locale,
+        PRIME_LOCALES[lang],
+      ),
+    { immediate: true },
+  )
   app.use(ToastService)
   app.use(ConfirmationService)
 

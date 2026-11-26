@@ -1,0 +1,12 @@
+{
+  "buildTime": "构建时间：{time}",
+  "loginFailed": "登录失败：邮箱或密码错误",
+  "signUpFailed": "注册失败：该邮箱可能已被占用",
+  "oauthErrors": {
+    "authorization_denied": "已取消第三方登录",
+    "invalid_state": "登录验证已过期，请重试",
+    "provider_failed": "第三方账号验证失败，请重试",
+    "account_failed": "账号登录失败，请联系管理员",
+    "default": "第三方登录失败，请重试"
+  }
+}

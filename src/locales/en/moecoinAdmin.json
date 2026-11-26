@@ -1,0 +1,57 @@
+{
+  "stats": {
+    "totalSupply": "MoeCoin total supply",
+    "wallets": "Wallets",
+    "checkinsToday": "Check-ins today",
+    "tipsToday": "Tips today",
+    "transfersToday": "Transfers today"
+  },
+  "settings": {
+    "title": "Check-in & limit settings",
+    "save": "Save settings",
+    "unlimited": "unlimited",
+    "hint": "Current max daily check-in reward: about {maxReward} MoeCoin. Regular users can transfer out up to {daily} per day and {monthly} per month (admins are exempt).",
+    "fields": {
+      "checkin_base_reward": "Base check-in reward",
+      "checkin_streak_bonus": "Extra reward per streak day",
+      "checkin_streak_cap": "Streak bonus cap (days)",
+      "transfer_daily_limit": "Daily transfer limit (0 = unlimited)",
+      "transfer_monthly_limit": "Monthly transfer limit (0 = unlimited)",
+      "transfer_min": "Minimum per transfer",
+      "tip_min": "Minimum per tip",
+      "bounty_min": "Minimum bounty for posts",
+      "initial_bonus": "New user wallet bonus"
+    }
+  },
+  "grant": {
+    "title": "Grant / deduct MoeCoin",
+    "desc": "Admin actions are not subject to any limits. A negative amount deducts coins (fails if the balance is insufficient).",
+    "targetUid": "Target user UID",
+    "amount": "Amount (can be negative)",
+    "note": "Note",
+    "notePlaceholder": "Reason (optional)",
+    "confirm": "Confirm",
+    "confirmGrant": "Confirm grant",
+    "confirmDeduct": "Confirm deduction"
+  },
+  "tx": {
+    "title": "Recent transactions (all users)",
+    "time": "Time",
+    "user": "User",
+    "type": "Type",
+    "amount": "Amount",
+    "balance": "Balance",
+    "counterparty": "Counterparty",
+    "note": "Note"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "settingsLoadFailed": "Failed to load settings",
+    "txLoadFailed": "Failed to load transactions",
+    "settingsSaved": "Settings saved",
+    "saveFailed": "Failed to save",
+    "grantSuccess": "Done",
+    "grantDetail": "The balance of UID {uid} is now {balance} MoeCoin",
+    "actionFailed": "Action failed"
+  }
+}

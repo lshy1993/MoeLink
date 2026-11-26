@@ -1,0 +1,104 @@
+{
+  "login": {
+    "title": "Please sign in",
+    "desc": "Sign in to use your MoeCoin wallet",
+    "backToForum": "Back to Forum"
+  },
+  "title": "MoeCoin Wallet",
+  "transfer": {
+    "button": "Transfer",
+    "dialogTitle": "Transfer to another user 🪙",
+    "toUid": "Recipient UID",
+    "amount": "MoeCoin amount",
+    "message": "Message (optional, up to 200 characters)",
+    "myUid": "My UID: {uid} (the recipient can find their UID in their profile)",
+    "cancel": "Cancel",
+    "confirm": "Confirm transfer"
+  },
+  "balance": {
+    "label": "MoeCoin Balance",
+    "unlimited": "No limit",
+    "limitLine": "Sent today {todaySent} / {todayLimit} · This month {monthSent} / {monthLimit}"
+  },
+  "checkin": {
+    "title": "Daily Check-in",
+    "hint": "Longer streaks earn bigger rewards",
+    "now": "Check in now",
+    "doneButton": "Checked in today · {n}-day streak",
+    "rule": "Reward = {base} + streak bonus (+{bonus} per day, capped at {cap} days)",
+    "calendarTitle": "Check-in dates",
+    "calendarLegend": "Checked in"
+  },
+  "tx": {
+    "title": "Transactions",
+    "incomeTotal": "Total income",
+    "expenseTotal": "Total expenses",
+    "incomePeriod": "Income for period",
+    "expensePeriod": "Expenses for period",
+    "filterAria": "Filter by income or expense",
+    "filters": {
+      "all": "All",
+      "income": "Income",
+      "expense": "Expense"
+    },
+    "granularityAria": "Time range",
+    "granularity": {
+      "all": "All time",
+      "month": "By month",
+      "year": "By year"
+    },
+    "yearAria": "Year",
+    "monthAria": "Month",
+    "yearOption": "{n}",
+    "monthOption": "Month {n}",
+    "counterparty": "Counterparty UID {uid}",
+    "emptyAll": "No transactions yet. Check in to earn your first MoeCoin!",
+    "emptyFiltered": "No transactions match the filters",
+    "loadMore": "Load more"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "calendarLoadFailed": "Failed to load check-in calendar",
+    "walletLoadFailed": "Failed to load wallet info",
+    "txLoadFailed": "Failed to load transactions",
+    "checkinSuccess": "Checked in +{reward} MoeCoin",
+    "checkinStreak": "{streak}-day check-in streak",
+    "alreadyCheckedIn": "You've already checked in today",
+    "checkinFailed": "Check-in failed",
+    "transferSuccess": "Transferred {amount} MoeCoin",
+    "transferSuccessDetail": "Recipient has received it. Your balance is now {balance}",
+    "transferFailed": "Transfer failed"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{n} min ago",
+    "hoursAgo": "{n} hr ago",
+    "daysAgo": "{n} days ago"
+  },
+  "txTypes": {
+    "initial": "Welcome bonus",
+    "checkin": "Check-in reward",
+    "stock_buy": "Stock purchase",
+    "stock_sell": "Stock sale",
+    "stock_deposit": "Transfer to brokerage account",
+    "stock_withdraw": "Transfer from brokerage account",
+    "tip_sent": "Tip sent",
+    "tip_received": "Tip received",
+    "transfer_sent": "Transfer sent",
+    "transfer_received": "Transfer received",
+    "bounty_escrow": "Bounty escrow",
+    "bounty_received": "Bounty received",
+    "bounty_refund": "Bounty refund",
+    "purchase": "Purchase",
+    "sale": "Sales income",
+    "refund": "Order refund",
+    "refund_out": "Refund paid",
+    "group_buy_hold": "Group buy deposit",
+    "group_buy_sale": "Group buy income",
+    "group_buy_payout": "Group buy payout",
+    "group_buy_refund": "Group buy refund",
+    "admin_grant": "Admin grant",
+    "admin_deduct": "Admin deduction",
+    "other": "Other"
+  }
+}

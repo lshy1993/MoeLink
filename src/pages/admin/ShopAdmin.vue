@@ -4,23 +4,23 @@
     <div class="statCards" v-if="stats">
       <div class="statCard">
         <div class="num">{{ stats.products }}</div>
-        <div class="label">商品（{{ stats.published }} 上架）</div>
+        <div class="label">{{ $t('shopAdmin.stats.products', { published: stats.published }) }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ stats.orders }}</div>
-        <div class="label">订单总数</div>
+        <div class="label">{{ $t('shopAdmin.stats.orders') }}</div>
       </div>
       <div class="statCard warn">
         <div class="num">{{ stats.pending_ship }}</div>
-        <div class="label">待发货</div>
+        <div class="label">{{ $t('shopAdmin.stats.pendingShip') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ formatCoin(stats.revenue_total) }}</div>
-        <div class="label">累计收入</div>
+        <div class="label">{{ $t('shopAdmin.stats.revenueTotal') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ formatCoin(stats.revenue_today) }}</div>
-        <div class="label">今日收入</div>
+        <div class="label">{{ $t('shopAdmin.stats.revenueToday') }}</div>
       </div>
     </div>
 
@@ -34,12 +34,12 @@
     <template v-if="tab === 'products'">
       <div class="listCard">
         <div class="productToolbar">
-          <h2>全部商品</h2>
-          <Button label="上架新商品" icon="pi pi-plus" @click="openCreateDialog" />
+          <h2>{{ $t('shopAdmin.products.title') }}</h2>
+          <Button :label="$t('shopAdmin.products.new')" icon="pi pi-plus" @click="openCreateDialog" />
         </div>
         <DataTable :value="products" :loading="loadingProducts" dataKey="id">
           <Column field="id" header="ID" style="width: 52px" />
-          <Column header="商品" style="min-width: 200px">
+          <Column :header="$t('shopAdmin.products.product')" style="min-width: 200px">
             <template #body="{ data }">
               <span class="prodEmoji">{{ data.emoji }}</span>
               <span class="prodTitle">{{ data.title }}</span>
@@ -49,34 +49,34 @@
               </router-link>
             </template>
           </Column>
-          <Column header="价格" style="width: 90px">
+          <Column :header="$t('shopAdmin.products.price')" style="width: 90px">
             <template #body="{ data }">{{ formatCoin(data.price_moecoin) }}</template>
           </Column>
-          <Column header="库存" style="width: 80px">
+          <Column :header="$t('shopAdmin.products.stock')" style="width: 80px">
             <template #body="{ data }">
               <span :class="{ outOfStock: data.stock === 0 }">
-                {{ data.stock === -1 ? '不限' : data.stock }}
+                {{ data.stock === -1 ? $t('shopAdmin.products.unlimited') : data.stock }}
               </span>
             </template>
           </Column>
-          <Column header="已售" style="width: 66px">
+          <Column :header="$t('shopAdmin.products.sold')" style="width: 66px">
             <template #body="{ data }">{{ data.sold }}</template>
           </Column>
-          <Column header="状态" style="width: 84px">
+          <Column :header="$t('shopAdmin.products.status')" style="width: 84px">
             <template #body="{ data }">
-              <Tag v-if="data.status === 'published'" value="已上架" severity="success" />
-              <Tag v-else-if="data.status === 'draft'" value="草稿" severity="secondary" />
-              <Tag v-else value="已下架" severity="warn" />
+              <Tag v-if="data.status === 'published'" :value="$t('shopAdmin.productStatus.published')" severity="success" />
+              <Tag v-else-if="data.status === 'draft'" :value="$t('shopAdmin.productStatus.draft')" severity="secondary" />
+              <Tag v-else :value="$t('shopAdmin.productStatus.archived')" severity="warn" />
             </template>
           </Column>
-          <Column header="操作" style="width: 190px">
+          <Column :header="$t('shopAdmin.products.actions')" style="width: 190px">
             <template #body="{ data }">
-              <Button label="编辑" size="small" outlined @click="editProduct(data)" />
-              <Button v-if="data.status !== 'published'" label="上架" size="small" severity="success"
+              <Button :label="$t('shopAdmin.products.edit')" size="small" outlined @click="editProduct(data)" />
+              <Button v-if="data.status !== 'published'" :label="$t('shopAdmin.products.publish')" size="small" severity="success"
                 outlined style="margin-left: 6px" @click="quickPublish(data)" />
-              <Button v-else label="下架" size="small" severity="warn" outlined
+              <Button v-else :label="$t('shopAdmin.products.archive')" size="small" severity="warn" outlined
                 style="margin-left: 6px" @click="quickArchive(data)" />
-              <Button label="删除" size="small" severity="danger" outlined
+              <Button :label="$t('shopAdmin.products.delete')" size="small" severity="danger" outlined
                 style="margin-left: 6px" @click="deleteProduct(data)" />
             </template>
           </Column>
@@ -84,39 +84,39 @@
       </div>
 
       <Dialog v-model:visible="productDialogVisible" modal
-        :header="form.id ? `编辑商品 #${form.id}` : '上架新商品'"
+        :header="form.id ? $t('shopAdmin.dialog.editTitle', { id: form.id }) : $t('shopAdmin.products.new')"
         :style="{ width: 'min(900px, 94vw)' }"
         :breakpoints="{ '900px': '96vw' }">
         <div class="editorCard">
           <div class="formRow">
-            <InputText v-model="form.title" placeholder="商品名称" maxlength="200" class="titleInput" />
-            <InputText v-model="form.emoji" placeholder="封面 emoji" maxlength="8" class="emojiInput" />
-            <InputNumber v-model="form.price_moecoin" placeholder="价格 MoeCoin" :min="0"
+            <InputText v-model="form.title" :placeholder="$t('shopAdmin.dialog.titlePlaceholder')" maxlength="200" class="titleInput" />
+            <InputText v-model="form.emoji" :placeholder="$t('shopAdmin.dialog.emojiPlaceholder')" maxlength="8" class="emojiInput" />
+            <InputNumber v-model="form.price_moecoin" :placeholder="$t('shopAdmin.dialog.pricePlaceholder')" :min="0"
               :useGrouping="false" class="priceInput" />
-            <InputNumber v-model="form.stock" placeholder="库存(-1不限)" :min="-1"
+            <InputNumber v-model="form.stock" :placeholder="$t('shopAdmin.dialog.stockPlaceholder')" :min="-1"
               :useGrouping="false" class="stockInput" />
             <Select v-model="form.status" :options="statusOptions" optionLabel="label"
               optionValue="value" style="width: 110px" />
           </div>
           <div style="margin-top: 10px">
-            <InputText v-model="form.image_url" placeholder="图片链接（可选，缺省用 emoji 封面）"
+            <InputText v-model="form.image_url" :placeholder="$t('shopAdmin.dialog.imagePlaceholder')"
               maxlength="500" class="w-full" />
           </div>
           <div class="editorPane">
             <div class="editorCol">
-              <div class="paneLabel">商品详情（Markdown）</div>
+              <div class="paneLabel">{{ $t('shopAdmin.dialog.detailLabel') }}</div>
               <Textarea v-model="form.content_md" autoResize
-                placeholder="# 商品介绍&#10;&#10;**材质**、尺寸、发货说明等" class="mdInput" />
+                :placeholder="$t('shopAdmin.dialog.contentPlaceholder')" class="mdInput" />
             </div>
             <div class="editorCol">
-              <div class="paneLabel">预览</div>
+              <div class="paneLabel">{{ $t('shopAdmin.dialog.preview') }}</div>
               <div class="mdPreview" v-html="previewHtml"></div>
             </div>
           </div>
         </div>
         <template #footer>
-          <Button label="取消" severity="secondary" text @click="closeProductDialog" />
-          <Button :label="form.id ? '保存修改' : '创建商品'" icon="pi pi-check"
+          <Button :label="$t('shopAdmin.dialog.cancel')" severity="secondary" text @click="closeProductDialog" />
+          <Button :label="form.id ? $t('shopAdmin.dialog.saveChanges') : $t('shopAdmin.dialog.create')" icon="pi pi-check"
             :disabled="!form.title || !canSave" @click="saveProduct" />
         </template>
       </Dialog>
@@ -126,52 +126,52 @@
     <template v-else-if="tab === 'orders'">
       <div class="listCard">
         <div class="orderToolbar">
-          <h2>订单列表</h2>
+          <h2>{{ $t('shopAdmin.orders.title') }}</h2>
           <Select v-model="orderStatus" :options="orderStatusOptions" optionLabel="label"
             optionValue="value" size="small" style="width: 140px" @change="loadOrders" />
         </div>
         <DataTable :value="orders" :loading="loadingOrders" dataKey="id">
-          <Column header="单号" style="width: 130px">
+          <Column :header="$t('shopAdmin.orders.orderNo')" style="width: 130px">
             <template #body="{ data }">
               <span class="orderNo">{{ data.order_no }}</span>
             </template>
           </Column>
-          <Column header="买家" style="width: 76px">
+          <Column :header="$t('shopAdmin.orders.buyer')" style="width: 76px">
             <template #body="{ data }">UID {{ data.user_uid }}</template>
           </Column>
-          <Column header="商品" style="min-width: 180px">
+          <Column :header="$t('shopAdmin.orders.product')" style="min-width: 180px">
             <template #body="{ data }">{{ data.product_title }} x{{ data.quantity }}</template>
           </Column>
-          <Column header="金额" style="width: 90px">
+          <Column :header="$t('shopAdmin.orders.amount')" style="width: 90px">
             <template #body="{ data }">
               <b>{{ formatCoin(data.total_price) }}</b>
             </template>
           </Column>
-          <Column header="支付" style="width: 84px">
+          <Column :header="$t('shopAdmin.orders.payment')" style="width: 84px">
             <template #body="{ data }">
-              <Tag v-if="data.payment_status === 'paid'" value="已支付" severity="success" />
-              <Tag v-else-if="data.payment_status === 'refunded'" value="已退款" severity="info" />
-              <Tag v-else value="待支付" severity="warn" />
+              <Tag v-if="data.payment_status === 'paid'" :value="$t('shopAdmin.payment.paid')" severity="success" />
+              <Tag v-else-if="data.payment_status === 'refunded'" :value="$t('shopAdmin.payment.refunded')" severity="info" />
+              <Tag v-else :value="$t('shopAdmin.payment.pending')" severity="warn" />
             </template>
           </Column>
-          <Column header="履约" style="width: 84px">
+          <Column :header="$t('shopAdmin.orders.fulfillment')" style="width: 84px">
             <template #body="{ data }">
               <Tag :value="fulfillLabel(data.fulfillment_status)"
                 :severity="fulfillSeverity(data.fulfillment_status)" />
             </template>
           </Column>
-          <Column header="下单时间" style="width: 110px">
+          <Column :header="$t('shopAdmin.orders.createdAt')" style="width: 110px">
             <template #body="{ data }">{{ formatDate(data.created_at) }}</template>
           </Column>
-          <Column header="操作" style="width: 200px">
+          <Column :header="$t('shopAdmin.orders.actions')" style="width: 200px">
             <template #body="{ data }">
               <template v-if="data.payment_status === 'paid' && data.fulfillment_status === 'pending_ship'">
-                <Button label="发货" size="small" severity="success" outlined @click="shipOrder(data)" />
+                <Button :label="$t('shopAdmin.orders.ship')" size="small" severity="success" outlined @click="shipOrder(data)" />
               </template>
               <template v-else-if="data.fulfillment_status === 'shipped'">
-                <Button label="完成" size="small" outlined @click="completeOrder(data)" />
+                <Button :label="$t('shopAdmin.orders.complete')" size="small" outlined @click="completeOrder(data)" />
               </template>
-              <Button v-if="data.payment_status === 'paid'" label="退款" size="small"
+              <Button v-if="data.payment_status === 'paid'" :label="$t('shopAdmin.orders.refund')" size="small"
                 severity="danger" outlined style="margin-left: 6px" @click="refundOrder(data)" />
             </template>
           </Column>
@@ -182,15 +182,15 @@
     <!-- 设置 -->
     <template v-else>
       <div class="listCard settingsCard">
-        <h2>萌购设置</h2>
+        <h2>{{ $t('shopAdmin.settings.title') }}</h2>
         <div class="settingRow">
-          <label>销售收入入账账户 UID</label>
+          <label>{{ $t('shopAdmin.settings.revenueUid') }}</label>
           <InputNumber v-model="settingsForm.revenue_uid" :min="1" :useGrouping="false" />
         </div>
         <p class="settingHint">
-          所有商品销售收入（MoeCoin）将进入该账户钱包；退款时也从该账户扣回。
+          {{ $t('shopAdmin.settings.hint') }}
         </p>
-        <Button label="保存设置" :loading="savingSettings" @click="saveSettings" />
+        <Button :label="$t('shopAdmin.settings.save')" :loading="savingSettings" @click="saveSettings" />
       </div>
     </template>
   </div>
@@ -213,13 +213,9 @@ import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
 import { formatCoin } from '@/pages/wallet/shared'
 import { GetApi, GetToken } from '@/utils'
+import { localeTag } from '@/i18n'
 
-const FULFILL_LABELS = {
-  pending_ship: '待发货',
-  shipped: '已发货',
-  done: '已完成',
-  cancelled: '已取消',
-}
+const FULFILL_STATUSES = ['pending_ship', 'shipped', 'done', 'cancelled']
 const FULFILL_SEV = {
   pending_ship: 'warn',
   shipped: 'info',
@@ -250,11 +246,6 @@ export default {
   data() {
     return {
       tab: 'products',
-      tabs: [
-        { key: 'products', label: '🛍️ 商品管理' },
-        { key: 'orders', label: '📦 订单管理' },
-        { key: 'settings', label: '⚙️ 设置' },
-      ],
       stats: null,
       products: [],
       loadingProducts: false,
@@ -262,18 +253,6 @@ export default {
       orders: [],
       loadingOrders: false,
       orderStatus: '',
-      orderStatusOptions: [
-        { label: '全部状态', value: '' },
-        { label: '待发货', value: 'pending_ship' },
-        { label: '已发货', value: 'shipped' },
-        { label: '已完成', value: 'done' },
-        { label: '已取消', value: 'cancelled' },
-      ],
-      statusOptions: [
-        { label: '草稿', value: 'draft' },
-        { label: '上架', value: 'published' },
-        { label: '下架', value: 'archived' },
-      ],
       form: {
         id: null,
         title: '',
@@ -289,6 +268,35 @@ export default {
     }
   },
   computed: {
+    tabs() {
+      return [
+        { key: 'products', label: this.$t('shopAdmin.tabs.products') },
+        { key: 'orders', label: this.$t('shopAdmin.tabs.orders') },
+        { key: 'settings', label: this.$t('shopAdmin.tabs.settings') },
+      ]
+    },
+    orderStatusOptions() {
+      return [
+        { label: this.$t('shopAdmin.orders.allStatuses'), value: '' },
+        ...FULFILL_STATUSES.map((value) => ({
+          label: this.$t(`shopAdmin.fulfillment.${value}`),
+          value,
+        })),
+      ]
+    },
+    statusOptions() {
+      return [
+        { label: this.$t('shopAdmin.statusOptions.draft'), value: 'draft' },
+        {
+          label: this.$t('shopAdmin.statusOptions.published'),
+          value: 'published',
+        },
+        {
+          label: this.$t('shopAdmin.statusOptions.archived'),
+          value: 'archived',
+        },
+      ]
+    },
     canSave() {
       return (
         this.form.price_moecoin !== null &&
@@ -298,7 +306,7 @@ export default {
     },
     previewHtml() {
       if (!this.form.content_md)
-        return '<p class="ph">输入 Markdown 即时预览</p>'
+        return `<p class="ph">${this.$t('shopAdmin.dialog.previewEmpty')}</p>`
       return DOMPurify.sanitize(marked.parse(this.form.content_md))
     },
   },
@@ -309,7 +317,9 @@ export default {
   methods: {
     formatCoin,
     fulfillLabel(s) {
-      return FULFILL_LABELS[s] || s
+      return FULFILL_STATUSES.includes(s)
+        ? this.$t(`shopAdmin.fulfillment.${s}`)
+        : s
     },
     fulfillSeverity(s) {
       return FULFILL_SEV[s] || 'secondary'
@@ -319,7 +329,7 @@ export default {
     },
     formatDate(d) {
       if (!d) return '—'
-      return new Date(d).toLocaleDateString('zh-CN')
+      return new Date(d).toLocaleDateString(localeTag.value)
     },
     async loadProducts() {
       this.loadingProducts = true
@@ -336,8 +346,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '商品列表加载失败',
+          summary: this.$t('shopAdmin.toast.loadFailed'),
+          detail: this.$t('shopAdmin.toast.productsLoadFailed'),
           life: 3000,
         })
       }
@@ -354,8 +364,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '订单加载失败',
+          summary: this.$t('shopAdmin.toast.loadFailed'),
+          detail: this.$t('shopAdmin.toast.ordersLoadFailed'),
           life: 3000,
         })
       }
@@ -383,7 +393,7 @@ export default {
           )
           this.toast.add({
             severity: 'success',
-            summary: '商品已更新',
+            summary: this.$t('shopAdmin.toast.productUpdated'),
             life: 2000,
           })
         } else {
@@ -392,17 +402,18 @@ export default {
           })
           this.toast.add({
             severity: 'success',
-            summary: '商品已创建',
+            summary: this.$t('shopAdmin.toast.productCreated'),
             life: 2000,
           })
         }
         this.resetForm()
         this.loadProducts()
       } catch (err) {
-        const msg = err.response?.data?.error || '保存失败'
+        const msg =
+          err.response?.data?.error || this.$t('shopAdmin.toast.saveFailed')
         this.toast.add({
           severity: 'error',
-          summary: '保存失败',
+          summary: this.$t('shopAdmin.toast.saveFailed'),
           detail: msg,
           life: 3000,
         })
@@ -431,12 +442,12 @@ export default {
       this.resetForm()
     },
     async quickPublish(row) {
-      await this.updateStatus(row, 'published', '上架')
+      await this.updateStatus(row, 'published')
     },
     async quickArchive(row) {
-      await this.updateStatus(row, 'archived', '下架')
+      await this.updateStatus(row, 'archived')
     },
-    async updateStatus(row, status, label) {
+    async updateStatus(row, status) {
       // 状态快捷切换：先拉详情拿全文（公开接口拿不到草稿正文时仅保留已有字段）
       const payload = {
         title: row.title,
@@ -453,15 +464,16 @@ export default {
         })
         this.toast.add({
           severity: 'success',
-          summary: `已${label}`,
+          summary: this.$t(`shopAdmin.toast.status.${status}`),
           life: 2000,
         })
         this.loadProducts()
       } catch (err) {
-        const msg = err.response?.data?.error || `${label}失败`
+        const failed = this.$t(`shopAdmin.toast.statusFailed.${status}`)
+        const msg = err.response?.data?.error || failed
         this.toast.add({
           severity: 'error',
-          summary: `${label}失败`,
+          summary: failed,
           detail: msg,
           life: 3000,
         })
@@ -469,11 +481,13 @@ export default {
     },
     deleteProduct(row) {
       this.confirmService.require({
-        message: `彻底删除「${row.title}」？历史订单仍会保留该商品快照。`,
-        header: '删除商品',
+        message: this.$t('shopAdmin.confirm.deleteMessage', {
+          title: row.title,
+        }),
+        header: this.$t('shopAdmin.confirm.deleteHeader'),
         icon: 'pi pi-exclamation-triangle',
-        acceptLabel: '删除',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('shopAdmin.products.delete'),
+        rejectLabel: this.$t('shopAdmin.dialog.cancel'),
         accept: async () => {
           try {
             await axios.delete(GetApi(`/shop/admin/products/${row.id}`), {
@@ -481,16 +495,18 @@ export default {
             })
             this.toast.add({
               severity: 'success',
-              summary: '已删除',
+              summary: this.$t('shopAdmin.toast.deleted'),
               life: 2000,
             })
             if (this.form.id === row.id) this.resetForm()
             this.loadProducts()
           } catch (err) {
-            const msg = err.response?.data?.error || '删除失败'
+            const msg =
+              err.response?.data?.error ||
+              this.$t('shopAdmin.toast.deleteFailed')
             this.toast.add({
               severity: 'error',
-              summary: '删除失败',
+              summary: this.$t('shopAdmin.toast.deleteFailed'),
               detail: msg,
               life: 3000,
             })
@@ -507,13 +523,18 @@ export default {
             headers: this.headers(),
           },
         )
-        this.toast.add({ severity: 'success', summary: '已发货', life: 2000 })
+        this.toast.add({
+          severity: 'success',
+          summary: this.$t('shopAdmin.toast.shipped'),
+          life: 2000,
+        })
         this.loadOrders()
       } catch (err) {
-        const msg = err.response?.data?.error || '操作失败'
+        const msg =
+          err.response?.data?.error || this.$t('shopAdmin.toast.actionFailed')
         this.toast.add({
           severity: 'error',
-          summary: '发货失败',
+          summary: this.$t('shopAdmin.toast.shipFailed'),
           detail: msg,
           life: 3000,
         })
@@ -530,15 +551,16 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: '订单已完成',
+          summary: this.$t('shopAdmin.toast.orderCompleted'),
           life: 2000,
         })
         this.loadOrders()
       } catch (err) {
-        const msg = err.response?.data?.error || '操作失败'
+        const msg =
+          err.response?.data?.error || this.$t('shopAdmin.toast.actionFailed')
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
+          summary: this.$t('shopAdmin.toast.actionFailed'),
           detail: msg,
           life: 3000,
         })
@@ -546,11 +568,15 @@ export default {
     },
     refundOrder(row) {
       this.confirmService.require({
-        message: `退款订单 ${row.order_no}（${formatCoin(row.total_price)} MoeCoin 将退回买家 UID ${row.user_uid}，库存恢复）？`,
-        header: '订单退款',
+        message: this.$t('shopAdmin.confirm.refundMessage', {
+          orderNo: row.order_no,
+          amount: formatCoin(row.total_price),
+          uid: row.user_uid,
+        }),
+        header: this.$t('shopAdmin.confirm.refundHeader'),
         icon: 'pi pi-exclamation-triangle',
-        acceptLabel: '确认退款',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('shopAdmin.confirm.refundAccept'),
+        rejectLabel: this.$t('shopAdmin.dialog.cancel'),
         accept: async () => {
           try {
             await axios.post(
@@ -562,15 +588,17 @@ export default {
             )
             this.toast.add({
               severity: 'success',
-              summary: '已退款',
+              summary: this.$t('shopAdmin.toast.refunded'),
               life: 2000,
             })
             this.loadOrders()
           } catch (err) {
-            const msg = err.response?.data?.error || '退款失败'
+            const msg =
+              err.response?.data?.error ||
+              this.$t('shopAdmin.toast.refundFailed')
             this.toast.add({
               severity: 'error',
-              summary: '退款失败',
+              summary: this.$t('shopAdmin.toast.refundFailed'),
               detail: msg,
               life: 3000,
             })
@@ -588,14 +616,15 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: '设置已保存',
+          summary: this.$t('shopAdmin.toast.settingsSaved'),
           life: 2000,
         })
       } catch (err) {
-        const msg = err.response?.data?.error || '保存失败'
+        const msg =
+          err.response?.data?.error || this.$t('shopAdmin.toast.saveFailed')
         this.toast.add({
           severity: 'error',
-          summary: '保存失败',
+          summary: this.$t('shopAdmin.toast.saveFailed'),
           detail: msg,
           life: 3000,
         })

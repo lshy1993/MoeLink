@@ -1,0 +1,45 @@
+{
+  "common": {
+    "player": "プレイヤー",
+    "listSeparator": "、",
+    "solvedBy": "{name} さんがクリア済み",
+    "solvedByAt": "{name} さんがクリア済み · {time}",
+    "zoomedInToFill": "拡大すると入力できます"
+  },
+  "page": {
+    "title": "数独ワールド",
+    "subtitle": "全プレイヤーが同じ巨大な盤面を共有 · 完成すると永久にロック",
+    "online": "オンライン {count}",
+    "chunk": "ブロック {x}, {y}",
+    "jumpToChunk": "ブロックへ移動",
+    "zoomOut": "縮小",
+    "zoomIn": "拡大",
+    "resetView": "表示をリセット",
+    "goHome": "原点に戻る",
+    "hint": "マスをクリックしてからキーボードの 1-9 または右下のキーパッドで入力、0 / Backspace で消去できます。ホイールでズーム、中ボタンまたはスペース + 左ドラッグでマップを移動でき、盤面や空白部分のドラッグでも移動できます（5px 以上動かすとドラッグ開始）。ブロック左上には挑戦中のプレイヤーを表示します。緑の問題はクリア済みで、ホバーするとクリアしたプレイヤーと時刻を確認できます。"
+  },
+  "jump": {
+    "title": "ブロックへ移動",
+    "rangeHint": "座標の範囲 -{radius} ~ {radius}",
+    "confirm": "移動",
+    "cancel": "キャンセル"
+  },
+  "pad": {
+    "givenLocked": "問題の既定の数字は変更できません",
+    "loginToFill": "ログインすると入力できます",
+    "chooseDigit": "数字を選択",
+    "close": "閉じる",
+    "erase": "消去"
+  },
+  "toast": {
+    "invalidChunk": "ブロック座標が無効です",
+    "invalidChunkDetail": "-{radius} ~ {radius} の整数を入力してください",
+    "solved": "クリア！",
+    "solvedDetail": "問題 #{id} をロックしました",
+    "solvedByOthers": "この問題は他のプレイヤーが先にクリアしました",
+    "notSolved": "盤面にまだ間違いがあります",
+    "notSolvedDetail": "赤い重複数字を確認してからもう一度お試しください",
+    "submitFailed": "送信に失敗しました",
+    "loginFirst": "先にログインしてください"
+  }
+}

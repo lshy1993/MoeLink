@@ -1,0 +1,84 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "categories": {
+    "title": "Categories & moderators",
+    "new": "New category",
+    "category": "Category",
+    "moderators": "Moderators",
+    "noModerators": "None",
+    "status": "Status",
+    "active": "Enabled",
+    "inactive": "Disabled",
+    "actions": "Actions",
+    "moderatorsBtn": "Moderators",
+    "edit": "Edit",
+    "disable": "Disable",
+    "enable": "Enable"
+  },
+  "categoryDialog": {
+    "editTitle": "Edit category",
+    "slug": "Identifier (slug, cannot be changed after creation)",
+    "slugPlaceholder": "e.g. guide",
+    "name": "Name",
+    "namePlaceholder": "e.g. Guides",
+    "color": "Color",
+    "description": "Description (optional)"
+  },
+  "severity": {
+    "secondary": "Gray",
+    "info": "Blue",
+    "success": "Green",
+    "warn": "Orange",
+    "danger": "Red",
+    "contrast": "Black"
+  },
+  "moderatorDialog": {
+    "title": "Moderators of \"{name}\"",
+    "hint": "Moderators can only manage threads and replies within this category (delete, pin, lock).",
+    "empty": "No moderators yet",
+    "placeholder": "User email or user ID",
+    "appoint": "Appoint"
+  },
+  "stats": {
+    "threads": "Threads",
+    "replies": "Replies",
+    "hiddenThreads": "Hidden threads",
+    "hiddenReplies": "Hidden replies"
+  },
+  "list": {
+    "includeHidden": "Include hidden content",
+    "refresh": "Refresh",
+    "category": "Category",
+    "title": "Title",
+    "author": "Author",
+    "replies": "Replies",
+    "status": "Status",
+    "hidden": "Hidden",
+    "normal": "Normal",
+    "lastActivity": "Last activity",
+    "actions": "Actions",
+    "hide": "Hide",
+    "restore": "Restore",
+    "softDeleteHint": "About soft delete: hidden threads and their replies are not shown on the public site, but the data is kept and can be restored at any time."
+  },
+  "confirm": {
+    "header": "Hide thread",
+    "message": "Hide \"{title}\"? The thread and its replies will disappear from the public site (soft delete)."
+  },
+  "toast": {
+    "categoriesLoadFailed": "Failed to load categories",
+    "saved": "Saved",
+    "saveFailed": "Failed to save",
+    "actionFailed": "Action failed",
+    "appointed": "Appointed",
+    "appointFailed": "Failed to appoint",
+    "loadFailed": "Failed to load",
+    "forumLoadFailed": "Failed to load forum data",
+    "hidden": "Hidden",
+    "restored": "Restored",
+    "restoreFailed": "Failed to restore"
+  }
+}

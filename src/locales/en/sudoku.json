@@ -1,0 +1,45 @@
+{
+  "common": {
+    "player": "Player",
+    "listSeparator": ", ",
+    "solvedBy": "Solved by {name}",
+    "solvedByAt": "Solved by {name} · {time}",
+    "zoomedInToFill": "Zoom in to fill in"
+  },
+  "page": {
+    "title": "Sudoku World",
+    "subtitle": "All players share one giant board · Locked forever once solved",
+    "online": "Online {count}",
+    "chunk": "Chunk {x}, {y}",
+    "jumpToChunk": "Go to chunk",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "resetView": "Reset view",
+    "goHome": "Back to origin",
+    "hint": "Click a cell, then type 1-9 on the keyboard or use the keypad at the bottom right; press 0 / Backspace to clear. Scroll to zoom; drag the map with the middle button or Space + left button, or simply drag a board or empty space to pan (dragging starts after moving more than 5px). The top-left of a chunk shows who is playing there; green puzzles are solved, and hovering shows the solver and time."
+  },
+  "jump": {
+    "title": "Go to chunk",
+    "rangeHint": "Coordinate range -{radius} ~ {radius}",
+    "confirm": "Go",
+    "cancel": "Cancel"
+  },
+  "pad": {
+    "givenLocked": "Given digits cannot be changed",
+    "loginToFill": "Log in to fill in",
+    "chooseDigit": "Choose a digit",
+    "close": "Close",
+    "erase": "Clear"
+  },
+  "toast": {
+    "invalidChunk": "Invalid chunk coordinates",
+    "invalidChunkDetail": "Enter an integer between -{radius} and {radius}",
+    "solved": "Solved!",
+    "solvedDetail": "Puzzle #{id} is now locked",
+    "solvedByOthers": "Another player just solved this puzzle",
+    "notSolved": "The board still has errors",
+    "notSolvedDetail": "Check the red conflicting digits and try again",
+    "submitFailed": "Submission failed",
+    "loginFirst": "Please log in first"
+  }
+}

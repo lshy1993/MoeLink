@@ -1,0 +1,84 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "categories": {
+    "title": "分区与版主",
+    "new": "新建分区",
+    "category": "分区",
+    "moderators": "版主",
+    "noModerators": "暂无",
+    "status": "状态",
+    "active": "启用",
+    "inactive": "已停用",
+    "actions": "操作",
+    "moderatorsBtn": "版主",
+    "edit": "编辑",
+    "disable": "停用",
+    "enable": "启用"
+  },
+  "categoryDialog": {
+    "editTitle": "编辑分区",
+    "slug": "标识（slug，创建后不可改）",
+    "slugPlaceholder": "如 guide",
+    "name": "名称",
+    "namePlaceholder": "如 攻略",
+    "color": "颜色",
+    "description": "说明（可选）"
+  },
+  "severity": {
+    "secondary": "灰",
+    "info": "蓝",
+    "success": "绿",
+    "warn": "橙",
+    "danger": "红",
+    "contrast": "黑"
+  },
+  "moderatorDialog": {
+    "title": "「{name}」版主",
+    "hint": "版主只能管理本分区内的帖子和回复（删除、置顶、锁定）。",
+    "empty": "还没有版主",
+    "placeholder": "用户邮箱或用户 ID",
+    "appoint": "任命"
+  },
+  "stats": {
+    "threads": "主题",
+    "replies": "回复",
+    "hiddenThreads": "已隐藏主题",
+    "hiddenReplies": "已隐藏回复"
+  },
+  "list": {
+    "includeHidden": "包含已隐藏内容",
+    "refresh": "刷新",
+    "category": "分类",
+    "title": "标题",
+    "author": "作者",
+    "replies": "回复",
+    "status": "状态",
+    "hidden": "已隐藏",
+    "normal": "正常",
+    "lastActivity": "最后活动",
+    "actions": "操作",
+    "hide": "隐藏",
+    "restore": "恢复",
+    "softDeleteHint": "软删除说明：被隐藏的主题及其回复不会出现在前台，数据仍保留在库中，可随时恢复。"
+  },
+  "confirm": {
+    "header": "隐藏主题",
+    "message": "确认隐藏「{title}」？该主题及其回复将在前台消失（软删除）"
+  },
+  "toast": {
+    "categoriesLoadFailed": "分区加载失败",
+    "saved": "已保存",
+    "saveFailed": "保存失败",
+    "actionFailed": "操作失败",
+    "appointed": "已任命",
+    "appointFailed": "任命失败",
+    "loadFailed": "加载失败",
+    "forumLoadFailed": "讨论区数据加载失败",
+    "hidden": "已隐藏",
+    "restored": "已恢复",
+    "restoreFailed": "恢复失败"
+  }
+}

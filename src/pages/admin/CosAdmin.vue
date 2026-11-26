@@ -2,17 +2,17 @@
   <div class="cosAdminPage">
     <header class="pageHead">
       <div>
-        <h1>{{ t.adminTitle }}</h1>
-        <p>{{ t.adminDesc }}</p>
+        <h1>{{ t('cos.admin.title') }}</h1>
+        <p>{{ t('cos.admin.desc') }}</p>
       </div>
       <div class="headActions">
-        <Button :label="t.refresh" icon="pi pi-refresh" text :loading="loading" @click="load" />
-        <Button :label="t.add" icon="pi pi-plus" size="small" @click="openEdit()" />
+        <Button :label="t('cos.admin.refresh')" icon="pi pi-refresh" text :loading="loading" @click="load" />
+        <Button :label="t('cos.admin.add')" icon="pi pi-plus" size="small" @click="openEdit()" />
       </div>
     </header>
 
     <p v-if="message" class="notice">{{ message }}</p>
-    <div v-if="!loading && !sources.length" class="empty">{{ t.noSources }}</div>
+    <div v-if="!loading && !sources.length" class="empty">{{ t('cos.admin.noSources') }}</div>
 
     <section class="cardList">
       <article v-for="s in sources" :key="s.id" class="sourceCard">
@@ -20,47 +20,47 @@
           <div>
             <h2>
               {{ s.name }}
-              <Tag :value="s.enabled ? t.enabled : t.disabled" :severity="s.enabled ? 'success' : 'secondary'" />
+              <Tag :value="s.enabled ? t('cos.admin.enabled') : t('cos.admin.disabled')" :severity="s.enabled ? 'success' : 'secondary'" />
             </h2>
             <a :href="s.url" target="_blank" rel="noopener noreferrer" class="url">{{ s.url }}</a>
           </div>
           <label class="switch">
             <input type="checkbox" :checked="s.enabled" @change="toggleEnabled(s)" />
-            <span>{{ s.enabled ? t.enabled : t.disabled }}</span>
+            <span>{{ s.enabled ? t('cos.admin.enabled') : t('cos.admin.disabled') }}</span>
           </label>
         </div>
         <p class="meta">
-          {{ t.defaultRegion }}: {{ s.default_region || '—' }} · {{ t.parserType }}: {{ s.parser_type }} ·
-          {{ t.interval }}: {{ s.interval_mins }}
+          {{ t('cos.admin.defaultRegion') }}: {{ s.default_region || '—' }} · {{ t('cos.admin.parserType') }}: {{ s.parser_type }} ·
+          {{ t('cos.admin.interval') }}: {{ s.interval_mins }}
         </p>
         <p class="meta">
-          {{ t.lastRun }}: {{ s.last_run_at ? new Date(s.last_run_at).toLocaleString() : t.never }} ·
-          {{ t.status }}: <b :class="['status', s.last_status]">{{ statusLabel(s.last_status) }}</b> ·
-          {{ t.count }}: {{ s.last_event_count }}
+          {{ t('cos.admin.lastRun') }}: {{ s.last_run_at ? new Date(s.last_run_at).toLocaleString(localeTag) : t('cos.admin.never') }} ·
+          {{ t('cos.admin.status') }}: <b :class="['status', s.last_status]">{{ statusLabel(s.last_status) }}</b> ·
+          {{ t('cos.admin.count') }}: {{ s.last_event_count }}
         </p>
         <p v-if="s.last_error" class="errorText">{{ s.last_error }}</p>
         <div class="actions">
-          <Button :label="busyId === s.id ? t.running : t.runNow" size="small" :disabled="busyId !== null" @click="run(s, false)" />
-          <Button :label="t.dryRun" size="small" severity="secondary" outlined :disabled="busyId !== null" @click="run(s, true)" />
-          <Button :label="t.edit" size="small" severity="secondary" text @click="openEdit(s)" />
-          <Button :label="t.remove" size="small" severity="danger" text @click="remove(s)" />
+          <Button :label="busyId === s.id ? t('cos.admin.running') : t('cos.admin.runNow')" size="small" :disabled="busyId !== null" @click="run(s, false)" />
+          <Button :label="t('cos.admin.dryRun')" size="small" severity="secondary" outlined :disabled="busyId !== null" @click="run(s, true)" />
+          <Button :label="t('cos.admin.edit')" size="small" severity="secondary" text @click="openEdit(s)" />
+          <Button :label="t('cos.admin.remove')" size="small" severity="danger" text @click="remove(s)" />
         </div>
       </article>
     </section>
 
     <section v-if="preview" class="sourceCard">
       <div class="cardHead">
-        <h2>{{ t.previewTitle }} · {{ preview.name }}</h2>
+        <h2>{{ t('cos.admin.previewTitle') }} · {{ preview.name }}</h2>
         <Button icon="pi pi-times" text severity="secondary" size="small" @click="preview = null" />
       </div>
-      <p class="meta">{{ t.runResult(preview.result) }}</p>
+      <p class="meta">{{ runResultText(preview.result) }}</p>
       <p v-if="preview.result.error" class="errorText">{{ preview.result.error }}</p>
       <div class="scroll">
         <table>
           <tbody>
             <tr v-for="p in preview.result.preview ?? []" :key="`${p.start_date}|${p.title}|${p.venue ?? ''}`">
               <td>{{ p.start_date }}<template v-if="p.end_date !== p.start_date"> → {{ p.end_date }}</template></td>
-              <td>{{ p.is_all_day ? t.allDay : `${p.start_time ?? ''}${p.end_time ? `–${p.end_time}` : ''}` }}</td>
+              <td>{{ p.is_all_day ? t('cos.events.allDay') : `${p.start_time ?? ''}${p.end_time ? `–${p.end_time}` : ''}` }}</td>
               <td>{{ p.title }}</td>
               <td>{{ [p.prefecture, p.venue].filter(Boolean).join(' · ') }}</td>
             </tr>
@@ -71,45 +71,45 @@
 
     <div v-if="editing" class="modal" role="dialog" aria-modal="true">
       <form class="modalBody" @submit.prevent="save">
-        <h2>{{ editing.id === null ? t.add : t.edit }}</h2>
+        <h2>{{ editing.id === null ? t('cos.admin.add') : t('cos.admin.edit') }}</h2>
         <label class="field">
-          <span>{{ t.name }}</span>
+          <span>{{ t('cos.admin.name') }}</span>
           <input v-model="editing.form.name" required maxlength="120" />
         </label>
         <label class="field">
-          <span>{{ t.url }}</span>
+          <span>{{ t('cos.admin.url') }}</span>
           <input v-model="editing.form.url" required type="url" />
         </label>
         <label class="field">
-          <span>{{ t.defaultRegion }}</span>
+          <span>{{ t('cos.admin.defaultRegion') }}</span>
           <input v-model="editing.form.default_region" />
-          <small>{{ t.defaultRegionHint }}</small>
+          <small>{{ t('cos.admin.defaultRegionHint') }}</small>
         </label>
         <div class="row">
           <label class="field grow">
-            <span>{{ t.parserType }}</span>
+            <span>{{ t('cos.admin.parserType') }}</span>
             <select v-model="editing.form.parser_type">
               <option v-for="p in parserTypes" :key="p" :value="p">{{ p }}</option>
             </select>
           </label>
           <label class="field grow">
-            <span>{{ t.interval }}</span>
+            <span>{{ t('cos.admin.interval') }}</span>
             <input v-model.number="editing.form.interval_mins" type="number" min="10" required />
           </label>
         </div>
         <label class="field">
-          <span>{{ t.parserConfig }}</span>
+          <span>{{ t('cos.admin.parserConfig') }}</span>
           <textarea v-model="editing.form.parser_config" rows="8" spellcheck="false" />
-          <small>{{ t.parserConfigHint }}</small>
+          <small>{{ t('cos.admin.parserConfigHint') }}</small>
         </label>
         <label class="switch">
           <input v-model="editing.form.enabled" type="checkbox" />
-          <span>{{ t.enabled }}</span>
+          <span>{{ t('cos.admin.enabled') }}</span>
         </label>
         <p v-if="formError" class="errorText">{{ formError }}</p>
         <div class="actions">
-          <Button type="submit" :label="t.save" size="small" />
-          <Button type="button" :label="t.cancel" size="small" severity="secondary" outlined @click="closeEdit" />
+          <Button type="submit" :label="t('cos.admin.save')" size="small" />
+          <Button type="button" :label="t('cos.admin.cancel')" size="small" severity="secondary" outlined @click="closeEdit" />
         </div>
       </form>
     </div>
@@ -121,8 +121,11 @@ import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { localeTag } from '@/i18n'
 import { api, errorMessage, type RunResult, type Source } from '../cos/cosApi'
-import { t } from '../cos/i18n'
+
+const { t } = useI18n()
 
 const EMPTY_FORM = {
   name: '',
@@ -146,13 +149,17 @@ const editing = ref<{ id: number | null; form: FormState } | null>(null)
 const preview = ref<{ name: string; result: RunResult } | null>(null)
 
 const statusLabel = (s: string) =>
-  s === 'success'
-    ? t.value.success
-    : s === 'failed'
-      ? t.value.failed
-      : s === 'partial'
-        ? t.value.partial
-        : s || '—'
+  s === 'success' || s === 'failed' || s === 'partial'
+    ? t(`cos.status.${s}`)
+    : s || '—'
+
+const runResultText = (r: RunResult) =>
+  t('cos.admin.runResult', {
+    status: statusLabel(r.status),
+    found: r.found,
+    created: r.created,
+    updated: r.updated,
+  })
 
 async function load() {
   loading.value = true
@@ -201,7 +208,7 @@ async function save() {
       ? JSON.parse(form.parser_config)
       : {}
   } catch {
-    formError.value = t.value.invalidJson
+    formError.value = t('cos.admin.invalidJson')
     return
   }
   try {
@@ -209,7 +216,11 @@ async function save() {
     if (id === null) await api.createSource(body)
     else await api.updateSource(id, body)
     closeEdit()
-    toast.add({ severity: 'success', summary: t.value.saved, life: 2500 })
+    toast.add({
+      severity: 'success',
+      summary: t('cos.admin.saved'),
+      life: 2500,
+    })
     await load()
   } catch (err) {
     formError.value = errorMessage(err)
@@ -226,10 +237,14 @@ async function toggleEnabled(s: Source) {
 }
 
 async function remove(s: Source) {
-  if (!window.confirm(t.value.confirmDelete(s.name))) return
+  if (!window.confirm(t('cos.admin.confirmDelete', { name: s.name }))) return
   try {
     await api.deleteSource(s.id)
-    toast.add({ severity: 'success', summary: t.value.deleted, life: 2500 })
+    toast.add({
+      severity: 'success',
+      summary: t('cos.admin.deleted'),
+      life: 2500,
+    })
     await load()
   } catch (err) {
     message.value = errorMessage(err)
@@ -244,7 +259,7 @@ async function run(s: Source, dryRun: boolean) {
     const result = await api.runSource(s.id, dryRun)
     if (dryRun) preview.value = { name: s.name, result }
     else
-      message.value = `${t.value.runResult(result)}${result.error ? ` ${result.error}` : ''}`
+      message.value = `${runResultText(result)}${result.error ? ` ${result.error}` : ''}`
     await load()
   } catch (err) {
     message.value = errorMessage(err)

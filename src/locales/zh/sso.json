@@ -1,0 +1,15 @@
+{
+  "backHome": "回到首页",
+  "title": {
+    "login": "请先登录 MoeLink",
+    "error": "无法继续",
+    "loggingInto": "正在登录到 {client}…",
+    "verifying": "正在验证…"
+  },
+  "message": {
+    "missingClient": "缺少应用信息，请从应用内重新发起登录。",
+    "unknownClient": "未知的应用，无法继续登录。",
+    "loginHint": "登录后将自动返回 {client}。请点击右上角的「登录 / 注册」。",
+    "authorizeFailed": "授权失败，请稍后重试。"
+  }
+}

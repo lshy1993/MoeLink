@@ -1,0 +1,150 @@
+{
+  "common": {
+    "title": "Stock Simulator",
+    "buy": "Buy",
+    "sell": "Sell",
+    "depositWithdraw": "Deposit / Withdraw",
+    "shares": "{n} shares",
+    "wallet": "Wallet {amount}",
+    "updatedAt": "Updated {time}"
+  },
+  "range": {
+    "1h": "1H",
+    "1d": "1D",
+    "7d": "7D"
+  },
+  "volume": {
+    "yi": "{n}×100M",
+    "wan": "{n}×10K"
+  },
+  "status": {
+    "active": "Trading",
+    "halted": "Halted",
+    "delisted": "Delisted",
+    "unknown": "Unknown"
+  },
+  "accountTx": {
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "buy": "Stock purchase",
+    "sell": "Stock sale",
+    "other": "Other"
+  },
+  "cashTransfer": {
+    "title": "Brokerage Account · Deposit / Withdraw",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "wallet": "MoeCoin Wallet",
+    "account": "Brokerage account",
+    "amount": "Amount (MoeCoin)",
+    "all": "All",
+    "depositHint": "Move MoeCoin from your wallet into your brokerage account to trade stocks.",
+    "withdrawHint": "Move MoeCoin from your brokerage account back to your wallet. Sale proceeds can be withdrawn anytime.",
+    "instantNote": "Instant transfer, no fees for now.",
+    "cancel": "Cancel",
+    "confirmDeposit": "Confirm deposit",
+    "confirmWithdraw": "Confirm withdrawal",
+    "depositSuccess": "Deposit successful",
+    "withdrawSuccess": "Withdrawal successful",
+    "depositFailed": "Deposit failed",
+    "withdrawFailed": "Withdrawal failed"
+  },
+  "market": {
+    "subtitle": "Trade virtual stocks with MoeCoin · Your orders really move prices · Refreshes every 10 seconds",
+    "summary": {
+      "totalAssets": "Total securities assets",
+      "totalAssetsHint": "Available + holdings value",
+      "available": "Account balance",
+      "availableHint": "MoeCoin in brokerage account",
+      "marketValue": "Holdings value",
+      "totalPnl": "Total P&L",
+      "pnlHint": "Unrealized {unrealized} · Realized {realized}"
+    },
+    "cashNote": "Wallet balance {amount} MoeCoin · Use “Deposit / Withdraw” to move funds between your wallet and brokerage account",
+    "loginHint": "Log in to deposit, view your holdings and trade stocks with MoeCoin (use “Login / Sign up” at the top right)",
+    "quotes": {
+      "title": "Market",
+      "refreshing": "Refreshing…",
+      "holdBadge": "Held {n}",
+      "high": "H {price}",
+      "low": "L {price}",
+      "volume": "Vol {volume}",
+      "loading": "Loading quotes…"
+    },
+    "holdings": {
+      "title": "My Holdings",
+      "count": "{n} stocks",
+      "stock": "Stock",
+      "held": "Shares",
+      "avgCost": "Avg. cost",
+      "price": "Price",
+      "marketValue": "Value",
+      "unrealizedPnl": "Unrealized P&L",
+      "pct": "({pct})",
+      "trade": "Trade",
+      "empty": "No holdings yet — pick a stock from the market above"
+    },
+    "trades": {
+      "title": "Recent Trades",
+      "qty": "{shares} shares {'@'} {price}",
+      "empty": "No trades yet"
+    },
+    "account": {
+      "title": "Brokerage Account History",
+      "balance": "Balance {amount}",
+      "empty": "No transactions yet — deposit funds to start trading"
+    }
+  },
+  "detail": {
+    "back": "← Back to Stock Simulator",
+    "quoteHint": "MoeCoin / share · {updated}",
+    "stats": {
+      "prevClose": "Prev. close",
+      "open": "Open",
+      "high": "High",
+      "low": "Low",
+      "volume": "Volume",
+      "liquidity": "Market depth",
+      "status": "Status"
+    },
+    "chart": {
+      "title": "Chart",
+      "empty": "No chart data yet",
+      "price": "Price",
+      "prevClose": "Prev. close {price}"
+    },
+    "trade": {
+      "title": "Trade",
+      "price": "Price",
+      "account": "Brokerage account",
+      "holding": "My holdings",
+      "quantity": "Quantity (shares)",
+      "estimateBuy": "Estimated cost",
+      "estimateSell": "Estimated proceeds",
+      "execPrice": "Estimated fill price {from} → {to}",
+      "confirmBuy": "Confirm buy",
+      "confirmSell": "Confirm sell",
+      "halted": "This stock is halted; trading is suspended",
+      "noHolding": "You hold no shares to sell",
+      "insufficient": "Insufficient brokerage balance — please deposit first",
+      "rule": "Fill price includes market impact (up to ±5% per order) · Buys fill higher, sells fill lower · No fees for now",
+      "loginRequired": "Log in via “Login / Sign up” at the top right to trade",
+      "buySuccess": "Buy order filled",
+      "sellSuccess": "Sell order filled",
+      "failed": "Trade failed",
+      "fillMoved": "{from} → {to} MoeCoin · {shares} shares",
+      "fill": "{shares} shares {'@'} {price} MoeCoin"
+    },
+    "holding": {
+      "title": "My Holdings",
+      "held": "Shares",
+      "avgCost": "Avg. cost",
+      "marketValue": "Value",
+      "unrealizedPnl": "Unrealized P&L"
+    },
+    "notFound": {
+      "message": "This stock doesn't exist or has been delisted",
+      "back": "Back to market"
+    }
+  }
+}

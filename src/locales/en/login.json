@@ -1,0 +1,18 @@
+{
+  "email": "Email",
+  "password": "Password",
+  "emailPlaceholder": "Email",
+  "passwordPlaceholder": "Password",
+  "signUp": "Sign up",
+  "logIn": "Log in",
+  "signUpOrLogIn": "Sign up or log in",
+  "orThirdParty": "Or continue with",
+  "withGoogle": "Continue with Google",
+  "withGitHub": "Continue with GitHub",
+  "errors": {
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email format",
+    "passwordRequired": "Please enter a password",
+    "passwordTooShort": "Password is too short"
+  }
+}

@@ -2,10 +2,10 @@
   <div class="groupAdminPage">
     <header class="pageHead">
       <div>
-        <h1>拼团审核与纠纷</h1>
-        <p>新拼团审核通过后才开放；分发链接审核通过后发放托管款。举报需管理员核实。</p>
+        <h1>{{ $t('groupBuysAdmin.title') }}</h1>
+        <p>{{ $t('groupBuysAdmin.subtitle') }}</p>
       </div>
-      <Button label="刷新" icon="pi pi-refresh" text :loading="loading" @click="load" />
+      <Button :label="$t('groupBuysAdmin.refresh')" icon="pi pi-refresh" text :loading="loading" @click="load" />
     </header>
 
     <div class="tabs">
@@ -19,48 +19,48 @@
         <div class="cardHead">
           <div>
             <h2>{{ group.emoji }} {{ group.title }} <small>#{{ group.id }}</small></h2>
-            <p>发起者 UID {{ group.creator_uid }} · {{ group.member_count }}/{{ group.target_count }} 人 · 总价 {{ formatCoin(group.total_price) }} MoeCoin</p>
-            <p>状态：{{ statusLabel(group) }}<span v-if="group.open_case_count"> · 待处理举报 {{ group.open_case_count }}</span></p>
+            <p>{{ $t('groupBuysAdmin.group.summary', { uid: group.creator_uid, members: group.member_count, target: group.target_count, price: formatCoin(group.total_price) }) }}</p>
+            <p>{{ $t('groupBuysAdmin.group.status') }}{{ statusLabel(group) }}<span v-if="group.open_case_count">{{ $t('groupBuysAdmin.group.openCases', { n: group.open_case_count }) }}</span></p>
           </div>
-          <router-link :to="`/shop/groups/${group.id}`" target="_blank">打开拼团</router-link>
+          <router-link :to="`/shop/groups/${group.id}`" target="_blank">{{ $t('groupBuysAdmin.group.open') }}</router-link>
         </div>
-        <p class="description">{{ group.description || '（无商品描述）' }}</p>
-        <div v-if="group.image_url" class="details">图片：<a :href="group.image_url" target="_blank" rel="noopener noreferrer">{{ group.image_url }}</a></div>
-        <div v-if="group.delivery_url" class="details">分发链接：<a :href="group.delivery_url" target="_blank" rel="noopener noreferrer">{{ group.delivery_url }}</a></div>
-        <div v-if="group.admin_note" class="adminNote">最近备注：{{ group.admin_note }}</div>
-        <div class="details">截止 {{ formatDate(group.expires_at) }} · 截止后价格 {{ formatCoin(group.late_price) }} MoeCoin</div>
+        <p class="description">{{ group.description || $t('groupBuysAdmin.group.noDescription') }}</p>
+        <div v-if="group.image_url" class="details">{{ $t('groupBuysAdmin.group.image') }}<a :href="group.image_url" target="_blank" rel="noopener noreferrer">{{ group.image_url }}</a></div>
+        <div v-if="group.delivery_url" class="details">{{ $t('groupBuysAdmin.group.deliveryLink') }}<a :href="group.delivery_url" target="_blank" rel="noopener noreferrer">{{ group.delivery_url }}</a></div>
+        <div v-if="group.admin_note" class="adminNote">{{ $t('groupBuysAdmin.group.latestNote') }}{{ group.admin_note }}</div>
+        <div class="details">{{ $t('groupBuysAdmin.group.deadline', { date: formatDate(group.expires_at), price: formatCoin(group.late_price) }) }}</div>
         <div class="actions">
           <template v-if="group.status === 'pending_review'">
-            <Button label="审核通过" size="small" severity="success" @click="reviewGroup(group, 'approve')" />
-            <Button label="拒绝并退款" size="small" severity="danger" outlined @click="reviewGroup(group, 'reject')" />
+            <Button :label="$t('groupBuysAdmin.group.approve')" size="small" severity="success" @click="reviewGroup(group, 'approve')" />
+            <Button :label="$t('groupBuysAdmin.group.rejectRefund')" size="small" severity="danger" outlined @click="reviewGroup(group, 'reject')" />
           </template>
           <template v-if="group.status === 'successful' && group.delivery_status === 'pending_review'">
-            <Button label="审核链接并放款" size="small" severity="success" @click="reviewDelivery(group, 'approve')" />
-            <Button label="拒绝链接，要求更新" size="small" severity="danger" outlined @click="reviewDelivery(group, 'reject')" />
+            <Button :label="$t('groupBuysAdmin.group.approveDelivery')" size="small" severity="success" @click="reviewDelivery(group, 'approve')" />
+            <Button :label="$t('groupBuysAdmin.group.rejectDelivery')" size="small" severity="danger" outlined @click="reviewDelivery(group, 'reject')" />
           </template>
         </div>
       </article>
-      <div v-if="!loading && !groups.length" class="empty">暂无拼团记录</div>
+      <div v-if="!loading && !groups.length" class="empty">{{ $t('groupBuysAdmin.group.empty') }}</div>
     </section>
 
     <section v-else class="cardList">
       <article v-for="item in cases" :key="item.id" class="reviewCard" :class="{ resolved: item.status !== 'open' }">
         <div class="cardHead">
           <div>
-            <h2>{{ item.kind === 'delivery_timeout' ? '⏰ 分发超时' : '🚩 成员举报' }} · {{ item.group_title }} <small>#{{ item.group_id }}</small></h2>
-            <p>发起者 UID {{ item.creator_uid }} · 举报者 {{ item.reporter_uid ? `UID ${item.reporter_uid}` : '系统' }} · {{ formatDate(item.created_at) }}</p>
+            <h2>{{ item.kind === 'delivery_timeout' ? $t('groupBuysAdmin.cases.deliveryTimeout') : $t('groupBuysAdmin.cases.memberReport') }} · {{ item.group_title }} <small>#{{ item.group_id }}</small></h2>
+            <p>{{ $t('groupBuysAdmin.cases.meta', { creator: item.creator_uid, reporter: item.reporter_uid ? `UID ${item.reporter_uid}` : $t('groupBuysAdmin.cases.system'), date: formatDate(item.created_at) }) }}</p>
           </div>
-          <Tag :value="item.status === 'open' ? '待处理' : item.status === 'refunded' ? '已退款' : '已驳回'" :severity="item.status === 'open' ? 'warn' : 'secondary'" />
+          <Tag :value="item.status === 'open' ? $t('groupBuysAdmin.cases.statusOpen') : item.status === 'refunded' ? $t('groupBuysAdmin.cases.statusRefunded') : $t('groupBuysAdmin.cases.statusDismissed')" :severity="item.status === 'open' ? 'warn' : 'secondary'" />
         </div>
         <p class="reason">{{ item.reason }}</p>
-        <div v-if="item.delivery_url" class="details">当前链接：<a :href="item.delivery_url" target="_blank" rel="noopener noreferrer">{{ item.delivery_url }}</a></div>
-        <div v-if="item.resolution" class="details">处理记录：{{ item.resolution }}</div>
+        <div v-if="item.delivery_url" class="details">{{ $t('groupBuysAdmin.cases.currentLink') }}<a :href="item.delivery_url" target="_blank" rel="noopener noreferrer">{{ item.delivery_url }}</a></div>
+        <div v-if="item.resolution" class="details">{{ $t('groupBuysAdmin.cases.resolution') }}{{ item.resolution }}</div>
         <div v-if="item.status === 'open'" class="actions">
-          <Button label="核实无误 / 驳回举报" size="small" severity="secondary" outlined @click="resolveCase(item, 'dismiss')" />
-          <Button label="判定需退款并全额退款" size="small" severity="danger" @click="resolveCase(item, 'refund')" />
+          <Button :label="$t('groupBuysAdmin.cases.dismiss')" size="small" severity="secondary" outlined @click="resolveCase(item, 'dismiss')" />
+          <Button :label="$t('groupBuysAdmin.cases.refund')" size="small" severity="danger" @click="resolveCase(item, 'refund')" />
         </div>
       </article>
-      <div v-if="!loading && !cases.length" class="empty">暂无举报或待处理事项</div>
+      <div v-if="!loading && !cases.length" class="empty">{{ $t('groupBuysAdmin.cases.empty') }}</div>
     </section>
   </div>
 </template>
@@ -72,6 +72,7 @@ import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
 import { formatCoin } from '@/pages/wallet/shared'
 import { GetApi, GetToken } from '@/utils'
+import { localeTag } from '@/i18n'
 
 export default {
   name: 'AdminShopGroupBuys',
@@ -92,7 +93,7 @@ export default {
       return [
         {
           key: 'groups',
-          label: '拼团审核',
+          label: this.$t('groupBuysAdmin.tabs.groups'),
           count: this.groups.filter(
             (g) =>
               g.status === 'pending_review' ||
@@ -101,7 +102,7 @@ export default {
         },
         {
           key: 'cases',
-          label: '举报 / 超时',
+          label: this.$t('groupBuysAdmin.tabs.cases'),
           count: this.cases.filter((c) => c.status === 'open').length,
         },
       ]
@@ -129,8 +130,10 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: err.response?.data?.error || '拼团审核信息加载失败',
+          summary: this.$t('groupBuysAdmin.toast.loadFailed'),
+          detail:
+            err.response?.data?.error ||
+            this.$t('groupBuysAdmin.toast.loadFailedDetail'),
           life: 3500,
         })
       } finally {
@@ -138,24 +141,26 @@ export default {
       }
     },
     formatDate(value) {
-      return value ? new Date(value).toLocaleString('zh-CN') : '—'
+      return value ? new Date(value).toLocaleString(localeTag.value) : '—'
     },
     statusLabel(group) {
-      if (group.status === 'pending_review') return '待审核'
-      if (group.status === 'open') return '进行中'
+      if (group.status === 'pending_review')
+        return this.$t('groupBuysAdmin.status.pendingReview')
+      if (group.status === 'open') return this.$t('groupBuysAdmin.status.open')
       if (group.status === 'successful')
-        return `已成团 · ${group.delivery_status}`
-      return (
-        {
-          failed: '未成团',
-          cancelled: '已取消',
-          rejected: '审核拒绝',
-          refunded: '已退款',
-        }[group.status] || group.status
-      )
+        return this.$t('groupBuysAdmin.status.successful', {
+          delivery: group.delivery_status,
+        })
+      const key = {
+        failed: 'failed',
+        cancelled: 'cancelled',
+        rejected: 'rejected',
+        refunded: 'refunded',
+      }[group.status]
+      return key ? this.$t(`groupBuysAdmin.status.${key}`) : group.status
     },
     note() {
-      return window.prompt('填写审核/处理备注（可选）') || ''
+      return window.prompt(this.$t('groupBuysAdmin.prompt.note')) || ''
     },
     async action(url, payload, success) {
       try {
@@ -165,8 +170,10 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
-          detail: err.response?.data?.error || '请稍后重试',
+          summary: this.$t('groupBuysAdmin.toast.actionFailed'),
+          detail:
+            err.response?.data?.error ||
+            this.$t('groupBuysAdmin.toast.retryLater'),
           life: 3500,
         })
       }
@@ -174,41 +181,53 @@ export default {
     reviewGroup(group, action) {
       if (
         action === 'reject' &&
-        !window.confirm(`拒绝拼团「${group.title}」并退回发起者预付款？`)
+        !window.confirm(
+          this.$t('groupBuysAdmin.confirm.rejectGroup', { title: group.title }),
+        )
       )
         return
       this.action(
         `/shop/admin/groups/${group.id}/review`,
         { action, note: this.note() },
-        action === 'approve' ? '拼团已通过审核' : '已拒绝并退款',
+        action === 'approve'
+          ? this.$t('groupBuysAdmin.toast.groupApproved')
+          : this.$t('groupBuysAdmin.toast.groupRejected'),
       )
     },
     reviewDelivery(group, action) {
       if (
         action === 'approve' &&
         !window.confirm(
-          `确认审核通过拼团「${group.title}」的分发链接并发放托管款？`,
+          this.$t('groupBuysAdmin.confirm.approveDelivery', {
+            title: group.title,
+          }),
         )
       )
         return
       this.action(
         `/shop/admin/groups/${group.id}/delivery-review`,
         { action, note: this.note() },
-        action === 'approve' ? '分发已审核并放款' : '已拒绝链接，发起者需更新',
+        action === 'approve'
+          ? this.$t('groupBuysAdmin.toast.deliveryApproved')
+          : this.$t('groupBuysAdmin.toast.deliveryRejected'),
       )
     },
     resolveCase(item, action) {
       if (
         action === 'refund' &&
         !window.confirm(
-          `确认处理拼团「${item.group_title}」的争议并对全体购买者全额退款？已放款部分将从发起者钱包扣回。`,
+          this.$t('groupBuysAdmin.confirm.refundAll', {
+            title: item.group_title,
+          }),
         )
       )
         return
       this.action(
         `/shop/admin/group-cases/${item.id}/resolve`,
         { action, resolution: this.note() },
-        action === 'refund' ? '已全额退款' : '举报已驳回',
+        action === 'refund'
+          ? this.$t('groupBuysAdmin.toast.refunded')
+          : this.$t('groupBuysAdmin.toast.caseDismissed'),
       )
     },
   },

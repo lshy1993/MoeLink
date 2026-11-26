@@ -1,0 +1,103 @@
+{
+  "stats": {
+    "registered": "Registered users",
+    "newThisWeek": "New this week",
+    "admins": "Admins"
+  },
+  "toolbar": {
+    "searchPlaceholder": "Search email / nickname",
+    "search": "Search",
+    "refresh": "Refresh"
+  },
+  "columns": {
+    "emailUuid": "Email / UUID",
+    "nickname": "Nickname",
+    "role": "Role",
+    "status": "Status",
+    "postsReplies": "Posts / Replies",
+    "regLogin": "Joined / Login"
+  },
+  "copy": {
+    "copyEmail": "Copy email",
+    "copyUuid": "Copy UUID",
+    "email": "Email",
+    "copied": "Copied"
+  },
+  "role": {
+    "admin": "Admin",
+    "user": "User",
+    "cannotEditSelf": "You can't change your own role",
+    "clickToEdit": "Click to change role",
+    "moderatorBadge": "Moderator: {n}",
+    "dialogTitle": "Role",
+    "adminAccess": "Full access to Admin",
+    "noAccess": "No admin access",
+    "moderatedSection": "Moderated categories",
+    "adminAllSections": "Admins can manage all categories.",
+    "noModerated": "Not a moderator of any category.",
+    "appointHint": "To appoint or remove moderators, use category management in the Forum admin.",
+    "updated": "Role updated",
+    "updateFailed": "Failed to update"
+  },
+  "status": {
+    "ban": "Banned {until}",
+    "mute": "Muted {until}",
+    "noReason": "No reason",
+    "normal": "Normal",
+    "sanctionButton": "Mute / Ban",
+    "permanent": "Permanent",
+    "until": "until {date}"
+  },
+  "time": {
+    "registeredAt": "Joined {time}",
+    "loggedInAt": "Last login {time}",
+    "neverLoggedIn": "Never logged in"
+  },
+  "pager": {
+    "loadMore": "Load more ({loaded}/{total})"
+  },
+  "sanction": {
+    "title": "User sanction",
+    "unban": "Unban",
+    "unmute": "Unmute",
+    "type": "Type",
+    "duration": "Duration",
+    "typeMute": "Mute",
+    "typeBan": "Ban",
+    "hour1": "1 hour",
+    "day1": "1 day",
+    "day3": "3 days",
+    "day7": "7 days",
+    "day30": "30 days",
+    "permanent": "Permanent",
+    "custom": "Custom…",
+    "customSuffix": " hours",
+    "customPlaceholder": "Custom hours",
+    "reasonPlaceholder": "Reason (sent to the user, optional)",
+    "hint": "Mute: can't post, reply or publish blogs. Ban: can't use any MoeLink feature that requires login. A new sanction of the same type overrides the old one.",
+    "confirmBan": "Confirm ban",
+    "confirmMute": "Confirm mute",
+    "banned": "Banned",
+    "muted": "Muted",
+    "unbanned": "Unbanned",
+    "unmuted": "Unmuted",
+    "failed": "Action failed",
+    "retryLater": "Please try again later"
+  },
+  "grant": {
+    "title": "Grant MoeCoin reward",
+    "amountPlaceholder": "Amount (negative to deduct)",
+    "notePlaceholder": "Note (optional)",
+    "confirm": "Confirm",
+    "confirmGrant": "Confirm grant",
+    "confirmDeduct": "Confirm deduction",
+    "success": "Success",
+    "successDetail": "UID {uid} now has {balance} MoeCoin",
+    "failed": "Action failed"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "loadFailed": "Failed to load"
+}

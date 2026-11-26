@@ -1,0 +1,15 @@
+{
+  "title": "MoeLink Admin",
+  "menu": {
+    "users": "Users",
+    "blog": "Blog admin",
+    "miao": "Cabin admin",
+    "threads": "Forum admin",
+    "cos": "Cos crawl sources",
+    "moecoin": "MoeCoin admin",
+    "shop": "EC admin",
+    "groupBuys": "Group Buy review",
+    "announcements": "Announcements"
+  },
+  "exitAdminMode": "Exit admin mode"
+}

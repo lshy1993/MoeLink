@@ -1,0 +1,65 @@
+{
+  "heading": {
+    "blog": "ブログ記事",
+    "miao": "小屋の記事",
+    "post": "記事"
+  },
+  "headingOne": {
+    "blog": "ブログ記事",
+    "miao": "小屋の記事",
+    "post": "記事"
+  },
+  "editor": {
+    "editTitle": "{heading}を編集 #{id}",
+    "newTitle": "{heading}を新規作成",
+    "titlePlaceholder": "タイトル",
+    "summaryPlaceholder": "概要（空欄の場合は本文から自動抽出）",
+    "markdownLabel": "Markdown 本文",
+    "contentPlaceholder": "# タイトル\nMarkdown 記法に対応しています",
+    "preview": "プレビュー",
+    "previewEmpty": "Markdown を入力するとリアルタイムでプレビューされます",
+    "save": "保存",
+    "new": "新規作成",
+    "cancel": "キャンセル",
+    "create": "記事を作成"
+  },
+  "list": {
+    "mine": "自分の{heading}",
+    "all": "すべての{heading}",
+    "title": "タイトル",
+    "author": "作成者",
+    "updatedAt": "更新日",
+    "actions": "操作",
+    "edit": "編集",
+    "quickPreview": "クイックプレビュー",
+    "delete": "削除"
+  },
+  "status": {
+    "draft": "下書き",
+    "published": "公開済み"
+  },
+  "category": {
+    "news": "お知らせ",
+    "works": "作品"
+  },
+  "preview": {
+    "title": "記事のクイックプレビュー",
+    "meta": "作成者 {author} · 更新日 {date}",
+    "loading": "記事を読み込み中..."
+  },
+  "confirm": {
+    "header": "記事の削除",
+    "message": "「{title}」を削除しますか?"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "listLoadFailed": "記事一覧の読み込みに失敗しました",
+    "contentLoadFailed": "本文の読み込みに失敗しました",
+    "articleLoadFailed": "記事内容の読み込みに失敗しました",
+    "saved": "保存しました",
+    "created": "作成しました",
+    "saveFailed": "保存に失敗しました",
+    "deleted": "削除しました",
+    "deleteFailed": "削除に失敗しました"
+  }
+}

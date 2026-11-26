@@ -1,0 +1,65 @@
+{
+  "heading": {
+    "blog": "博客文章",
+    "miao": "小屋文章",
+    "post": "文章"
+  },
+  "headingOne": {
+    "blog": "博客文章",
+    "miao": "小屋文章",
+    "post": "文章"
+  },
+  "editor": {
+    "editTitle": "编辑{heading} #{id}",
+    "newTitle": "新建{heading}",
+    "titlePlaceholder": "标题",
+    "summaryPlaceholder": "摘要（留空自动截取正文）",
+    "markdownLabel": "Markdown 正文",
+    "contentPlaceholder": "# 标题\n支持 Markdown 语法",
+    "preview": "预览",
+    "previewEmpty": "输入 Markdown 即时预览",
+    "save": "保存",
+    "new": "新建",
+    "cancel": "取消",
+    "create": "创建文章"
+  },
+  "list": {
+    "mine": "我的{heading}",
+    "all": "全部{heading}",
+    "title": "标题",
+    "author": "作者",
+    "updatedAt": "更新时间",
+    "actions": "操作",
+    "edit": "编辑",
+    "quickPreview": "快速浏览",
+    "delete": "删除"
+  },
+  "status": {
+    "draft": "草稿",
+    "published": "已发布"
+  },
+  "category": {
+    "news": "消息",
+    "works": "作品"
+  },
+  "preview": {
+    "title": "快速浏览文章",
+    "meta": "作者 {author} · 更新于 {date}",
+    "loading": "正在加载文章内容..."
+  },
+  "confirm": {
+    "header": "删除文章",
+    "message": "确认删除「{title}」?"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "listLoadFailed": "文章列表加载失败",
+    "contentLoadFailed": "正文加载失败",
+    "articleLoadFailed": "文章内容加载失败",
+    "saved": "已保存",
+    "created": "已创建",
+    "saveFailed": "保存失败",
+    "deleted": "已删除",
+    "deleteFailed": "删除失败"
+  }
+}

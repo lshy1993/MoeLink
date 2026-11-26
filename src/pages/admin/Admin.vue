@@ -1,39 +1,39 @@
 <template>
   <div class="adminLayout">
     <aside class="adminAside">
-      <div class="adminTitle">MoeLink 管理</div>
+      <div class="adminTitle">{{ $t('adminLayout.title') }}</div>
       <nav class="adminMenu">
         <router-link to="/admin/users" class="adminLink" :class="{ active: $route.path.indexOf('/admin/users') === 0 }">
-          <span>👤 用户一览</span>
+          <span>👤 {{ $t('adminLayout.menu.users') }}</span>
         </router-link>
         <router-link to="/admin/blog" class="adminLink" :class="{ active: $route.path.indexOf('/admin/blog') === 0 }">
-          <span>📝 博客管理</span>
+          <span>📝 {{ $t('adminLayout.menu.blog') }}</span>
         </router-link>
         <router-link to="/admin/miao" class="adminLink" :class="{ active: $route.path.indexOf('/admin/miao') === 0 }">
-          <span>🏠 小屋管理</span>
+          <span>🏠 {{ $t('adminLayout.menu.miao') }}</span>
         </router-link>
         <router-link to="/admin/threads" class="adminLink" :class="{ active: $route.path.indexOf('/admin/threads') === 0 }">
-          <span>💬 讨论区管理</span>
+          <span>💬 {{ $t('adminLayout.menu.threads') }}</span>
         </router-link>
         <router-link to="/admin/cos" class="adminLink" :class="{ active: $route.path.indexOf('/admin/cos') === 0 }">
-          <span>🎭 Cos 抓取源</span>
+          <span>🎭 {{ $t('adminLayout.menu.cos') }}</span>
         </router-link>
         <router-link to="/admin/moecoin" class="adminLink" :class="{ active: $route.path.indexOf('/admin/moecoin') === 0 }">
-          <span>🪙 MoeCoin 管理</span>
+          <span>🪙 {{ $t('adminLayout.menu.moecoin') }}</span>
         </router-link>
         <router-link to="/admin/shop" class="adminLink" :class="{ active: $route.path === '/admin/shop' }">
-          <span>🛒 EC 管理</span>
+          <span>🛒 {{ $t('adminLayout.menu.shop') }}</span>
         </router-link>
         <router-link to="/admin/shop/group-buys" class="adminLink" :class="{ active: $route.path.indexOf('/admin/shop/group-buys') === 0 }">
-          <span>👥 拼团审核</span>
+          <span>👥 {{ $t('adminLayout.menu.groupBuys') }}</span>
         </router-link>
         <router-link to="/admin/announcements" class="adminLink" :class="{ active: $route.path.indexOf('/admin/announcements') === 0 }">
-          <span>📢 全局公告</span>
+          <span>📢 {{ $t('adminLayout.menu.announcements') }}</span>
         </router-link>
       </nav>
       <div class="adminUser">
         <div>{{ User.info.nickname || User.info.email }}</div>
-        <Button label="退出管理模式" size="small" severity="secondary" text @click="exitAdminMode" />
+        <Button :label="$t('adminLayout.exitAdminMode')" size="small" severity="secondary" text @click="exitAdminMode" />
       </div>
     </aside>
     <main class="adminMain">

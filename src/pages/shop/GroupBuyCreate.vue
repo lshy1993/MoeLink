@@ -1,31 +1,32 @@
 <template>
   <div class="createPage">
-    <router-link class="backLink" to="/shop">← 返回萌购</router-link>
+    <router-link class="backLink" to="/shop">{{ $t('groupBuy.common.backToShop') }}</router-link>
     <form class="createCard" @submit.prevent="create">
-      <h1>发起拼团</h1>
-      <p class="intro">提交后由管理员审核。预付款将暂存；审核通过后开放参团。</p>
-      <label>商品名称</label>
-      <InputText v-model="form.title" maxlength="200" required placeholder="例如：桌面手办一套" />
+      <h1>{{ $t('groupBuy.create.title') }}</h1>
+      <p class="intro">{{ $t('groupBuy.create.intro') }}</p>
+      <label>{{ $t('groupBuy.create.name') }}</label>
+      <InputText v-model="form.title" maxlength="200" required :placeholder="$t('groupBuy.create.namePlaceholder')" />
       <div class="twoCols">
-        <div><label>封面 Emoji</label><InputText v-model="form.emoji" maxlength="16" /></div>
-        <div><label>图片链接（可选）</label><InputText v-model="form.image_url" maxlength="1000" placeholder="https://..." /></div>
+        <div><label>{{ $t('groupBuy.create.emoji') }}</label><InputText v-model="form.emoji" maxlength="16" /></div>
+        <div><label>{{ $t('groupBuy.create.imageUrl') }}</label><InputText v-model="form.image_url" maxlength="1000" placeholder="https://..." /></div>
       </div>
-      <label>商品介绍</label>
-      <Textarea v-model="form.description" maxlength="10000" rows="5" autoResize placeholder="商品详情、购买说明等" />
+      <label>{{ $t('groupBuy.create.description') }}</label>
+      <Textarea v-model="form.description" maxlength="10000" rows="5" autoResize :placeholder="$t('groupBuy.create.descriptionPlaceholder')" />
       <div class="twoCols">
-        <div><label>拼团总价（MoeCoin）</label><InputNumber v-model="form.total_price" :min="1" :max="1000000" :useGrouping="false" required /></div>
-        <div><label>目标人数（包含发起者）</label><InputNumber v-model="form.target_count" :min="2" :max="1000" :useGrouping="false" required /></div>
+        <div><label>{{ $t('groupBuy.create.totalPrice') }}</label><InputNumber v-model="form.total_price" :min="1" :max="1000000" :useGrouping="false" required /></div>
+        <div><label>{{ $t('groupBuy.create.targetCount') }}</label><InputNumber v-model="form.target_count" :min="2" :max="1000" :useGrouping="false" required /></div>
       </div>
       <div class="twoCols">
-        <div><label>截止后单独购买价（MoeCoin）</label><InputNumber v-model="form.late_price" :min="0" :max="1000000" :useGrouping="false" required /></div>
-        <div><label>拼团截止时间</label><input v-model="form.expires_at" type="datetime-local" required></div>
+        <div><label>{{ $t('groupBuy.create.latePrice') }}</label><InputNumber v-model="form.late_price" :min="0" :max="1000000" :useGrouping="false" required /></div>
+        <div><label>{{ $t('groupBuy.create.expiresAt') }}</label><input v-model="form.expires_at" type="datetime-local" required></div>
       </div>
       <div class="holdNotice" v-if="form.total_price && form.target_count">
-        创建时需预付 <b>{{ formatCoin(contribution) }} MoeCoin</b>（总价 ÷ 目标人数向上取整）。
-        成团后按最终人数分摊并退回多付部分；失败则全额退款。
+        <i18n-t keypath="groupBuy.create.holdNotice" tag="span">
+          <template #amount><b>{{ formatCoin(contribution) }} MoeCoin</b></template>
+        </i18n-t>
       </div>
-      <div v-if="!logined" class="loginNotice">需要登录后才能发起拼团。</div>
-      <Button type="submit" label="提交审核并预付" icon="pi pi-users" :loading="saving" :disabled="!logined" />
+      <div v-if="!logined" class="loginNotice">{{ $t('groupBuy.create.loginRequired') }}</div>
+      <Button type="submit" :label="$t('groupBuy.create.submit')" icon="pi pi-users" :loading="saving" :disabled="!logined" />
     </form>
   </div>
 </template>
@@ -88,16 +89,17 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: '已提交审核',
-          detail: '预付款已暂存，审核通过后将开放参团。',
+          summary: this.$t('groupBuy.create.submitted'),
+          detail: this.$t('groupBuy.create.submittedDetail'),
           life: 3500,
         })
         this.$router.replace(`/shop/groups/${res.data.id}`)
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '发起失败',
-          detail: err.response?.data?.error || '请稍后重试',
+          summary: this.$t('groupBuy.create.failed'),
+          detail:
+            err.response?.data?.error || this.$t('groupBuy.common.retryLater'),
           life: 3500,
         })
       } finally {

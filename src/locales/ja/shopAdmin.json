@@ -1,0 +1,118 @@
+{
+  "tabs": {
+    "products": "🛍️ 商品管理",
+    "orders": "📦 注文管理",
+    "settings": "⚙️ 設定"
+  },
+  "stats": {
+    "products": "商品（{published} 件公開中）",
+    "orders": "注文総数",
+    "pendingShip": "発送待ち",
+    "revenueTotal": "累計売上",
+    "revenueToday": "本日の売上"
+  },
+  "products": {
+    "title": "すべての商品",
+    "new": "新規商品を出品",
+    "product": "商品",
+    "price": "価格",
+    "stock": "在庫",
+    "unlimited": "無制限",
+    "sold": "販売数",
+    "status": "状態",
+    "actions": "操作",
+    "edit": "編集",
+    "publish": "公開",
+    "archive": "非公開",
+    "delete": "削除"
+  },
+  "productStatus": {
+    "published": "公開中",
+    "draft": "下書き",
+    "archived": "非公開"
+  },
+  "statusOptions": {
+    "draft": "下書き",
+    "published": "公開",
+    "archived": "非公開"
+  },
+  "dialog": {
+    "editTitle": "商品を編集 #{id}",
+    "titlePlaceholder": "商品名",
+    "emojiPlaceholder": "カバー絵文字",
+    "pricePlaceholder": "価格 MoeCoin",
+    "stockPlaceholder": "在庫（-1で無制限）",
+    "imagePlaceholder": "画像URL（任意、未設定なら絵文字をカバーに使用）",
+    "detailLabel": "商品詳細（Markdown）",
+    "contentPlaceholder": "# 商品紹介\n\n**素材**、サイズ、発送案内など",
+    "preview": "プレビュー",
+    "previewEmpty": "Markdown を入力するとリアルタイムでプレビューされます",
+    "cancel": "キャンセル",
+    "saveChanges": "変更を保存",
+    "create": "商品を作成"
+  },
+  "orders": {
+    "title": "注文一覧",
+    "allStatuses": "すべての状態",
+    "orderNo": "注文番号",
+    "buyer": "購入者",
+    "product": "商品",
+    "amount": "金額",
+    "payment": "支払い",
+    "fulfillment": "配送",
+    "createdAt": "注文日時",
+    "actions": "操作",
+    "ship": "発送",
+    "complete": "完了",
+    "refund": "返金"
+  },
+  "payment": {
+    "paid": "支払い済み",
+    "refunded": "返金済み",
+    "pending": "支払い待ち"
+  },
+  "fulfillment": {
+    "pending_ship": "発送待ち",
+    "shipped": "発送済み",
+    "done": "完了",
+    "cancelled": "キャンセル済み"
+  },
+  "settings": {
+    "title": "萌購の設定",
+    "revenueUid": "売上の入金先アカウント UID",
+    "hint": "すべての商品の売上（MoeCoin）はこのアカウントのウォレットに入金され、返金時もこのアカウントから差し引かれます。",
+    "save": "設定を保存"
+  },
+  "confirm": {
+    "deleteHeader": "商品の削除",
+    "deleteMessage": "「{title}」を完全に削除しますか？過去の注文には商品のスナップショットが残ります。",
+    "refundHeader": "注文の返金",
+    "refundMessage": "注文 {orderNo} を返金しますか？（{amount} MoeCoin が購入者 UID {uid} に返金され、在庫が戻ります）",
+    "refundAccept": "返金する"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "productsLoadFailed": "商品一覧の読み込みに失敗しました",
+    "ordersLoadFailed": "注文の読み込みに失敗しました",
+    "productUpdated": "商品を更新しました",
+    "productCreated": "商品を作成しました",
+    "saveFailed": "保存に失敗しました",
+    "status": {
+      "published": "公開しました",
+      "archived": "非公開にしました"
+    },
+    "statusFailed": {
+      "published": "公開に失敗しました",
+      "archived": "非公開にできませんでした"
+    },
+    "deleted": "削除しました",
+    "deleteFailed": "削除に失敗しました",
+    "shipped": "発送しました",
+    "shipFailed": "発送に失敗しました",
+    "actionFailed": "操作に失敗しました",
+    "orderCompleted": "注文を完了しました",
+    "refunded": "返金しました",
+    "refundFailed": "返金に失敗しました",
+    "settingsSaved": "設定を保存しました"
+  }
+}

@@ -2,17 +2,17 @@
   <div class="profilePage">
     <div v-if="!logined" class="loginPrompt">
       <i class="pi pi-user"></i>
-      <h1>请先登录</h1>
-      <p>登录后即可管理个人资料与绑定账号</p>
-      <router-link to="/">回到首页</router-link>
+      <h1>{{ $t('profile.loginPrompt.title') }}</h1>
+      <p>{{ $t('profile.loginPrompt.desc') }}</p>
+      <router-link to="/">{{ $t('profile.loginPrompt.backHome') }}</router-link>
     </div>
 
     <template v-else>
-      <h1 class="pageTitle">个人资料</h1>
+      <h1 class="pageTitle">{{ $t('profile.title') }}</h1>
 
       <section class="card">
         <div class="avatarRow">
-          <button type="button" class="avatarBtn" :disabled="uploading" title="点击更换头像"
+          <button type="button" class="avatarBtn" :disabled="uploading" :title="$t('profile.avatar.change')"
             @click="$refs.avatarInput.click()">
             <img v-if="form.avatarUrl" class="avatar" :src="form.avatarUrl" alt="avatar" referrerpolicy="no-referrer" />
             <div v-else class="avatar placeholder"><i class="pi pi-user"></i></div>
@@ -23,9 +23,9 @@
           <input ref="avatarInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden
             @change="uploadAvatar" />
           <div class="avatarMeta">
-            <div class="nick">{{ form.nickname || '未设置昵称' }}</div>
+            <div class="nick">{{ form.nickname || $t('profile.info.noNickname') }}</div>
             <div class="sub">{{ profile.email }}
-              <Tag v-if="profile.email_verified" value="已验证" severity="success" />
+              <Tag v-if="profile.email_verified" :value="$t('profile.email.verified')" severity="success" />
             </div>
           </div>
         </div>
@@ -35,18 +35,18 @@
             <span class="chipLabel">UUID：</span><span class="chip">{{ profile.uuid }}</span>
           </template>
           <template v-if="profile.registered_at">
-            <span class="chipLabel">注册时间：</span><span class="chip">{{ formatDateTime(profile.registered_at) }}</span>
+            <span class="chipLabel">{{ $t('profile.info.registeredAt') }}</span><span class="chip">{{ formatDateTime(profile.registered_at) }}</span>
           </template>
           <template v-if="profile.last_login_at">
-            <span class="chipLabel">上次登录：</span><span class="chip">{{ formatDateTime(profile.last_login_at) }}</span>
+            <span class="chipLabel">{{ $t('profile.info.lastLogin') }}</span><span class="chip">{{ formatDateTime(profile.last_login_at) }}</span>
           </template>
           <template v-if="profile.last_login_ip">
-            <span class="chipLabel">登录 IP：</span>
+            <span class="chipLabel">{{ $t('profile.info.loginIp') }}</span>
             <span class="ipRow">
               <span v-if="showIp" class="chip">{{ profile.last_login_ip }}</span>
               <button type="button" class="chip chipBtn" @click="showIp = !showIp">
                 <i :class="showIp ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
-                {{ showIp ? '隐藏' : '点击显示' }}
+                {{ showIp ? $t('profile.info.hideIp') : $t('profile.info.showIp') }}
               </button>
             </span>
           </template>
@@ -54,31 +54,31 @@
 
         <form class="formGrid" @submit.prevent="saveProfile">
           <label class="field full">
-            <span>昵称</span>
+            <span>{{ $t('profile.form.nickname') }}</span>
             <InputText v-model="form.nickname" maxlength="100" required />
           </label>
           <label class="field full">
-            <span>个人简介</span>
+            <span>{{ $t('profile.form.bio') }}</span>
             <Textarea v-model="form.bio" rows="3" maxlength="500" autoResize />
           </label>
           <div class="field full">
-            <span>邮箱</span>
+            <span>{{ $t('profile.form.email') }}</span>
             <div class="withVisibility withVerify">
               <InputText :modelValue="profile.email" disabled />
               <Select v-model="form.emailVisibility" :options="visibilityOptions" optionLabel="label"
                 optionValue="value" />
               <div class="inlineRow verifyCell">
-                <Tag v-if="profile.email_verified" value="已验证" severity="success" />
+                <Tag v-if="profile.email_verified" :value="$t('profile.email.verified')" severity="success" />
                 <template v-else>
-                  <Tag value="未验证" severity="warn" />
-                  <Button type="button" label="发送验证邮件" size="small" outlined :loading="sendingVerify"
+                  <Tag :value="$t('profile.email.unverified')" severity="warn" />
+                  <Button type="button" :label="$t('profile.email.sendVerify')" size="small" outlined :loading="sendingVerify"
                     @click="sendVerifyEmail" />
                 </template>
               </div>
             </div>
           </div>
           <div class="field full">
-            <span>性别</span>
+            <span>{{ $t('profile.form.gender') }}</span>
             <div class="withVisibility">
               <Select v-model="form.gender" :options="genderOptions" optionLabel="label" optionValue="value" />
               <Select v-model="form.genderVisibility" :options="visibilityOptions" optionLabel="label"
@@ -86,7 +86,7 @@
             </div>
           </div>
           <div class="field full">
-            <span>生日</span>
+            <span>{{ $t('profile.form.birthday') }}</span>
             <div class="withVisibility">
               <DatePicker v-model="form.birthday" dateFormat="yy-mm-dd" :maxDate="today" showIcon
                 :manualInput="false" showButtonBar />
@@ -95,66 +95,66 @@
             </div>
           </div>
           <div class="field full">
-            <span>国家 / 地区</span>
+            <span>{{ $t('profile.form.country') }}</span>
             <div class="withVisibility">
               <Select v-model="form.country" :options="countryOptions" optionLabel="label" optionValue="value"
-                filter showClear placeholder="未设置" />
+                filter showClear :placeholder="$t('profile.form.notSet')" />
               <Select v-model="form.countryVisibility" :options="visibilityOptions" optionLabel="label"
                 optionValue="value" />
             </div>
           </div>
           <label class="field full">
-            <span>语言</span>
+            <span>{{ $t('profile.form.language') }}</span>
             <Select v-model="form.language" :options="languageOptions" optionLabel="label" optionValue="value" />
           </label>
           <div class="actions full">
-            <Button type="submit" label="保存资料" icon="pi pi-check" :loading="saving" />
+            <Button type="submit" :label="$t('profile.form.save')" icon="pi pi-check" :loading="saving" />
           </div>
         </form>
       </section>
 
       <section class="card">
-        <h2 class="cardTitle"><i class="pi pi-lock"></i> {{ hasPassword ? '修改密码' : '设置密码' }}</h2>
+        <h2 class="cardTitle"><i class="pi pi-lock"></i> {{ hasPassword ? $t('profile.password.changeTitle') : $t('profile.password.setTitle') }}</h2>
         <template v-if="!hasPassword">
-          <p class="hint">当前账号通过第三方登录，还没有密码。设置后可使用邮箱 {{ profile.email }} 加密码登录。</p>
+          <p class="hint">{{ $t('profile.password.noPasswordHint', { email: profile.email }) }}</p>
           <form class="formGrid" @submit.prevent="setPassword">
             <label class="field">
-              <span>新密码（至少 6 位）</span>
+              <span>{{ $t('profile.password.newPassword') }}</span>
               <Password v-model="pwd.next" :feedback="false" toggleMask fluid autocomplete="new-password" />
             </label>
             <label class="field">
-              <span>确认新密码</span>
+              <span>{{ $t('profile.password.confirmPassword') }}</span>
               <Password v-model="pwd.confirm" :feedback="false" toggleMask fluid autocomplete="new-password" />
             </label>
             <div class="actions full">
-              <Button type="submit" label="设置密码" icon="pi pi-check" :loading="changingPwd"
+              <Button type="submit" :label="$t('profile.password.setTitle')" icon="pi pi-check" :loading="changingPwd"
                 :disabled="pwd.next.length < 6 || pwd.next !== pwd.confirm" />
             </div>
           </form>
         </template>
         <form v-else class="formGrid" @submit.prevent="changePassword">
           <label class="field">
-            <span>当前密码</span>
+            <span>{{ $t('profile.password.currentPassword') }}</span>
             <Password v-model="pwd.old" :feedback="false" toggleMask fluid autocomplete="current-password" />
           </label>
           <label class="field">
-            <span>新密码（至少 6 位）</span>
+            <span>{{ $t('profile.password.newPassword') }}</span>
             <Password v-model="pwd.next" :feedback="false" toggleMask fluid autocomplete="new-password" />
           </label>
           <label class="field">
-            <span>确认新密码</span>
+            <span>{{ $t('profile.password.confirmPassword') }}</span>
             <Password v-model="pwd.confirm" :feedback="false" toggleMask fluid autocomplete="new-password" />
           </label>
           <div class="actions full">
-            <Button type="submit" label="修改密码" icon="pi pi-check" :loading="changingPwd"
+            <Button type="submit" :label="$t('profile.password.changeTitle')" icon="pi pi-check" :loading="changingPwd"
               :disabled="!pwd.old || pwd.next.length < 6 || pwd.next !== pwd.confirm" />
           </div>
         </form>
       </section>
 
       <section class="card">
-        <h2 class="cardTitle"><i class="pi pi-link"></i> 第三方账号绑定</h2>
-        <p class="hint">绑定后可使用对应平台直接登录；每个平台只能绑定一个账号。</p>
+        <h2 class="cardTitle"><i class="pi pi-link"></i> {{ $t('profile.providers.title') }}</h2>
+        <p class="hint">{{ $t('profile.providers.hint') }}</p>
         <ul class="providerList">
           <li v-for="p in providers" :key="p.key" class="providerItem">
             <i :class="p.icon" class="providerIcon"></i>
@@ -162,19 +162,19 @@
               <div class="providerName">{{ p.label }}</div>
               <div class="sub">
                 <template v-if="linked(p.key)">
-                  {{ linked(p.key).email || linked(p.key).name || '已绑定' }}
+                  {{ linked(p.key).email || linked(p.key).name || $t('profile.providers.linked') }}
                   · {{ formatDate(linked(p.key).linked_at) }}
                 </template>
-                <template v-else>未绑定</template>
+                <template v-else>{{ $t('profile.providers.notLinked') }}</template>
               </div>
             </div>
-            <Button v-if="linked(p.key)" label="解绑" severity="danger" outlined size="small"
+            <Button v-if="linked(p.key)" :label="$t('profile.providers.unlink')" severity="danger" outlined size="small"
               :disabled="!canUnlink" :loading="busyProvider === p.key" @click="unlink(p)" />
-            <Button v-else label="绑定" size="small" :loading="busyProvider === p.key" @click="startLink(p)" />
+            <Button v-else :label="$t('profile.providers.link')" size="small" :loading="busyProvider === p.key" @click="startLink(p)" />
           </li>
         </ul>
         <p v-if="!canUnlink && identities.length" class="hint warn">
-          这是你唯一的登录方式，请先绑定其他账号后再解绑。
+          {{ $t('profile.providers.onlyLoginMethod') }}
         </p>
       </section>
     </template>
@@ -198,25 +198,23 @@ const PROVIDERS = [
   { key: 'github', label: 'GitHub', icon: 'pi pi-github' },
 ]
 
-const COUNTRIES = {
-  CN: '中国', TW: '中国台湾', HK: '中国香港', MO: '中国澳门', JP: '日本', KR: '韩国',
-  US: '美国', CA: '加拿大', GB: '英国', DE: '德国', FR: '法国', AU: '澳大利亚',
-  SG: '新加坡', MY: '马来西亚', TH: '泰国', VN: '越南', ID: '印度尼西亚',
-  PH: '菲律宾', IN: '印度', RU: '俄罗斯', BR: '巴西',
-}
+const COUNTRY_CODES = [
+  'CN', 'TW', 'HK', 'MO', 'JP', 'KR', 'US', 'CA', 'GB', 'DE', 'FR', 'AU',
+  'SG', 'MY', 'TH', 'VN', 'ID', 'PH', 'IN', 'RU', 'BR',
+]
 
 const LANGUAGES = { 'zh-CN': '简体中文', 'zh-TW': '繁體中文', 'en-US': 'English', 'ja-JP': '日本語' }
 
 const GENDERS = [
-  { value: 'unknown', label: '不公开' },
-  { value: 'male', label: '男' },
-  { value: 'female', label: '女' },
-  { value: 'other', label: '其他' },
+  { value: 'unknown', labelKey: 'profile.gender.unknown' },
+  { value: 'male', labelKey: 'profile.gender.male' },
+  { value: 'female', labelKey: 'profile.gender.female' },
+  { value: 'other', labelKey: 'profile.gender.other' },
 ]
 
 const VISIBILITIES = [
-  { value: 'private', label: '仅自己可见' },
-  { value: 'public', label: '公开' },
+  { value: 'private', labelKey: 'profile.visibility.private' },
+  { value: 'public', labelKey: 'profile.visibility.public' },
 ]
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -238,13 +236,11 @@ export default {
       uploading: false,
       showIp: false,
       pwd: { old: '', next: '', confirm: '' },
-      visibilityOptions: VISIBILITIES,
       profile: {},
       identities: [],
       hasPassword: false,
       today: new Date(),
       providers: PROVIDERS,
-      genderOptions: GENDERS,
       form: {
         nickname: '',
         avatarUrl: '',
@@ -261,10 +257,16 @@ export default {
     }
   },
   computed: {
+    visibilityOptions() {
+      return VISIBILITIES.map((o) => ({ value: o.value, label: this.$t(o.labelKey) }))
+    },
+    genderOptions() {
+      return GENDERS.map((o) => ({ value: o.value, label: this.$t(o.labelKey) }))
+    },
     countryOptions() {
-      const options = Object.entries(COUNTRIES).map(([value, label]) => ({ value, label: `${label} (${value})` }))
+      const options = COUNTRY_CODES.map((value) => ({ value, label: `${this.$t(`profile.countries.${value}`)} (${value})` }))
       const current = this.form.country
-      if (current && !COUNTRIES[current]) options.push({ value: current, label: current })
+      if (current && !COUNTRY_CODES.includes(current)) options.push({ value: current, label: current })
       return options
     },
     languageOptions() {
@@ -343,7 +345,7 @@ export default {
         }
       } catch (err) {
         if (err.response?.status === 401) this.logined = false
-        else this.notify('error', '加载失败', this.errorText(err, '个人资料加载失败'))
+        else this.notify('error', this.$t('profile.toast.loadFailed'), this.errorText(err, this.$t('profile.toast.profileLoadFailed')))
       }
     },
     async uploadAvatar(event) {
@@ -351,7 +353,7 @@ export default {
       event.target.value = ''
       if (!file) return
       if (file.size > 2 * 1024 * 1024) {
-        this.notify('warn', '文件过大', '头像不能超过 2MB')
+        this.notify('warn', this.$t('profile.toast.fileTooLarge'), this.$t('profile.toast.avatarTooLarge'))
         return
       }
       this.uploading = true
@@ -362,10 +364,10 @@ export default {
         data.append('avatar', file)
         const res = await axios.post(`${base}/auth/avatar`, data, { headers: this.headers() })
         this.form.avatarUrl = res.data.avatar_url
-        this.notify('success', '已更新', '头像已更新')
+        this.notify('success', this.$t('profile.toast.updated'), this.$t('profile.toast.avatarUpdated'))
         window.dispatchEvent(new Event('moelink:profile-updated'))
       } catch (err) {
-        this.notify('error', '上传失败', this.errorText(err, '头像上传失败'))
+        this.notify('error', this.$t('profile.toast.uploadFailed'), this.errorText(err, this.$t('profile.toast.avatarUploadFailed')))
       } finally {
         this.uploading = false
       }
@@ -386,11 +388,11 @@ export default {
         if (this.form.country) payload.country = this.form.country
         if (this.form.birthday) payload.birthday = toDateString(this.form.birthday)
         await axios.post(GetApi('/user/profile'), payload, { headers: this.headers() })
-        this.notify('success', '已保存', '个人资料已更新')
+        this.notify('success', this.$t('profile.toast.saved'), this.$t('profile.toast.profileSaved'))
         window.dispatchEvent(new Event('moelink:profile-updated'))
         await this.loadProfile()
       } catch (err) {
-        this.notify('error', '保存失败', this.errorText(err, '个人资料保存失败'))
+        this.notify('error', this.$t('profile.toast.saveFailed'), this.errorText(err, this.$t('profile.toast.profileSaveFailed')))
       } finally {
         this.saving = false
       }
@@ -399,16 +401,16 @@ export default {
       this.sendingVerify = true
       try {
         await axios.post(GetApi('/user/verify-email'), {}, { headers: this.headers() })
-        this.notify('success', '已发送', '验证邮件已发送至你的邮箱')
+        this.notify('success', this.$t('profile.toast.sent'), this.$t('profile.toast.verifySent'))
       } catch (err) {
-        this.notify('error', '发送失败', this.errorText(err, '验证邮件发送失败'))
+        this.notify('error', this.$t('profile.toast.sendFailed'), this.errorText(err, this.$t('profile.toast.verifySendFailed')))
       } finally {
         this.sendingVerify = false
       }
     },
     async changePassword() {
       if (this.pwd.next !== this.pwd.confirm) {
-        this.notify('warn', '两次输入不一致', '请重新确认新密码')
+        this.notify('warn', this.$t('profile.toast.mismatch'), this.$t('profile.toast.mismatchDetail'))
         return
       }
       this.changingPwd = true
@@ -419,26 +421,26 @@ export default {
           { headers: this.headers() },
         )
         this.pwd = { old: '', next: '', confirm: '' }
-        this.notify('success', '已修改', '密码修改成功')
+        this.notify('success', this.$t('profile.toast.changed'), this.$t('profile.toast.passwordChanged'))
       } catch (err) {
-        this.notify('error', '修改失败', this.errorText(err, '密码修改失败，请检查当前密码'))
+        this.notify('error', this.$t('profile.toast.changeFailed'), this.errorText(err, this.$t('profile.toast.passwordChangeFailed')))
       } finally {
         this.changingPwd = false
       }
     },
     async setPassword() {
       if (this.pwd.next !== this.pwd.confirm) {
-        this.notify('warn', '两次输入不一致', '请重新确认新密码')
+        this.notify('warn', this.$t('profile.toast.mismatch'), this.$t('profile.toast.mismatchDetail'))
         return
       }
       this.changingPwd = true
       try {
         await axios.post(GetApi('/user/set-password'), { newPassword: this.pwd.next }, { headers: this.headers() })
         this.pwd = { old: '', next: '', confirm: '' }
-        this.notify('success', '已设置', '密码设置成功，现在可以用邮箱和密码登录')
+        this.notify('success', this.$t('profile.toast.setDone'), this.$t('profile.toast.passwordSet'))
         await this.loadIdentities()
       } catch (err) {
-        this.notify('error', '设置失败', this.errorText(err, '密码设置失败'))
+        this.notify('error', this.$t('profile.toast.setFailed'), this.errorText(err, this.$t('profile.toast.passwordSetFailed')))
       } finally {
         this.changingPwd = false
       }
@@ -449,7 +451,7 @@ export default {
         this.identities = res.data.identities || []
         this.hasPassword = !!res.data.has_password
       } catch (err) {
-        this.notify('error', '加载失败', this.errorText(err, '绑定信息加载失败'))
+        this.notify('error', this.$t('profile.toast.loadFailed'), this.errorText(err, this.$t('profile.toast.identitiesLoadFailed')))
       }
     },
     startLink(provider) {
@@ -469,20 +471,20 @@ export default {
       window.history.replaceState(null, document.title, window.location.pathname + window.location.search)
       try {
         await axios.post(GetApi('/user/identities/link'), { link_token: linkToken }, { headers: this.headers() })
-        this.notify('success', '绑定成功', `已绑定 ${params.get('oauth_provider') || '第三方'} 账号`)
+        this.notify('success', this.$t('profile.toast.linkSuccess'), this.$t('profile.toast.linked', { provider: params.get('oauth_provider') || this.$t('profile.toast.thirdParty') }))
       } catch (err) {
-        this.notify('error', '绑定失败', this.errorText(err, '绑定失败，请重试'))
+        this.notify('error', this.$t('profile.toast.linkFailed'), this.errorText(err, this.$t('profile.toast.linkFailedRetry')))
       }
     },
     async unlink(provider) {
-      if (!window.confirm(`确定解绑 ${provider.label} 账号吗？`)) return
+      if (!window.confirm(this.$t('profile.toast.confirmUnlink', { provider: provider.label }))) return
       this.busyProvider = provider.key
       try {
         await axios.delete(GetApi(`/user/identities/${provider.key}`), { headers: this.headers() })
-        this.notify('success', '已解绑', `${provider.label} 账号已解绑`)
+        this.notify('success', this.$t('profile.toast.unlinked'), this.$t('profile.toast.unlinkedDetail', { provider: provider.label }))
         await this.loadIdentities()
       } catch (err) {
-        this.notify('error', '解绑失败', this.errorText(err, '解绑失败'))
+        this.notify('error', this.$t('profile.toast.unlinkFailed'), this.errorText(err, this.$t('profile.toast.unlinkFailed')))
       } finally {
         this.busyProvider = ''
       }

@@ -7,27 +7,58 @@
 
       <!-- 桌面端主导航 -->
       <nav class="navDesktop">
-        <router-link v-for="item in mainNav" :key="item.to" class="navLink" :to="item.to">
-          {{ item.label }}
+        <router-link v-for="item in primaryNav" :key="item.to" class="navLink" :to="item.to">
+          {{ $t(item.labelKey) }}
         </router-link>
-        <a class="navLink" :href="quizUrl" target="_blank" rel="noopener">原神问答 ↗</a>
+        <!-- 二级菜单：次要入口收进「更多」 -->
+        <div ref="moreWrap" class="navMore">
+          <button
+            type="button"
+            class="navLink moreBtn"
+            :class="{ 'router-link-active': moreActive, open: moreOpen }"
+            aria-haspopup="true"
+            :aria-expanded="moreOpen"
+            @click="moreOpen = !moreOpen"
+          >
+            {{ $t('topbar.more') }}<i class="pi pi-angle-down caret"></i>
+          </button>
+          <transition name="dropDown">
+            <div v-if="moreOpen" class="morePanel" @click="moreOpen = false">
+              <router-link v-for="item in moreNav" :key="item.to" class="moreItem" :to="item.to">
+                {{ $t(item.labelKey) }}
+              </router-link>
+              <a class="moreItem" :href="quizUrl" target="_blank" rel="noopener">{{ $t('nav.quiz') }} ↗</a>
+            </div>
+          </transition>
+        </div>
       </nav>
 
       <div class="topbarRight">
+        <!-- 界面语言：已登录时同步写回个人资料 -->
+        <select
+          class="langSelect"
+          :value="lang"
+          :aria-label="$t('topbar.language')"
+          :title="$t('topbar.language')"
+          @change="changeLang($event.target.value)"
+        >
+          <option v-for="(label, code) in languageLabels" :key="code" :value="code">{{ label }}</option>
+        </select>
+
         <!-- 未登录 -->
         <template v-if="!logined">
-          <button v-if="serverOn" class="loginBtn" @click="$emit('show-login')">登录 / 注册</button>
-          <span v-else class="serverDown"><i class="pi pi-wrench"></i>维护中</span>
+          <button v-if="serverOn" class="loginBtn" @click="$emit('show-login')">{{ $t('topbar.loginSignUp') }}</button>
+          <span v-else class="serverDown"><i class="pi pi-wrench"></i>{{ $t('topbar.maintenance') }}</span>
         </template>
 
         <!-- 已登录：通知铃铛 + 余额徽章 + 头像下拉菜单 -->
         <template v-else>
-          <button ref="bellBtn" class="bellBtn" title="通知" @click="toggleBell">
+          <button ref="bellBtn" class="bellBtn" :title="$t('topbar.notifications')" @click="toggleBell">
             <i class="pi pi-bell"></i>
             <span v-if="unread > 0" class="bellBadge">{{ unread > 99 ? '99+' : unread }}</span>
           </button>
 
-          <router-link to="/wallet" class="coinChip" title="MoeCoin 钱包">
+          <router-link to="/wallet" class="coinChip" :title="$t('topbar.walletTitle')">
             <i class="pi pi-wallet"></i>{{ formatCoin(wallet.balance) }}
           </router-link>
           <button ref="userMenuBtn" class="userTrigger" @click="toggleUserMenu">
@@ -49,7 +80,7 @@
         </template>
 
         <!-- 移动端汉堡按钮 -->
-        <button class="burger" aria-label="菜单" @click="mobileOpen = !mobileOpen">
+        <button class="burger" :aria-label="$t('topbar.menu')" @click="mobileOpen = !mobileOpen">
           <i :class="mobileOpen ? 'pi pi-times' : 'pi pi-bars'"></i>
         </button>
       </div>
@@ -59,8 +90,8 @@
     <transition name="dropDown">
       <div v-if="bellOpen" ref="bellPanel" class="bellPanel" :style="bellStyle">
         <div class="bellHead">
-          <b>通知</b>
-          <button v-if="unread > 0" class="markAllBtn" @click="markAllRead">全部已读</button>
+          <b>{{ $t('topbar.notifications') }}</b>
+          <button v-if="unread > 0" class="markAllBtn" @click="markAllRead">{{ $t('topbar.markAllRead') }}</button>
         </div>
         <div class="bellList">
           <!-- 全局公告永远置顶 -->
@@ -73,7 +104,7 @@
             <span class="nIcon orange"><i class="pi pi-megaphone"></i></span>
             <span class="nBody">
               <span class="nTitle">
-                <b class="pinTag">公告</b>{{ announcementLabel }}
+                <b class="pinTag">{{ $t('topbar.announcement') }}</b>{{ announcementLabel }}
               </span>
             </span>
             <span v-if="announcementUnseen" class="nDot"></span>
@@ -99,7 +130,7 @@
           </template>
           <div v-else-if="!announcement" class="bellEmpty">
             <i class="pi pi-inbox"></i>
-            <p>暂无通知</p>
+            <p>{{ $t('topbar.noNotifications') }}</p>
           </div>
         </div>
       </div>
@@ -108,21 +139,30 @@
     <!-- 移动端下拉导航 -->
     <transition name="dropDown">
       <nav v-if="mobileOpen" class="navMobile" @click="mobileOpen = false">
-        <router-link v-for="item in mainNav" :key="item.to" class="mLink" :to="item.to">
-          {{ item.label }}
+        <router-link v-for="item in allNav" :key="item.to" class="mLink" :to="item.to">
+          {{ $t(item.labelKey) }}
         </router-link>
-        <a class="mLink" :href="quizUrl" target="_blank" rel="noopener">原神问答 ↗</a>
-        <router-link v-if="logined" class="mLink" to="/profile">👤 个人资料</router-link>
-        <router-link v-if="logined" class="mLink" to="/wallet">💰 我的钱包（{{ formatCoin(wallet.balance) }}）</router-link>
-        <router-link v-if="adminVisible" class="mLink admin" to="/admin">管理后台</router-link>
+        <a class="mLink" :href="quizUrl" target="_blank" rel="noopener">{{ $t('nav.quiz') }} ↗</a>
+        <router-link v-if="logined" class="mLink" to="/profile">👤 {{ $t('topbar.profile') }}</router-link>
+        <router-link v-if="logined" class="mLink" to="/wallet">💰 {{ $t('topbar.myWalletBalance', { balance: formatCoin(wallet.balance) }) }}</router-link>
+        <router-link v-if="adminVisible" class="mLink admin" to="/admin">{{ $t('topbar.admin') }}</router-link>
         <a v-if="adminVisible" class="mLink admin" :href="guardianUrl" target="_blank" rel="noopener"
           @click.prevent="openGuardian">
           Guardian ↗
         </a>
+        <select
+          class="mLang"
+          :value="lang"
+          :aria-label="$t('topbar.language')"
+          @click.stop
+          @change="changeLang($event.target.value)"
+        >
+          <option v-for="(label, code) in languageLabels" :key="code" :value="code">{{ label }}</option>
+        </select>
         <button v-if="!logined" class="mLogin" :disabled="!serverOn" @click.stop="$emit('show-login')">
-          {{ serverOn ? '登录 / 注册' : '服务器维护中' }}
+          {{ serverOn ? $t('topbar.loginSignUp') : $t('topbar.serverMaintenance') }}
         </button>
-        <button v-else class="mLogin logout" @click.stop="$emit('logout')">登出</button>
+        <button v-else class="mLogin logout" @click.stop="$emit('logout')">{{ $t('topbar.logout') }}</button>
       </nav>
     </transition>
   </header>
@@ -134,7 +174,9 @@ import Avatar from 'primevue/avatar'
 import Menu from 'primevue/menu'
 import { useToast } from 'primevue/usetoast'
 import { formatCoin, formatTime } from '@/pages/wallet/shared'
+import { currentLang, LANGUAGE_LABELS } from '@/i18n'
 import { GetApi, GetQuizUrl, GetToken, md5 } from '@/utils'
+import { setLanguage } from '@/utils/language'
 
 // 通知类型 → 图标/配色
 const NOTIF_META = {
@@ -177,23 +219,43 @@ export default {
         last_streak: 0,
       },
       quizUrl: GetQuizUrl(),
-      mainNav: [
-        { to: '/threads', label: '讨论区' },
-        { to: '/blog', label: '博客' },
-        { to: '/shop', label: '萌购' },
-        { to: '/stocks', label: '模拟股市' },
-        { to: '/cos', label: 'Cos日程' },
-        { to: '/sudoku', label: '数独世界' },
-        { to: '/alphasoul', label: 'AlphaSoul' },
+      languageLabels: LANGUAGE_LABELS,
+      moreOpen: false,
+      // labelKey 在模板里翻译，切换语言后导航文案会同步更新
+      primaryNav: [
+        { to: '/threads', labelKey: 'nav.forum' },
+        { to: '/blog', labelKey: 'nav.blog' },
+        { to: '/cos', labelKey: 'nav.cos' },
+      ],
+      moreNav: [
+        { to: '/shop', labelKey: 'nav.shop' },
+        { to: '/stocks', labelKey: 'nav.stocks' },
+        { to: '/sudoku', labelKey: 'nav.sudoku' },
+        { to: '/alphasoul', labelKey: 'nav.alphasoul' },
       ],
     }
   },
   computed: {
+    allNav() {
+      return [...this.primaryNav, ...this.moreNav]
+    },
+    // 当前页面属于「更多」里的某一项时，高亮「更多」按钮
+    moreActive() {
+      const path = this.$route.path
+      return this.moreNav.some(
+        (i) => path === i.to || path.startsWith(`${i.to}/`),
+      )
+    },
+    lang() {
+      return currentLang.value
+    },
     announcementLabel() {
       const a = this.announcement
       if (!a) return ''
       if (a.title) return a.title
-      return a.kind === 'image' ? '[图片公告]' : (a.content || '').slice(0, 40)
+      return a.kind === 'image'
+        ? this.$t('topbar.imageAnnouncement')
+        : (a.content || '').slice(0, 40)
     },
     logined() {
       return !!this.user.logined
@@ -202,7 +264,11 @@ export default {
       return this.user.userinfo || {}
     },
     displayName() {
-      return this.userinfo.nickname || this.userinfo.email || '用户'
+      return (
+        this.userinfo.nickname ||
+        this.userinfo.email ||
+        this.$t('topbar.userFallback')
+      )
     },
     email() {
       return this.userinfo.email || ''
@@ -228,42 +294,44 @@ export default {
     userMenuItems() {
       const items = []
       items.push({
-        label: this.wallet.checked_today ? '今日已签到' : '每日签到',
+        label: this.wallet.checked_today
+          ? this.$t('topbar.checkedIn')
+          : this.$t('topbar.dailyCheckin'),
         icon: 'pi pi-calendar-plus',
         disabled: this.wallet.checked_today || this.checkingIn,
         command: () => this.doCheckin(),
       })
       items.push({
-        label: '个人资料',
+        label: this.$t('topbar.profile'),
         icon: 'pi pi-user',
         command: () => this.$router.push('/profile'),
       })
       items.push({
-        label: '我的钱包',
+        label: this.$t('topbar.myWallet'),
         icon: 'pi pi-wallet',
         command: () => this.$router.push('/wallet'),
       })
       items.push({
-        label: '我的订单',
+        label: this.$t('topbar.myOrders'),
         icon: 'pi pi-list',
         command: () => this.$router.push('/orders'),
       })
       if (this.adminVisible) {
         items.push({ separator: true })
         items.push({
-          label: '管理后台',
+          label: this.$t('topbar.admin'),
           icon: 'pi pi-cog',
           command: () => this.$router.push('/admin'),
         })
         items.push({
-          label: 'Guardian 控制台',
+          label: this.$t('topbar.guardian'),
           icon: 'pi pi-shield',
           command: () => this.openGuardian(),
         })
       }
       items.push({ separator: true })
       items.push({
-        label: '登出',
+        label: this.$t('topbar.logout'),
         icon: 'pi pi-sign-out',
         command: () => this.$emit('logout'),
       })
@@ -306,6 +374,9 @@ export default {
     },
     formatCoin,
     formatTime,
+    changeLang(code) {
+      void setLanguage(code)
+    },
     notifMeta(type) {
       return NOTIF_META[type] || { icon: 'pi pi-bell', cls: 'blue' }
     },
@@ -320,6 +391,9 @@ export default {
       if (this.bellOpen) this.placeBell()
     },
     onDocMouseDown(e) {
+      const wrap = this.$refs.moreWrap
+      if (this.moreOpen && wrap && !wrap.contains(e.target))
+        this.moreOpen = false
       if (!this.bellOpen) return
       const panel = this.$refs.bellPanel
       const btn = this.$refs.bellBtn
@@ -339,8 +413,15 @@ export default {
       const r = btn.getBoundingClientRect()
       const width = Math.min(360, window.innerWidth - 16)
       const center = r.left + r.width / 2
-      const left = Math.min(Math.max(8, center - width / 2), window.innerWidth - width - 8)
-      this.bellStyle = { top: `${r.bottom + 8}px`, left: `${left}px`, width: `${width}px` }
+      const left = Math.min(
+        Math.max(8, center - width / 2),
+        window.innerWidth - width - 8,
+      )
+      this.bellStyle = {
+        top: `${r.bottom + 8}px`,
+        left: `${left}px`,
+        width: `${width}px`,
+      }
     },
     toggleBell() {
       this.bellOpen = !this.bellOpen
@@ -443,8 +524,8 @@ export default {
         const { reward, streak, balance } = res.data
         this.toast.add({
           severity: 'success',
-          summary: `签到成功 +${reward} MoeCoin`,
-          detail: `已连续签到 ${streak} 天`,
+          summary: this.$t('topbar.checkinSuccess', { reward }),
+          detail: this.$t('topbar.checkinStreak', { streak }),
           life: 3000,
         })
         this.wallet.balance = balance
@@ -455,14 +536,15 @@ export default {
           this.wallet.checked_today = true
           this.toast.add({
             severity: 'info',
-            summary: '今天已经签到过了',
+            summary: this.$t('topbar.alreadyCheckedIn'),
             life: 3000,
           })
         } else {
-          const msg = err.response?.data?.error || '签到失败'
+          const msg =
+            err.response?.data?.error || this.$t('topbar.checkinFailed')
           this.toast.add({
             severity: 'error',
-            summary: '签到失败',
+            summary: this.$t('topbar.checkinFailed'),
             detail: msg,
             life: 3000,
           })
@@ -476,6 +558,7 @@ export default {
     $route() {
       this.mobileOpen = false
       this.bellOpen = false
+      this.moreOpen = false
     },
     logined(val) {
       if (val) {
@@ -556,6 +639,63 @@ export default {
   &:hover {
     background: #eef2ff;
     color: #2c3e77;
+  }
+
+  &.router-link-active {
+    background: #e3ebff;
+    color: #2c53c9;
+    font-weight: 600;
+  }
+}
+
+.navMore {
+  position: relative;
+}
+
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+
+  .caret {
+    font-size: 11px;
+    transition: transform .15s;
+  }
+
+  &.open .caret {
+    transform: rotate(180deg);
+  }
+}
+
+.morePanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(30, 40, 90, 0.18);
+  z-index: 1001;
+}
+
+.moreItem {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #45507a;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: #eef2ff;
   }
 
   &.router-link-active {
@@ -805,7 +945,28 @@ export default {
   }
 }
 
+.langSelect {
+  padding: 5px 8px;
+  border: 1px solid #d9def0;
+  border-radius: 8px;
+  background: #fff;
+  color: #45507a;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mLang {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #d9def0;
+  border-radius: 8px;
+  background: #fff;
+  color: #45507a;
+  font-size: 14px;
+}
+
 .loginBtn {
+  white-space: nowrap;
   padding: 7px 16px;
   border: none;
   border-radius: 8px;
@@ -937,6 +1098,7 @@ export default {
 
 @media (max-width: 860px) {
   .navDesktop { display: none; }
+  .langSelect { display: none; }
   .burger { display: inline-flex; align-items: center; justify-content: center; }
   .navMobile { display: flex; }
 }

@@ -1,49 +1,49 @@
 <template>
   <div class="threadNewPage">
-    <router-link class="backLink" to="/threads">← 返回讨论区</router-link>
+    <router-link class="backLink" to="/threads">{{ $t('threads.common.backToForum') }}</router-link>
 
     <div v-if="!logined" class="loginPrompt">
       <i class="pi pi-lock"></i>
-      <h1>请先登录</h1>
-      <p>登录后即可发布新主题</p>
-      <router-link to="/threads">回到讨论区</router-link>
+      <h1>{{ $t('threads.new.loginTitle') }}</h1>
+      <p>{{ $t('threads.new.loginHint') }}</p>
+      <router-link to="/threads">{{ $t('threads.new.backToList') }}</router-link>
     </div>
 
     <template v-else>
-      <h1 class="pageTitle">发布新主题</h1>
+      <h1 class="pageTitle">{{ $t('threads.new.pageTitle') }}</h1>
 
       <div class="formCard">
         <div class="formRow">
           <Select v-model="form.category" :options="categories" optionLabel="label" optionValue="value"
-            class="catSelect" placeholder="选择分类" />
+            class="catSelect" :placeholder="$t('threads.new.selectCategory')" />
           <InputText v-model="form.title" class="titleInput" maxlength="120"
-            placeholder="标题（120 字以内）" />
+            :placeholder="$t('threads.new.titlePlaceholder')" />
         </div>
 
         <div class="bountyRow">
-          <span class="bountyLabel"><i class="pi pi-gift"></i> 悬赏（可选）</span>
+          <span class="bountyLabel"><i class="pi pi-gift"></i> {{ $t('threads.new.bountyLabel') }}</span>
           <InputNumber v-model="form.bounty" :min="0" :max="1000000" :useGrouping="false"
-            placeholder="0 = 不设悬赏" class="bountyInput" />
-          <span class="bountyHint">悬赏 MoeCoin 会在发布时托管，采纳最佳回复后发放；删帖未采纳自动退回</span>
+            :placeholder="$t('threads.new.bountyPlaceholder')" class="bountyInput" />
+          <span class="bountyHint">{{ $t('threads.new.bountyHint') }}</span>
         </div>
 
         <div class="editorPane">
           <div class="editorCol">
-            <div class="paneLabel">正文（支持 Markdown）</div>
+            <div class="paneLabel">{{ $t('threads.new.bodyLabel') }}</div>
             <Textarea v-model="form.content" class="mdInput"
-              placeholder="# 标题&#10;&#10;支持 **粗体**、列表、代码块等 Markdown 语法" />
+              :placeholder="$t('threads.new.bodyPlaceholder')" />
           </div>
           <div class="editorCol">
-            <div class="paneLabel">预览</div>
+            <div class="paneLabel">{{ $t('threads.new.previewLabel') }}</div>
             <div class="mdPreview" v-html="previewHtml"></div>
           </div>
         </div>
 
         <div class="formFooter">
-          <span class="hint">发布后作者本人或管理员可删除（软删除，前台隐藏）</span>
+          <span class="hint">{{ $t('threads.new.deleteHint') }}</span>
           <div class="actions">
-            <Button label="取消" severity="secondary" text @click="$router.push('/threads')" />
-            <Button label="发布" icon="pi pi-send" :loading="submitting"
+            <Button :label="$t('threads.common.cancel')" severity="secondary" text @click="$router.push('/threads')" />
+            <Button :label="$t('threads.new.publish')" icon="pi pi-send" :loading="submitting"
               :disabled="!canSubmit" @click="submit" />
           </div>
         </div>
@@ -94,7 +94,8 @@ export default {
       )
     },
     previewHtml() {
-      if (!this.form.content.trim()) return '<p class="ph">输入正文即时预览</p>'
+      if (!this.form.content.trim())
+        return `<p class="ph">${this.$t('threads.new.previewEmpty')}</p>`
       return DOMPurify.sanitize(marked.parse(this.form.content))
     },
   },
@@ -117,13 +118,18 @@ export default {
           { headers: { Authorization: `Bearer ${GetToken()}` } },
         )
 
-        this.toast.add({ severity: 'success', summary: '发布成功', life: 2000 })
+        this.toast.add({
+          severity: 'success',
+          summary: this.$t('threads.new.publishSuccess'),
+          life: 2000,
+        })
         this.$router.push(`/threads/${res.data.thread.id}`)
       } catch (err) {
-        const msg = err.response?.data?.error || '发布失败'
+        const msg =
+          err.response?.data?.error || this.$t('threads.new.publishFailed')
         this.toast.add({
           severity: 'error',
-          summary: '发布失败',
+          summary: this.$t('threads.new.publishFailed'),
           detail: msg,
           life: 3000,
         })

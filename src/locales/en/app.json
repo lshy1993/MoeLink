@@ -1,0 +1,12 @@
+{
+  "buildTime": "Build time: {time}",
+  "loginFailed": "Login failed: wrong email or password",
+  "signUpFailed": "Sign-up failed: this email may already be in use",
+  "oauthErrors": {
+    "authorization_denied": "Third-party login was cancelled",
+    "invalid_state": "The login verification has expired. Please try again",
+    "provider_failed": "Third-party account verification failed. Please try again",
+    "account_failed": "Account login failed. Please contact the administrator",
+    "default": "Third-party login failed. Please try again"
+  }
+}

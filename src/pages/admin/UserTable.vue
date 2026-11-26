@@ -3,28 +3,28 @@
     <div class="statCards" v-if="stats">
       <div class="statCard">
         <div class="num">{{ stats.total }}</div>
-        <div class="label">注册用户</div>
+        <div class="label">{{ $t('userAdmin.stats.registered') }}</div>
       </div>
       <div class="statCard">
         <div class="num">+{{ stats.new_week }}</div>
-        <div class="label">本周新增</div>
+        <div class="label">{{ $t('userAdmin.stats.newThisWeek') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ stats.admin_count }}</div>
-        <div class="label">管理员</div>
+        <div class="label">{{ $t('userAdmin.stats.admins') }}</div>
       </div>
     </div>
 
     <div class="toolbar">
-      <InputText v-model="search" placeholder="搜索邮箱 / 昵称" style="width: 260px"
+      <InputText v-model="search" :placeholder="$t('userAdmin.toolbar.searchPlaceholder')" style="width: 260px"
         @keyup.enter="reload" />
-      <Button label="搜索" severity="secondary" outlined size="small" @click="reload" />
-      <Button label="刷新" size="small" @click="load" />
+      <Button :label="$t('userAdmin.toolbar.search')" severity="secondary" outlined size="small" @click="reload" />
+      <Button :label="$t('userAdmin.toolbar.refresh')" size="small" @click="load" />
     </div>
 
     <DataTable :value="users" :loading="loading" dataKey="id" scrollable class="userTable">
       <Column field="id" header="ID" style="width: 60px" />
-      <Column header="邮箱 / UUID" style="width: 250px">
+      <Column :header="$t('userAdmin.columns.emailUuid')" style="width: 250px">
         <template #body="{ data }">
           <div class="acctWrap">
             <Avatar :image="data.avatar_url || undefined"
@@ -33,13 +33,13 @@
             <div class="acctCell">
             <span class="copyCell">
               <span class="acctEmail">{{ data.email }}</span>
-              <button class="copyBtn" title="复制邮箱" @click="copyText(data.email, '邮箱')">
+              <button class="copyBtn" :title="$t('userAdmin.copy.copyEmail')" @click="copyText(data.email, $t('userAdmin.copy.email'))">
                 <i class="pi pi-copy"></i>
               </button>
             </span>
             <span class="copyCell">
               <span class="acctUid" :title="data.user_uuid">{{ data.user_uuid }}</span>
-              <button v-if="data.user_uuid" class="copyBtn" title="复制 UUID" @click="copyText(data.user_uuid, 'UUID')">
+              <button v-if="data.user_uuid" class="copyBtn" :title="$t('userAdmin.copy.copyUuid')" @click="copyText(data.user_uuid, 'UUID')">
                 <i class="pi pi-copy"></i>
               </button>
             </span>
@@ -47,30 +47,30 @@
           </div>
         </template>
       </Column>
-      <Column header="昵称" style="width: 180px">
+      <Column :header="$t('userAdmin.columns.nickname')" style="width: 180px">
         <template #body="{ data }">
           <span class="nickCell" :title="nickOf(data)">{{ nickOf(data) }}</span>
         </template>
       </Column>
-      <Column header="权限" style="width: 130px">
+      <Column :header="$t('userAdmin.columns.role')" style="width: 130px">
         <template #body="{ data }">
           <Tag :severity="data.user_role === 1 ? 'danger' : 'secondary'"
-            :value="data.user_role === 1 ? '管理员' : '普通用户'" class="roleTag"
-            :class="{ roleTagDisabled: data.id === myUid }" v-tooltip.top="data.id === myUid ? '不能修改自己的权限' : '点击修改权限'"
+            :value="data.user_role === 1 ? $t('userAdmin.role.admin') : $t('userAdmin.role.user')" class="roleTag"
+            :class="{ roleTagDisabled: data.id === myUid }" v-tooltip.top="data.id === myUid ? $t('userAdmin.role.cannotEditSelf') : $t('userAdmin.role.clickToEdit')"
             @click="openRole(data)" />
           <Tag v-if="data.user_role !== 1 && data.moderated.length" severity="info" class="roleTag modTag"
-            :value="'版主 ' + data.moderated.length" @click="openRole(data)" />
+            :value="$t('userAdmin.role.moderatorBadge', { n: data.moderated.length })" @click="openRole(data)" />
         </template>
       </Column>
-      <Column header="状态" style="width: 190px">
+      <Column :header="$t('userAdmin.columns.status')" style="width: 190px">
         <template #body="{ data }">
           <div class="statusCell">
-            <Tag v-if="data.ban" severity="danger" :value="'封号 ' + untilText(data.ban)"
-              v-tooltip.top="data.ban.reason || '无理由'" />
-            <Tag v-if="data.mute" severity="warn" :value="'禁言 ' + untilText(data.mute)"
-              v-tooltip.top="data.mute.reason || '无理由'" />
-            <span v-if="!data.ban && !data.mute" class="okText">正常</span>
-            <button v-if="data.id !== myUid && data.user_role !== 1" class="coinGrantBtn" title="禁言 / 封号"
+            <Tag v-if="data.ban" severity="danger" :value="$t('userAdmin.status.ban', { until: untilText(data.ban) })"
+              v-tooltip.top="data.ban.reason || $t('userAdmin.status.noReason')" />
+            <Tag v-if="data.mute" severity="warn" :value="$t('userAdmin.status.mute', { until: untilText(data.mute) })"
+              v-tooltip.top="data.mute.reason || $t('userAdmin.status.noReason')" />
+            <span v-if="!data.ban && !data.mute" class="okText">{{ $t('userAdmin.status.normal') }}</span>
+            <button v-if="data.id !== myUid && data.user_role !== 1" class="coinGrantBtn" :title="$t('userAdmin.status.sanctionButton')"
               @click="openSanction(data)">
               <i class="pi pi-ban"></i>
             </button>
@@ -81,19 +81,19 @@
         <template #body="{ data }">
           <span v-if="wallets[data.id] !== undefined" class="coinNum">{{ wallets[data.id] }}</span>
           <span v-else class="coinLoading">…</span>
-          <button class="coinGrantBtn" title="发放 MoeCoin 奖励" @click="openGrant(data)">
+          <button class="coinGrantBtn" :title="$t('userAdmin.grant.title')" @click="openGrant(data)">
             <i class="pi pi-plus"></i>
           </button>
         </template>
       </Column>
-      <Column header="发帖 / 回复" style="width: 110px">
+      <Column :header="$t('userAdmin.columns.postsReplies')" style="width: 110px">
         <template #body="{ data }">{{ data.thread_count }} / {{ data.reply_count }}</template>
       </Column>
-      <Column header="注册 / 登录" style="width: 130px">
+      <Column :header="$t('userAdmin.columns.regLogin')" style="width: 130px">
         <template #body="{ data }">
           <div class="timeCell">
-            <span v-tooltip.top="'注册于 ' + formatMinute(data.created_at)">{{ formatDate(data.created_at) }}</span>
-            <span class="timeLogin" v-tooltip.top="data.last_login_at ? '登录于 ' + formatMinute(data.last_login_at) + (data.last_login_ip ? ' · ' + data.last_login_ip : '') : '从未登录'">
+            <span v-tooltip.top="$t('userAdmin.time.registeredAt', { time: formatMinute(data.created_at) })">{{ formatDate(data.created_at) }}</span>
+            <span class="timeLogin" v-tooltip.top="data.last_login_at ? $t('userAdmin.time.loggedInAt', { time: formatMinute(data.last_login_at) }) + (data.last_login_ip ? ' · ' + data.last_login_ip : '') : $t('userAdmin.time.neverLoggedIn')">
               {{ data.last_login_at ? formatDate(data.last_login_at) : '—' }}
             </span>
           </div>
@@ -102,11 +102,11 @@
     </DataTable>
 
     <div class="pager" v-if="users.length && users.length < total">
-      <button @click="loadMore">加载更多（{{ users.length }}/{{ total }}）</button>
+      <button @click="loadMore">{{ $t('userAdmin.pager.loadMore', { loaded: users.length, total }) }}</button>
     </div>
 
     <!-- 修改权限弹窗 -->
-    <Dialog v-model:visible="roleOn" header="权限" modal :style="{ width: '380px' }">
+    <Dialog v-model:visible="roleOn" :header="$t('userAdmin.role.dialogTitle')" modal :style="{ width: '380px' }">
       <div v-if="roleTarget">
         <div class="roleHead">
           <Chip :label="String(roleTarget.id)" class="idChip" />
@@ -116,28 +116,28 @@
           <button v-for="r in roleOptions" :key="r.value" type="button" class="roleChoice"
             :class="{ active: roleDraft === r.value }" @click="roleDraft = r.value">
             <Tag :severity="r.value === 1 ? 'danger' : 'secondary'" :value="r.label" />
-            <small>{{ r.value === 1 ? '可访问全部管理后台' : '无后台权限' }}</small>
+            <small>{{ r.value === 1 ? $t('userAdmin.role.adminAccess') : $t('userAdmin.role.noAccess') }}</small>
           </button>
         </div>
         <Divider />
         <div class="modSection">
-          <div class="modIntro">版主分区</div>
-          <div v-if="roleTarget.user_role === 1" class="modIntro">管理员拥有全部分区的管理权限。</div>
+          <div class="modIntro">{{ $t('userAdmin.role.moderatedSection') }}</div>
+          <div v-if="roleTarget.user_role === 1" class="modIntro">{{ $t('userAdmin.role.adminAllSections') }}</div>
           <div v-else-if="roleTarget.moderated.length" class="modTags">
             <Tag v-for="c in roleTarget.moderated" :key="c.slug" :value="c.name" severity="info" />
           </div>
-          <div v-else class="modIntro">未担任任何分区的版主。</div>
-          <small class="sanctionHint">任命或移除请在「讨论区」后台的分区管理中操作。</small>
+          <div v-else class="modIntro">{{ $t('userAdmin.role.noModerated') }}</div>
+          <small class="sanctionHint">{{ $t('userAdmin.role.appointHint') }}</small>
         </div>
       </div>
       <template #footer>
-        <Button label="取消" severity="secondary" text @click="roleOn = false" />
-        <Button label="保存" :disabled="!roleTarget || roleDraft === roleTarget.user_role" @click="saveRole" />
+        <Button :label="$t('userAdmin.actions.cancel')" severity="secondary" text @click="roleOn = false" />
+        <Button :label="$t('userAdmin.actions.save')" :disabled="!roleTarget || roleDraft === roleTarget.user_role" @click="saveRole" />
       </template>
     </Dialog>
 
     <!-- 禁言 / 封号弹窗 -->
-    <Dialog v-model:visible="sanctionOn" header="用户处罚" modal :style="{ width: '420px' }">
+    <Dialog v-model:visible="sanctionOn" :header="$t('userAdmin.sanction.title')" modal :style="{ width: '420px' }">
       <div class="sanctionBody" v-if="sanctionTarget">
         <div class="grantTarget">
           <b>{{ sanctionTarget.display_name || sanctionTarget.email }}</b>
@@ -145,50 +145,50 @@
         </div>
         <div class="sanctionNow" v-if="sanctionTarget.ban || sanctionTarget.mute">
           <div v-if="sanctionTarget.ban">
-            <Tag severity="danger" :value="'封号 ' + untilText(sanctionTarget.ban)" />
-            <Button label="解封" size="small" text severity="success" :loading="sanctioning"
+            <Tag severity="danger" :value="$t('userAdmin.status.ban', { until: untilText(sanctionTarget.ban) })" />
+            <Button :label="$t('userAdmin.sanction.unban')" size="small" text severity="success" :loading="sanctioning"
               @click="revokeSanction('ban')" />
           </div>
           <div v-if="sanctionTarget.mute">
-            <Tag severity="warn" :value="'禁言 ' + untilText(sanctionTarget.mute)" />
-            <Button label="解除禁言" size="small" text severity="success" :loading="sanctioning"
+            <Tag severity="warn" :value="$t('userAdmin.status.mute', { until: untilText(sanctionTarget.mute) })" />
+            <Button :label="$t('userAdmin.sanction.unmute')" size="small" text severity="success" :loading="sanctioning"
               @click="revokeSanction('mute')" />
           </div>
         </div>
-        <label>类型
+        <label>{{ $t('userAdmin.sanction.type') }}
           <Select v-model="sanctionForm.type" :options="sanctionTypes" optionLabel="label" optionValue="value" />
         </label>
-        <label>时长
+        <label>{{ $t('userAdmin.sanction.duration') }}
           <Select v-model="sanctionForm.hours" :options="durationOptions" optionLabel="label" optionValue="value" />
         </label>
         <InputNumber v-if="sanctionForm.hours === -1" v-model="sanctionForm.customHours" :min="1" :max="87600"
-          suffix=" 小时" :useGrouping="false" placeholder="自定义小时数" />
-        <InputText v-model="sanctionForm.reason" maxlength="200" placeholder="理由（会通知用户，可选）" />
+          :suffix="$t('userAdmin.sanction.customSuffix')" :useGrouping="false" :placeholder="$t('userAdmin.sanction.customPlaceholder')" />
+        <InputText v-model="sanctionForm.reason" maxlength="200" :placeholder="$t('userAdmin.sanction.reasonPlaceholder')" />
         <small class="sanctionHint">
-          禁言：不能发帖、回复、发布博客；封号：无法使用 MoeLink 的所有需登录功能。同类型处罚会被新设置覆盖。
+          {{ $t('userAdmin.sanction.hint') }}
         </small>
       </div>
       <template #footer>
-        <Button label="取消" severity="secondary" text @click="sanctionOn = false" />
-        <Button :label="sanctionForm.type === 'ban' ? '确认封号' : '确认禁言'" icon="pi pi-ban"
+        <Button :label="$t('userAdmin.actions.cancel')" severity="secondary" text @click="sanctionOn = false" />
+        <Button :label="sanctionForm.type === 'ban' ? $t('userAdmin.sanction.confirmBan') : $t('userAdmin.sanction.confirmMute')" icon="pi pi-ban"
           :severity="sanctionForm.type === 'ban' ? 'danger' : 'warn'" :loading="sanctioning"
           :disabled="sanctionForm.hours === -1 && !sanctionForm.customHours" @click="applySanction" />
       </template>
     </Dialog>
 
     <!-- MoeCoin 奖励弹窗 -->
-    <Dialog v-model:visible="grantOn" header="发放 MoeCoin 奖励 🪙" modal :style="{ width: '380px' }">
+    <Dialog v-model:visible="grantOn" :header="`${$t('userAdmin.grant.title')} 🪙`" modal :style="{ width: '380px' }">
       <div class="grantBody" v-if="grantTarget">
         <div class="grantTarget">
           <b>{{ grantTarget.display_name || grantTarget.email }}</b>
           <span class="grantUid">UID {{ grantTarget.id }}</span>
         </div>
         <InputNumber v-model="grantForm.amount" :min="-1000000" :max="1000000" :useGrouping="false"
-          placeholder="数量（负数为扣减）" class="grantAmount" />
-        <InputText v-model="grantForm.note" maxlength="200" placeholder="备注（可选）" />
+          :placeholder="$t('userAdmin.grant.amountPlaceholder')" class="grantAmount" />
+        <InputText v-model="grantForm.note" maxlength="200" :placeholder="$t('userAdmin.grant.notePlaceholder')" />
       </div>
       <template #footer>
-        <Button label="取消" severity="secondary" text @click="grantOn = false" />
+        <Button :label="$t('userAdmin.actions.cancel')" severity="secondary" text @click="grantOn = false" />
         <Button :label="grantLabel" icon="pi pi-gift" :loading="granting"
           :disabled="!grantForm.amount" @click="doGrant" />
       </template>
@@ -212,6 +212,7 @@ import Tag from 'primevue/tag'
 import Tooltip from 'primevue/tooltip'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
+import { localeTag } from '@/i18n'
 import { formatCoin } from '@/pages/wallet/shared'
 import { userInstance as User } from '@/types/User'
 import { GetApi, GetToken } from '@/utils'
@@ -250,10 +251,6 @@ export default {
       search: '',
       loading: false,
       wallets: {},
-      roleOptions: [
-        { label: '普通用户', value: 0 },
-        { label: '管理员', value: 1 },
-      ],
       roleOn: false,
       roleTarget: null,
       roleDraft: 0,
@@ -261,19 +258,6 @@ export default {
       sanctionTarget: null,
       sanctioning: false,
       sanctionForm: { type: 'mute', hours: 24, customHours: null, reason: '' },
-      sanctionTypes: [
-        { label: '禁言', value: 'mute' },
-        { label: '封号', value: 'ban' },
-      ],
-      durationOptions: [
-        { label: '1 小时', value: 1 },
-        { label: '1 天', value: 24 },
-        { label: '3 天', value: 72 },
-        { label: '7 天', value: 168 },
-        { label: '30 天', value: 720 },
-        { label: '永久', value: 0 },
-        { label: '自定义…', value: -1 },
-      ],
       grantOn: false,
       grantTarget: null,
       granting: false,
@@ -281,13 +265,38 @@ export default {
     }
   },
   computed: {
+    roleOptions() {
+      return [
+        { label: this.$t('userAdmin.role.user'), value: 0 },
+        { label: this.$t('userAdmin.role.admin'), value: 1 },
+      ]
+    },
+    sanctionTypes() {
+      return [
+        { label: this.$t('userAdmin.sanction.typeMute'), value: 'mute' },
+        { label: this.$t('userAdmin.sanction.typeBan'), value: 'ban' },
+      ]
+    },
+    durationOptions() {
+      return [
+        { label: this.$t('userAdmin.sanction.hour1'), value: 1 },
+        { label: this.$t('userAdmin.sanction.day1'), value: 24 },
+        { label: this.$t('userAdmin.sanction.day3'), value: 72 },
+        { label: this.$t('userAdmin.sanction.day7'), value: 168 },
+        { label: this.$t('userAdmin.sanction.day30'), value: 720 },
+        { label: this.$t('userAdmin.sanction.permanent'), value: 0 },
+        { label: this.$t('userAdmin.sanction.custom'), value: -1 },
+      ]
+    },
     myUid() {
       return User.logined ? Number(User.info.uid) : null
     },
     grantLabel() {
       const amt = Number(this.grantForm.amount)
-      if (!amt) return '确认'
-      return amt > 0 ? '确认发放' : '确认扣减'
+      if (!amt) return this.$t('userAdmin.grant.confirm')
+      return amt > 0
+        ? this.$t('userAdmin.grant.confirmGrant')
+        : this.$t('userAdmin.grant.confirmDeduct')
     },
   },
   mounted() {
@@ -317,7 +326,7 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
+          summary: this.$t('userAdmin.loadFailed'),
           detail: err.response?.data?.error || err.message,
           life: 3000,
         })
@@ -366,27 +375,35 @@ export default {
       }
       this.toast.add({
         severity: 'success',
-        summary: '已复制',
+        summary: this.$t('userAdmin.copy.copied'),
         detail: label,
         life: 1500,
       })
     },
     untilText(s) {
-      if (!s.expires_at) return '永久'
+      if (!s.expires_at) return this.$t('userAdmin.status.permanent')
       const d = new Date(s.expires_at)
       const p = (n) => String(n).padStart(2, '0')
-      return `至 ${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`
+      return this.$t('userAdmin.status.until', {
+        date: `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`,
+      })
     },
     openSanction(row) {
       this.sanctionTarget = row
-      this.sanctionForm = { type: 'mute', hours: 24, customHours: null, reason: '' }
+      this.sanctionForm = {
+        type: 'mute',
+        hours: 24,
+        customHours: null,
+        reason: '',
+      }
       this.sanctionOn = true
     },
     sanctionError(err, summary) {
       this.toast.add({
         severity: 'error',
         summary,
-        detail: err.response?.data?.error || '请稍后重试',
+        detail:
+          err.response?.data?.error || this.$t('userAdmin.sanction.retryLater'),
         life: 3000,
       })
     },
@@ -402,13 +419,16 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: f.type === 'ban' ? '已封号' : '已禁言',
+          summary:
+            f.type === 'ban'
+              ? this.$t('userAdmin.sanction.banned')
+              : this.$t('userAdmin.sanction.muted'),
           life: 2000,
         })
         this.sanctionOn = false
         this.reload()
       } catch (err) {
-        this.sanctionError(err, '操作失败')
+        this.sanctionError(err, this.$t('userAdmin.sanction.failed'))
       }
       this.sanctioning = false
     },
@@ -416,18 +436,23 @@ export default {
       this.sanctioning = true
       try {
         await axios.delete(
-          GetApi(`/admin/unified-users/${this.sanctionTarget.id}/sanction/${type}`),
+          GetApi(
+            `/admin/unified-users/${this.sanctionTarget.id}/sanction/${type}`,
+          ),
           { headers: this.headers() },
         )
         this.toast.add({
           severity: 'success',
-          summary: type === 'ban' ? '已解封' : '已解除禁言',
+          summary:
+            type === 'ban'
+              ? this.$t('userAdmin.sanction.unbanned')
+              : this.$t('userAdmin.sanction.unmuted'),
           life: 2000,
         })
         this.sanctionOn = false
         this.reload()
       } catch (err) {
-        this.sanctionError(err, '操作失败')
+        this.sanctionError(err, this.$t('userAdmin.sanction.failed'))
       }
       this.sanctioning = false
     },
@@ -446,14 +471,20 @@ export default {
           { role: this.roleDraft },
           { headers: this.headers() },
         )
-        this.toast.add({ severity: 'success', summary: '权限已更新', detail: row.email, life: 2000 })
+        this.toast.add({
+          severity: 'success',
+          summary: this.$t('userAdmin.role.updated'),
+          detail: row.email,
+          life: 2000,
+        })
         this.roleOn = false
         this.load()
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '修改失败',
-          detail: err.response?.data?.error || '修改失败',
+          summary: this.$t('userAdmin.role.updateFailed'),
+          detail:
+            err.response?.data?.error || this.$t('userAdmin.role.updateFailed'),
           life: 3000,
         })
       }
@@ -478,8 +509,11 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: '操作成功',
-          detail: `UID ${res.data.to_uid} 余额现为 ${res.data.balance} MoeCoin`,
+          summary: this.$t('userAdmin.grant.success'),
+          detail: this.$t('userAdmin.grant.successDetail', {
+            uid: res.data.to_uid,
+            balance: res.data.balance,
+          }),
           life: 3000,
         })
         this.wallets = {
@@ -488,10 +522,11 @@ export default {
         }
         this.grantOn = false
       } catch (err) {
-        const msg = err.response?.data?.error || '操作失败'
+        const msg =
+          err.response?.data?.error || this.$t('userAdmin.grant.failed')
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
+          summary: this.$t('userAdmin.grant.failed'),
           detail: msg,
           life: 3000,
         })
@@ -500,7 +535,7 @@ export default {
     },
     formatDate(d) {
       if (!d) return '—'
-      return new Date(d).toLocaleDateString('zh-CN')
+      return new Date(d).toLocaleDateString(localeTag.value)
     },
     formatMinute(v) {
       if (!v) return ''

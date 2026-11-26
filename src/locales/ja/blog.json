@@ -1,0 +1,31 @@
+{
+  "list": {
+    "title": "ブログ",
+    "subtitle": "技術メモ · プロジェクト日誌 · 日常",
+    "write": "✏️ 記事を書く / 自分の記事",
+    "readMore": "続きを読む →",
+    "empty": "公開済みの記事はまだありません。お楽しみに。",
+    "loadMore": "もっと見る"
+  },
+  "detail": {
+    "tipCount": "投げ銭 {n} 回",
+    "tip": "投げ銭",
+    "tipDialogTitle": "著者に投げ銭 🪙",
+    "tipHint": "MoeCoin で著者を応援：{title}",
+    "tipAmountPlaceholder": "投げ銭の数量",
+    "tipMessagePlaceholder": "ひとこと（任意）",
+    "myBalance": "残高：{amount} MoeCoin",
+    "cancel": "キャンセル",
+    "confirmTip": "投げ銭を送る",
+    "tipSuccess": "投げ銭を送りました +{amount} MoeCoin",
+    "tipSuccessDetail": "著者への応援ありがとうございます！",
+    "tipFailed": "投げ銭に失敗しました",
+    "notFound": "記事が存在しないか、まだ公開されていません。",
+    "backToList": "← ブログ一覧に戻る"
+  },
+  "manage": {
+    "back": "← ブログに戻る",
+    "heading": "ブログ記事",
+    "loginHint": "記事を書くにはログインしてください。"
+  }
+}

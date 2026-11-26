@@ -1,0 +1,104 @@
+{
+  "login": {
+    "title": "ログインしてください",
+    "desc": "ログインすると MoeCoin ウォレットを利用できます",
+    "backToForum": "フォーラムに戻る"
+  },
+  "title": "MoeCoin ウォレット",
+  "transfer": {
+    "button": "送金",
+    "dialogTitle": "他のユーザーに送金 🪙",
+    "toUid": "相手のユーザー UID",
+    "amount": "MoeCoin の数量",
+    "message": "メッセージ（任意、200 文字以内）",
+    "myUid": "自分の UID：{uid}（相手はプロフィールで UID を確認できます）",
+    "cancel": "キャンセル",
+    "confirm": "送金を確定"
+  },
+  "balance": {
+    "label": "MoeCoin 残高",
+    "unlimited": "無制限",
+    "limitLine": "本日の送金額 {todaySent} / {todayLimit} · 今月 {monthSent} / {monthLimit}"
+  },
+  "checkin": {
+    "title": "デイリーチェックイン",
+    "hint": "連続チェックインで報酬アップ",
+    "now": "今すぐチェックイン",
+    "doneButton": "本日チェックイン済み · {n} 日連続",
+    "rule": "報酬 = {base} + 連続ボーナス（毎日 +{bonus}、上限 {cap} 日）",
+    "calendarTitle": "チェックイン日",
+    "calendarLegend": "チェックイン済み"
+  },
+  "tx": {
+    "title": "収支明細",
+    "incomeTotal": "累計収入",
+    "expenseTotal": "累計支出",
+    "incomePeriod": "期間収入",
+    "expensePeriod": "期間支出",
+    "filterAria": "収支で絞り込み",
+    "filters": {
+      "all": "すべて",
+      "income": "収入",
+      "expense": "支出"
+    },
+    "granularityAria": "期間",
+    "granularity": {
+      "all": "全期間",
+      "month": "月別",
+      "year": "年別"
+    },
+    "yearAria": "年",
+    "monthAria": "月",
+    "yearOption": "{n}年",
+    "monthOption": "{n}月",
+    "counterparty": "相手 UID {uid}",
+    "emptyAll": "収支の記録はまだありません。チェックインして最初の MoeCoin を手に入れましょう",
+    "emptyFiltered": "条件に一致する収支の記録はありません",
+    "loadMore": "もっと見る"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "calendarLoadFailed": "チェックインカレンダーの読み込みに失敗しました",
+    "walletLoadFailed": "ウォレット情報の読み込みに失敗しました",
+    "txLoadFailed": "収支明細の読み込みに失敗しました",
+    "checkinSuccess": "チェックイン成功 +{reward} MoeCoin",
+    "checkinStreak": "{streak} 日連続でチェックイン中",
+    "alreadyCheckedIn": "本日はすでにチェックイン済みです",
+    "checkinFailed": "チェックインに失敗しました",
+    "transferSuccess": "{amount} MoeCoin を送金しました",
+    "transferSuccessDetail": "相手の残高に反映されました。現在の残高は {balance} です",
+    "transferFailed": "送金に失敗しました"
+  },
+  "time": {
+    "justNow": "たった今",
+    "minutesAgo": "{n} 分前",
+    "hoursAgo": "{n} 時間前",
+    "daysAgo": "{n} 日前"
+  },
+  "txTypes": {
+    "initial": "新規ボーナス",
+    "checkin": "チェックイン報酬",
+    "stock_buy": "株式購入",
+    "stock_sell": "株式売却",
+    "stock_deposit": "証券口座へ入金",
+    "stock_withdraw": "証券口座から戻し",
+    "tip_sent": "投げ銭支出",
+    "tip_received": "投げ銭受取",
+    "transfer_sent": "送金支出",
+    "transfer_received": "送金受取",
+    "bounty_escrow": "懸賞エスクロー",
+    "bounty_received": "懸賞受取",
+    "bounty_refund": "懸賞返金",
+    "purchase": "商品購入",
+    "sale": "商品売上",
+    "refund": "注文返金",
+    "refund_out": "返金支出",
+    "group_buy_hold": "共同購入の前払い",
+    "group_buy_sale": "共同購入の売上",
+    "group_buy_payout": "共同購入の分配精算",
+    "group_buy_refund": "共同購入の返金",
+    "admin_grant": "管理者付与",
+    "admin_deduct": "管理者減額",
+    "other": "その他"
+  }
+}

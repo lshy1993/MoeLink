@@ -1,6 +1,6 @@
 <template>
   <div class="stockDetailPage">
-    <router-link class="backLink" to="/stocks">← 返回模拟股市</router-link>
+    <router-link class="backLink" to="/stocks">{{ $t('stocks.detail.back') }}</router-link>
 
     <template v-if="stock">
       <div class="detailHead">
@@ -14,25 +14,28 @@
         <div class="quoteBlock" :class="changeClass(stock.change)">
           <div class="bigPrice">{{ formatCoin(stock.price) }}</div>
           <div class="bigChange">{{ signed(stock.change) }} · {{ signedPct(stock.change_pct) }}</div>
-          <div class="quoteHint">MoeCoin / 股 · {{ updatedText }}</div>
+          <div class="quoteHint">{{ $t('stocks.detail.quoteHint', { updated: updatedText }) }}</div>
         </div>
       </div>
 
       <div class="statGrid">
-        <div><span>昨收</span><b>{{ formatCoin(stock.prev_close) }}</b></div>
-        <div><span>今开</span><b>{{ formatCoin(stock.open_price) }}</b></div>
-        <div><span>最高</span><b>{{ formatCoin(stock.high) }}</b></div>
-        <div><span>最低</span><b>{{ formatCoin(stock.low) }}</b></div>
-        <div><span>成交量</span><b>{{ formatVolume(stock.volume) }} 股</b></div>
-        <div><span>做市深度</span><b>{{ formatCoin(stock.liquidity) }}</b></div>
-        <div><span>状态</span><b>{{ statusLabel }}</b></div>
+        <div><span>{{ $t('stocks.detail.stats.prevClose') }}</span><b>{{ formatCoin(stock.prev_close) }}</b></div>
+        <div><span>{{ $t('stocks.detail.stats.open') }}</span><b>{{ formatCoin(stock.open_price) }}</b></div>
+        <div><span>{{ $t('stocks.detail.stats.high') }}</span><b>{{ formatCoin(stock.high) }}</b></div>
+        <div><span>{{ $t('stocks.detail.stats.low') }}</span><b>{{ formatCoin(stock.low) }}</b></div>
+        <div>
+          <span>{{ $t('stocks.detail.stats.volume') }}</span>
+          <b>{{ $t('stocks.common.shares', { n: formatVolume(stock.volume) }) }}</b>
+        </div>
+        <div><span>{{ $t('stocks.detail.stats.liquidity') }}</span><b>{{ formatCoin(stock.liquidity) }}</b></div>
+        <div><span>{{ $t('stocks.detail.stats.status') }}</span><b>{{ statusLabel }}</b></div>
       </div>
 
       <div class="mainGrid">
         <!-- 走势图 -->
         <section class="panel chartPanel">
           <div class="panelHead">
-            <h2><i class="pi pi-chart-line"></i> 走势</h2>
+            <h2><i class="pi pi-chart-line"></i> {{ $t('stocks.detail.chart.title') }}</h2>
             <div class="rangeTabs">
               <button
                 v-for="opt in ranges"
@@ -40,41 +43,44 @@
                 :class="{ active: range === opt.value }"
                 @click="setRange(opt.value)"
               >
-                {{ opt.label }}
+                {{ $t(opt.labelKey) }}
               </button>
             </div>
           </div>
           <VChart v-if="points.length" class="chart" :option="chartOption" autoresize />
-          <div v-else class="chartEmpty">暂无走势数据</div>
+          <div v-else class="chartEmpty">{{ $t('stocks.detail.chart.empty') }}</div>
         </section>
 
         <!-- 交易面板 -->
         <section class="panel tradePanel">
           <div class="panelHead">
-            <h2><i class="pi pi-arrow-right-arrow-left"></i> 交易</h2>
+            <h2><i class="pi pi-arrow-right-arrow-left"></i> {{ $t('stocks.detail.trade.title') }}</h2>
           </div>
 
           <template v-if="logined">
             <div class="sideSwitch">
-              <button :class="{ active: side === 'buy' }" @click="setSide('buy')">买入</button>
-              <button :class="{ active: side === 'sell' }" @click="setSide('sell')">卖出</button>
+              <button :class="{ active: side === 'buy' }" @click="setSide('buy')">{{ $t('stocks.common.buy') }}</button>
+              <button :class="{ active: side === 'sell' }" @click="setSide('sell')">{{ $t('stocks.common.sell') }}</button>
             </div>
 
             <div class="tradeInfo">
-              <div><span>现价</span><b>{{ formatCoin(stock.price) }} MoeCoin</b></div>
-              <div><span>证券账户</span><b>{{ formatCoin(accountBalance) }}</b></div>
-              <div><span>我的持仓</span><b>{{ holdingShares }} 股</b></div>
+              <div><span>{{ $t('stocks.detail.trade.price') }}</span><b>{{ formatCoin(stock.price) }} MoeCoin</b></div>
+              <div><span>{{ $t('stocks.detail.trade.account') }}</span><b>{{ formatCoin(accountBalance) }}</b></div>
+              <div>
+                <span>{{ $t('stocks.detail.trade.holding') }}</span>
+                <b>{{ $t('stocks.common.shares', { n: holdingShares }) }}</b>
+              </div>
             </div>
 
             <div class="cashRow">
               <button class="cashLink" @click="transferOpen = true">
-                <i class="pi pi-arrow-right-arrow-left"></i> 入金 / 出金
+                <i class="pi pi-arrow-right-arrow-left"></i> {{ $t('stocks.common.depositWithdraw') }}
               </button>
-              <span>钱包 {{ formatCoin(walletBalance) }}</span>
+              <span>{{ $t('stocks.common.wallet', { amount: formatCoin(walletBalance) }) }}</span>
             </div>
 
             <div class="qtyRow">
-              <label for="tradeShares">数量（股）</label>
+              <label for="tradeShares">{{ $t('stocks.detail.trade.quantity') }}</label>
               <InputNumber
                 v-model="shares"
                 :min="1"
@@ -87,20 +93,29 @@
 
             <div class="quickRow">
               <button v-for="q in quickAmounts" :key="q.label" @click="applyQuick(q.ratio)">
-                {{ q.label }}
+                {{ q.labelKey ? $t(q.labelKey) : q.label }}
               </button>
             </div>
 
             <div class="estimateRow">
-              <span>{{ side === 'buy' ? '预计花费' : '预计到手' }}</span>
+              <span>{{ side === 'buy' ? $t('stocks.detail.trade.estimateBuy') : $t('stocks.detail.trade.estimateSell') }}</span>
               <b>{{ formatCoin(estimated) }} MoeCoin</b>
             </div>
             <div v-if="stock && estimatedPrice !== stock.price" class="execHint">
-              预计成交价 {{ formatCoin(stock.price) }} → {{ formatCoin(estimatedPrice) }}
+              {{
+                $t('stocks.detail.trade.execPrice', {
+                  from: formatCoin(stock.price),
+                  to: formatCoin(estimatedPrice),
+                })
+              }}
             </div>
 
             <Button
-              :label="side === 'buy' ? '确认买入' : '确认卖出'"
+              :label="
+                side === 'buy'
+                  ? $t('stocks.detail.trade.confirmBuy')
+                  : $t('stocks.detail.trade.confirmSell')
+              "
               :icon="side === 'buy' ? 'pi pi-arrow-down' : 'pi pi-arrow-up'"
               :severity="side === 'buy' ? 'danger' : 'success'"
               :loading="submitting"
@@ -109,19 +124,19 @@
               @click="submit"
             />
 
-            <p v-if="stock.status !== 'active'" class="tradeHint">该股票已停牌，暂停交易</p>
+            <p v-if="stock.status !== 'active'" class="tradeHint">{{ $t('stocks.detail.trade.halted') }}</p>
             <p v-else-if="side === 'sell' && holdingShares === 0" class="tradeHint">
-              当前没有持仓，无法卖出
+              {{ $t('stocks.detail.trade.noHolding') }}
             </p>
             <p v-else-if="side === 'buy' && estimated > accountBalance" class="tradeHint">
-              证券账户余额不足，请先入金
+              {{ $t('stocks.detail.trade.insufficient') }}
             </p>
-            <p class="ruleHint">成交价含买卖冲击（单笔最多 ±5%）· 买贵卖便宜 · 暂不收手续费</p>
+            <p class="ruleHint">{{ $t('stocks.detail.trade.rule') }}</p>
           </template>
 
           <div v-else class="tradeLocked">
             <i class="pi pi-lock"></i>
-            <p>请点击右上角「登录 / 注册」后交易</p>
+            <p>{{ $t('stocks.detail.trade.loginRequired') }}</p>
           </div>
         </section>
       </div>
@@ -129,14 +144,20 @@
       <!-- 我的持仓 -->
       <section v-if="logined && position" class="panel holdingPanel">
         <div class="panelHead">
-          <h2><i class="pi pi-briefcase"></i> 我的持仓</h2>
+          <h2><i class="pi pi-briefcase"></i> {{ $t('stocks.detail.holding.title') }}</h2>
         </div>
         <div class="holdingRow">
-          <div><span>持有</span><b>{{ position.shares }} 股</b></div>
-          <div><span>成本价</span><b>{{ position.avg_cost }}</b></div>
-          <div><span>市值</span><b>{{ formatCoin(position.shares * stock.price) }}</b></div>
           <div>
-            <span>浮动盈亏</span>
+            <span>{{ $t('stocks.detail.holding.held') }}</span>
+            <b>{{ $t('stocks.common.shares', { n: position.shares }) }}</b>
+          </div>
+          <div><span>{{ $t('stocks.detail.holding.avgCost') }}</span><b>{{ position.avg_cost }}</b></div>
+          <div>
+            <span>{{ $t('stocks.detail.holding.marketValue') }}</span>
+            <b>{{ formatCoin(position.shares * stock.price) }}</b>
+          </div>
+          <div>
+            <span>{{ $t('stocks.detail.holding.unrealizedPnl') }}</span>
             <b :class="changeClass(position.shares * stock.price - position.cost_basis)">
               {{ signed(position.shares * stock.price - position.cost_basis) }}
             </b>
@@ -147,8 +168,8 @@
 
     <div v-else-if="!loading" class="notFound">
       <i class="pi pi-exclamation-circle"></i>
-      <p>股票不存在或已退市</p>
-      <router-link to="/stocks">返回行情</router-link>
+      <p>{{ $t('stocks.detail.notFound.message') }}</p>
+      <router-link to="/stocks">{{ $t('stocks.detail.notFound.back') }}</router-link>
     </div>
 
     <cash-transfer-dialog
@@ -163,13 +184,18 @@
 <script>
 import axios from 'axios'
 import { LineChart } from 'echarts/charts'
-import { GridComponent, MarkLineComponent, TooltipComponent } from 'echarts/components'
+import {
+  GridComponent,
+  MarkLineComponent,
+  TooltipComponent,
+} from 'echarts/components'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import Button from 'primevue/button'
 import InputNumber from 'primevue/inputnumber'
 import { useToast } from 'primevue/usetoast'
 import VChart from 'vue-echarts'
+import { localeTag } from '@/i18n'
 import { formatCoin } from '@/pages/wallet/shared'
 import { GetApi, GetToken } from '@/utils'
 import CashTransferDialog from './CashTransferDialog.vue'
@@ -183,7 +209,13 @@ import {
   stockStatusLabel,
 } from './shared'
 
-use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, MarkLineComponent])
+use([
+  CanvasRenderer,
+  LineChart,
+  GridComponent,
+  TooltipComponent,
+  MarkLineComponent,
+])
 
 const REFRESH_MS = 12000
 const MAX_ORDER_SHARES = 100000
@@ -214,7 +246,7 @@ export default {
       quickAmounts: [
         { label: '25%', ratio: 0.25 },
         { label: '50%', ratio: 0.5 },
-        { label: '全部', ratio: 1 },
+        { labelKey: 'stocks.cashTransfer.all', ratio: 1 },
       ],
     }
   },
@@ -252,10 +284,19 @@ export default {
     },
     updatedText() {
       return this.stock?.last_tick_at
-        ? `更新于 ${new Date(this.stock.last_tick_at).toLocaleTimeString('zh-CN', { hour12: false })}`
+        ? this.$t('stocks.common.updatedAt', {
+            time: new Date(this.stock.last_tick_at).toLocaleTimeString(
+              localeTag.value,
+              {
+                hour12: false,
+              },
+            ),
+          })
         : ''
     },
     chartOption() {
+      const tag = localeTag.value
+      const priceLabel = this.$t('stocks.detail.chart.price')
       const up = (this.stock?.change || 0) >= 0
       const color = up ? '#e0575b' : '#2f9e6e'
       const prevClose = this.stock?.prev_close
@@ -270,7 +311,7 @@ export default {
             const item = Array.isArray(params) ? params[0] : params
             if (!item) return ''
             const d = new Date(item.value[0])
-            return `${d.toLocaleString('zh-CN', { hour12: false })}<br/>价格 <b>${formatCoin(item.value[1])}</b> MoeCoin`
+            return `${d.toLocaleString(tag, { hour12: false })}<br/>${priceLabel} <b>${formatCoin(item.value[1])}</b> MoeCoin`
           },
         },
         xAxis: {
@@ -283,8 +324,9 @@ export default {
             fontSize: 10,
             formatter: (value) => {
               const d = new Date(value)
-              if (this.range === '7d') return `${d.getMonth() + 1}/${d.getDate()}`
-              return d.toLocaleTimeString('zh-CN', {
+              if (this.range === '7d')
+                return `${d.getMonth() + 1}/${d.getDate()}`
+              return d.toLocaleTimeString(tag, {
                 hour12: false,
                 hour: '2-digit',
                 minute: '2-digit',
@@ -321,7 +363,9 @@ export default {
                 colorStops: [
                   {
                     offset: 0,
-                    color: up ? 'rgba(224, 87, 91, 0.22)' : 'rgba(47, 158, 110, 0.22)',
+                    color: up
+                      ? 'rgba(224, 87, 91, 0.22)'
+                      : 'rgba(47, 158, 110, 0.22)',
                   },
                   { offset: 1, color: 'rgba(255, 255, 255, 0)' },
                 ],
@@ -332,7 +376,9 @@ export default {
                   silent: true,
                   symbol: 'none',
                   label: {
-                    formatter: `昨收 ${formatCoin(prevClose)}`,
+                    formatter: this.$t('stocks.detail.chart.prevClose', {
+                      price: formatCoin(prevClose),
+                    }),
                     color: '#9aa2c5',
                     fontSize: 10,
                     position: 'insideEndTop',
@@ -385,7 +431,9 @@ export default {
       const headers = token ? { Authorization: `Bearer ${token}` } : {}
       try {
         const [detailRes, historyRes] = await Promise.all([
-          axios.get(GetApi(`/stock-market/stocks/${this.stockId}`), { headers }),
+          axios.get(GetApi(`/stock-market/stocks/${this.stockId}`), {
+            headers,
+          }),
           axios.get(GetApi(`/stock-market/stocks/${this.stockId}/history`), {
             params: { range: this.range },
           }),
@@ -396,7 +444,9 @@ export default {
         this.points = historyRes.data.points || []
 
         if (this.logined) {
-          const pfRes = await axios.get(GetApi('/stock-market/portfolio'), { headers })
+          const pfRes = await axios.get(GetApi('/stock-market/portfolio'), {
+            headers,
+          })
           if (seq !== this.loadSeq) return
           this.accountBalance = pfRes.data.account_balance || 0
           this.walletBalance = pfRes.data.wallet_balance || 0
@@ -428,11 +478,21 @@ export default {
         const data = res.data
         const detail =
           data.price_before && data.price_before !== data.price
-            ? `${formatCoin(data.price_before)} → ${formatCoin(data.price)} MoeCoin · ${data.shares} 股`
-            : `${data.shares} 股 @ ${formatCoin(data.price)} MoeCoin`
+            ? this.$t('stocks.detail.trade.fillMoved', {
+                from: formatCoin(data.price_before),
+                to: formatCoin(data.price),
+                shares: data.shares,
+              })
+            : this.$t('stocks.detail.trade.fill', {
+                shares: data.shares,
+                price: formatCoin(data.price),
+              })
         this.toast.add({
           severity: 'success',
-          summary: this.side === 'buy' ? '买入成功' : '卖出成功',
+          summary:
+            this.side === 'buy'
+              ? this.$t('stocks.detail.trade.buySuccess')
+              : this.$t('stocks.detail.trade.sellSuccess'),
           detail,
           life: 3000,
         })
@@ -441,7 +501,7 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '交易失败',
+          summary: this.$t('stocks.detail.trade.failed'),
           detail: err.response?.data?.error || err.message,
           life: 4000,
         })

@@ -2,10 +2,10 @@
   <div class="threadsPage">
     <header class="pageHead">
       <div>
-        <h1>讨论区</h1>
-        <p>发帖提问、分享心得，和同好们聊聊</p>
+        <h1>{{ $t('threads.list.title') }}</h1>
+        <p>{{ $t('threads.list.subtitle') }}</p>
       </div>
-      <Button label="发新帖" icon="pi pi-plus" @click="goNew" />
+      <Button :label="$t('threads.list.newPost')" icon="pi pi-plus" @click="goNew" />
     </header>
 
     <div class="filterBar">
@@ -23,9 +23,9 @@
         <div class="rowMain">
           <Tag :value="categoryMeta(t.category).label" :severity="categoryMeta(t.category).severity" class="catTag" />
           <h2 class="threadTitle">{{ t.title }}</h2>
-          <i v-if="t.is_pinned" class="pi pi-bookmark pinIcon" title="置顶"></i>
+          <i v-if="t.is_pinned" class="pi pi-bookmark pinIcon" :title="$t('threads.list.pinned')"></i>
           <span v-if="t.bounty > 0" class="bountyIcon" :class="{ awarded: t.bounty_awarded_to }">
-            <i class="pi pi-gift"></i>{{ t.bounty_awarded_to ? '已采纳' : '+' + t.bounty }}
+            <i class="pi pi-gift"></i>{{ t.bounty_awarded_to ? $t('threads.list.bountyAwarded') : '+' + t.bounty }}
           </span>
         </div>
         <div class="rowMeta">
@@ -38,11 +38,11 @@
 
     <div v-else-if="!loading" class="emptyBox">
       <i class="pi pi-comments emptyIcon"></i>
-      <p>还没有帖子，来发第一帖吧</p>
+      <p>{{ $t('threads.list.empty') }}</p>
     </div>
 
     <div class="pager" v-if="threads.length && threads.length < total">
-      <Button label="加载更多" text :loading="loading" @click="loadMore" />
+      <Button :label="$t('threads.list.loadMore')" text :loading="loading" @click="loadMore" />
     </div>
   </div>
 </template>
@@ -53,7 +53,12 @@ import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
 import { GetApi, GetToken } from '@/utils'
-import { categoryMeta, formatTime, loadThreadCategories, threadCategories } from './shared'
+import {
+  categoryMeta,
+  formatTime,
+  loadThreadCategories,
+  threadCategories,
+} from './shared'
 
 const PAGE_SIZE = 20
 
@@ -75,7 +80,7 @@ export default {
   computed: {
     categoryFilters() {
       return [
-        { value: '', label: '全部' },
+        { value: '', label: this.$t('threads.list.all') },
         ...threadCategories.value.filter((c) => c.active),
       ]
     },
@@ -105,8 +110,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '讨论区列表加载失败',
+          summary: this.$t('threads.list.loadFailed'),
+          detail: this.$t('threads.list.loadFailedDetail'),
           life: 3000,
         })
       }
@@ -127,8 +132,8 @@ export default {
       if (!GetToken()) {
         this.toast.add({
           severity: 'warn',
-          summary: '请先登录',
-          detail: '登录后即可发帖',
+          summary: this.$t('threads.list.loginRequired'),
+          detail: this.$t('threads.list.loginToPost'),
           life: 3000,
         })
         return

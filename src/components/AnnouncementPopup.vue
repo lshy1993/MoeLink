@@ -2,14 +2,14 @@
   <transition name="annFade">
     <div v-if="visible && announcement" class="annOverlay" @click.self="close">
       <div class="annBox" :class="announcement.kind" role="dialog" aria-modal="true">
-        <button class="annClose" aria-label="关闭" @click="close">
+        <button class="annClose" :aria-label="$t('announcementPopup.close')" @click="close">
           <i class="pi pi-times"></i>
         </button>
         <img
           v-if="announcement.kind === 'image'"
           class="annImg"
           :src="imageUrl"
-          :alt="announcement.title || '公告'"
+          :alt="announcement.title || $t('announcementPopup.defaultAlt')"
           draggable="false"
         />
         <div v-else class="annText">

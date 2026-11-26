@@ -1,0 +1,123 @@
+{
+  "title": "个人资料",
+  "loginPrompt": {
+    "title": "请先登录",
+    "desc": "登录后即可管理个人资料与绑定账号",
+    "backHome": "回到首页"
+  },
+  "avatar": {
+    "change": "点击更换头像"
+  },
+  "info": {
+    "noNickname": "未设置昵称",
+    "registeredAt": "注册时间：",
+    "lastLogin": "上次登录：",
+    "loginIp": "登录 IP：",
+    "hideIp": "隐藏",
+    "showIp": "点击显示"
+  },
+  "email": {
+    "verified": "已验证",
+    "unverified": "未验证",
+    "sendVerify": "发送验证邮件"
+  },
+  "form": {
+    "nickname": "昵称",
+    "bio": "个人简介",
+    "email": "邮箱",
+    "gender": "性别",
+    "birthday": "生日",
+    "country": "国家 / 地区",
+    "notSet": "未设置",
+    "language": "语言",
+    "save": "保存资料"
+  },
+  "gender": {
+    "unknown": "不公开",
+    "male": "男",
+    "female": "女",
+    "other": "其他"
+  },
+  "visibility": {
+    "private": "仅自己可见",
+    "public": "公开"
+  },
+  "password": {
+    "changeTitle": "修改密码",
+    "setTitle": "设置密码",
+    "noPasswordHint": "当前账号通过第三方登录，还没有密码。设置后可使用邮箱 {email} 加密码登录。",
+    "newPassword": "新密码（至少 6 位）",
+    "confirmPassword": "确认新密码",
+    "currentPassword": "当前密码"
+  },
+  "providers": {
+    "title": "第三方账号绑定",
+    "hint": "绑定后可使用对应平台直接登录；每个平台只能绑定一个账号。",
+    "linked": "已绑定",
+    "notLinked": "未绑定",
+    "unlink": "解绑",
+    "link": "绑定",
+    "onlyLoginMethod": "这是你唯一的登录方式，请先绑定其他账号后再解绑。"
+  },
+  "countries": {
+    "CN": "中国",
+    "TW": "中国台湾",
+    "HK": "中国香港",
+    "MO": "中国澳门",
+    "JP": "日本",
+    "KR": "韩国",
+    "US": "美国",
+    "CA": "加拿大",
+    "GB": "英国",
+    "DE": "德国",
+    "FR": "法国",
+    "AU": "澳大利亚",
+    "SG": "新加坡",
+    "MY": "马来西亚",
+    "TH": "泰国",
+    "VN": "越南",
+    "ID": "印度尼西亚",
+    "PH": "菲律宾",
+    "IN": "印度",
+    "RU": "俄罗斯",
+    "BR": "巴西"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "profileLoadFailed": "个人资料加载失败",
+    "identitiesLoadFailed": "绑定信息加载失败",
+    "fileTooLarge": "文件过大",
+    "avatarTooLarge": "头像不能超过 2MB",
+    "updated": "已更新",
+    "avatarUpdated": "头像已更新",
+    "uploadFailed": "上传失败",
+    "avatarUploadFailed": "头像上传失败",
+    "saved": "已保存",
+    "profileSaved": "个人资料已更新",
+    "saveFailed": "保存失败",
+    "profileSaveFailed": "个人资料保存失败",
+    "sent": "已发送",
+    "verifySent": "验证邮件已发送至你的邮箱",
+    "sendFailed": "发送失败",
+    "verifySendFailed": "验证邮件发送失败",
+    "mismatch": "两次输入不一致",
+    "mismatchDetail": "请重新确认新密码",
+    "changed": "已修改",
+    "passwordChanged": "密码修改成功",
+    "changeFailed": "修改失败",
+    "passwordChangeFailed": "密码修改失败，请检查当前密码",
+    "setDone": "已设置",
+    "passwordSet": "密码设置成功，现在可以用邮箱和密码登录",
+    "setFailed": "设置失败",
+    "passwordSetFailed": "密码设置失败",
+    "linkSuccess": "绑定成功",
+    "linked": "已绑定 {provider} 账号",
+    "thirdParty": "第三方",
+    "linkFailed": "绑定失败",
+    "linkFailedRetry": "绑定失败，请重试",
+    "confirmUnlink": "确定解绑 {provider} 账号吗？",
+    "unlinked": "已解绑",
+    "unlinkedDetail": "{provider} 账号已解绑",
+    "unlinkFailed": "解绑失败"
+  }
+}

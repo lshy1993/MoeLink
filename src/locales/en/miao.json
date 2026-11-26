@@ -1,0 +1,16 @@
+{
+  "list": {
+    "title": "Cabin",
+    "subtitle": "News · Works",
+    "all": "All",
+    "news": "News",
+    "works": "Works",
+    "readMore": "Read more →",
+    "empty": "No published posts yet. Stay tuned.",
+    "loadMore": "Load more"
+  },
+  "detail": {
+    "notFound": "This post does not exist or has not been published yet.",
+    "back": "← Back to Cabin"
+  }
+}

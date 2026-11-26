@@ -1,45 +1,63 @@
 // MoeCoin 共享常量与展示工具
+import { localeTag, t } from '@/i18n'
 
 export interface TxMeta {
   label: string
   severity?: 'success' | 'warn' | 'danger' | 'info' | 'secondary'
 }
 
-export const MOCOIN_TX_TYPES: Record<string, TxMeta> = {
-  initial: { label: '新手礼包', severity: 'success' },
-  checkin: { label: '签到奖励', severity: 'success' },
-  stock_buy: { label: '买入股票', severity: 'warn' },
-  stock_sell: { label: '卖出股票', severity: 'success' },
-  stock_deposit: { label: '转入证券账户', severity: 'warn' },
-  stock_withdraw: { label: '证券账户转回', severity: 'success' },
-  tip_sent: { label: '打赏支出', severity: 'warn' },
-  tip_received: { label: '获得打赏', severity: 'success' },
-  transfer_sent: { label: '转账支出', severity: 'warn' },
-  transfer_received: { label: '转账收入', severity: 'success' },
-  bounty_escrow: { label: '悬赏托管', severity: 'warn' },
-  bounty_received: { label: '获得悬赏', severity: 'success' },
-  bounty_refund: { label: '悬赏退回', severity: 'info' },
-  purchase: { label: '购买商品', severity: 'warn' },
-  sale: { label: '商品销售收入', severity: 'success' },
-  refund: { label: '订单退款', severity: 'info' },
-  refund_out: { label: '退款支出', severity: 'danger' },
-  group_buy_hold: { label: '拼团预付款', severity: 'warn' },
-  group_buy_sale: { label: '拼团购买收入', severity: 'success' },
-  group_buy_payout: { label: '拼团分发结算', severity: 'success' },
-  group_buy_refund: { label: '拼团退款', severity: 'info' },
-  admin_grant: { label: '管理员发放', severity: 'info' },
-  admin_deduct: { label: '管理员扣减', severity: 'danger' },
+const TX_SEVERITY: Record<string, TxMeta['severity']> = {
+  initial: 'success',
+  checkin: 'success',
+  stock_buy: 'warn',
+  stock_sell: 'success',
+  stock_deposit: 'warn',
+  stock_withdraw: 'success',
+  tip_sent: 'warn',
+  tip_received: 'success',
+  transfer_sent: 'warn',
+  transfer_received: 'success',
+  bounty_escrow: 'warn',
+  bounty_received: 'success',
+  bounty_refund: 'info',
+  purchase: 'warn',
+  sale: 'success',
+  refund: 'info',
+  refund_out: 'danger',
+  group_buy_hold: 'warn',
+  group_buy_sale: 'success',
+  group_buy_payout: 'success',
+  group_buy_refund: 'info',
+  admin_grant: 'info',
+  admin_deduct: 'danger',
 }
 
+// label 用 getter，读取时才翻译，保证跟随语言切换
+export const MOCOIN_TX_TYPES: Record<string, TxMeta> = Object.fromEntries(
+  Object.entries(TX_SEVERITY).map(([type, severity]) => [
+    type,
+    {
+      get label() {
+        return t(`wallet.txTypes.${type}`)
+      },
+      severity,
+    },
+  ]),
+)
+
 export function txMeta(type: string): TxMeta {
-  return (
-    MOCOIN_TX_TYPES[type] || { label: type || '其他', severity: 'secondary' }
-  )
+  if (Object.prototype.hasOwnProperty.call(TX_SEVERITY, type)) {
+    return {
+      label: t(`wallet.txTypes.${type}`),
+      severity: TX_SEVERITY[type],
+    }
+  }
+  return { label: type || t('wallet.txTypes.other'), severity: 'secondary' }
 }
 
 export function formatCoin(n: number | string | null | undefined): string {
   if (n === null || n === undefined) return '0'
-  return Number(n).toLocaleString('zh-CN')
+  return Number(n).toLocaleString(localeTag.value)
 }
 
 /**
@@ -47,16 +65,19 @@ export function formatCoin(n: number | string | null | undefined): string {
  */
 export function formatTime(raw: string | null | undefined): string {
   if (!raw) return ''
-  const t = new Date(raw).getTime()
-  if (Number.isNaN(t)) return ''
-  const diff = Date.now() - t
+  const ts = new Date(raw).getTime()
+  if (Number.isNaN(ts)) return ''
+  const diff = Date.now() - ts
   const minute = 60 * 1000
   const hour = 60 * minute
   const day = 24 * hour
 
-  if (diff < minute) return '刚刚'
-  if (diff < hour) return `${Math.floor(diff / minute)} 分钟前`
-  if (diff < day) return `${Math.floor(diff / hour)} 小时前`
-  if (diff < 7 * day) return `${Math.floor(diff / day)} 天前`
-  return new Date(raw).toLocaleDateString('zh-CN')
+  if (diff < minute) return t('wallet.time.justNow')
+  if (diff < hour)
+    return t('wallet.time.minutesAgo', { n: Math.floor(diff / minute) })
+  if (diff < day)
+    return t('wallet.time.hoursAgo', { n: Math.floor(diff / hour) })
+  if (diff < 7 * day)
+    return t('wallet.time.daysAgo', { n: Math.floor(diff / day) })
+  return new Date(raw).toLocaleDateString(localeTag.value)
 }

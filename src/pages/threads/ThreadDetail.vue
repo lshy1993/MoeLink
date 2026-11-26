@@ -1,6 +1,6 @@
 <template>
   <div class="threadDetailPage">
-    <router-link class="backLink" to="/threads">← 返回讨论区</router-link>
+    <router-link class="backLink" to="/threads">{{ $t('threads.common.backToForum') }}</router-link>
 
     <template v-if="thread">
       <article class="threadCard">
@@ -10,35 +10,35 @@
               <Tag :value="categoryMeta(thread.category).label" :severity="categoryMeta(thread.category).severity" />
               <span v-if="thread.bounty > 0" class="bountyBadge" :class="{ awarded: thread.bounty_awarded_to }">
                 <i class="pi pi-gift"></i>
-                {{ thread.bounty_awarded_to ? `悬赏已采纳 +${thread.bounty}` : `悬赏 ${thread.bounty} MoeCoin` }}
+                {{ thread.bounty_awarded_to ? $t('threads.detail.bountyAwardedBadge', { n: thread.bounty }) : $t('threads.detail.bountyBadge', { n: thread.bounty }) }}
               </span>
             </div>
             <div class="headActions">
               <template v-if="canModerate">
-                <Button :label="thread.is_pinned ? '取消置顶' : '置顶'" icon="pi pi-bookmark" severity="secondary"
+                <Button :label="thread.is_pinned ? $t('threads.detail.unpin') : $t('threads.detail.pin')" icon="pi pi-bookmark" severity="secondary"
                   text size="small" @click="toggleFlag('pin')" />
-                <Button :label="thread.is_locked ? '解除锁定' : '锁定'" :icon="thread.is_locked ? 'pi pi-lock-open' : 'pi pi-lock'"
+                <Button :label="thread.is_locked ? $t('threads.detail.unlock') : $t('threads.detail.lock')" :icon="thread.is_locked ? 'pi pi-lock-open' : 'pi pi-lock'"
                   severity="secondary" text size="small" @click="toggleFlag('lock')" />
               </template>
-              <Button v-if="canDelete(thread)" label="删除帖子" icon="pi pi-trash" severity="danger"
+              <Button v-if="canDelete(thread)" :label="$t('threads.detail.deleteThread')" icon="pi pi-trash" severity="danger"
                 text size="small" @click="removeThread" />
             </div>
           </div>
           <h1 class="title">
             {{ thread.title }}
-            <i v-if="thread.is_locked" class="pi pi-lock lockedIcon" title="已锁定"></i>
+            <i v-if="thread.is_locked" class="pi pi-lock lockedIcon" :title="$t('threads.detail.locked')"></i>
           </h1>
           <div class="meta">
             <span><i class="pi pi-user"></i>{{ thread.author_name }}</span>
             <span><i class="pi pi-clock"></i>{{ formatTime(thread.created_at) }}</span>
-            <span><i class="pi pi-comments"></i>{{ thread.reply_count }} 条回复</span>
+            <span><i class="pi pi-comments"></i>{{ $t('threads.detail.replyCount', { n: thread.reply_count }) }}</span>
           </div>
         </div>
         <div class="markdownBody" v-html="threadHtml"></div>
       </article>
 
       <section class="replySection">
-        <h2 class="sectionTitle">回复（{{ replies.length }}）</h2>
+        <h2 class="sectionTitle">{{ $t('threads.detail.repliesTitle', { n: replies.length }) }}</h2>
 
         <div v-if="replies.length" class="replyList">
           <div v-for="(r, i) in replies" :key="r.id" class="replyItem" :class="{ bountyWinner: isWinner(r) }">
@@ -46,71 +46,73 @@
               <span class="floor">#{{ i + 1 }}</span>
               <b class="replyAuthor">{{ r.author_name }}</b>
               <span class="replyTime">{{ formatTime(r.created_at) }}</span>
-              <span v-if="isWinner(r)" class="winnerBadge"><i class="pi pi-verified"></i>悬赏采纳</span>
-              <span v-if="replyTips[r.id]" class="replyTips" :title="`${replyTips[r.id].count} 次打赏`">
+              <span v-if="isWinner(r)" class="winnerBadge"><i class="pi pi-verified"></i>{{ $t('threads.detail.winner') }}</span>
+              <span v-if="replyTips[r.id]" class="replyTips" :title="$t('threads.detail.tipCount', { n: replyTips[r.id].count })">
                 <i class="pi pi-heart-fill"></i>{{ replyTips[r.id].total }}
               </span>
               <span class="metaActions">
-                <Button v-if="canTipReply(r)" label="打赏" icon="pi pi-heart" severity="warn"
+                <Button v-if="canTipReply(r)" :label="$t('threads.detail.tip')" icon="pi pi-heart" severity="warn"
                   text size="small" @click="openReplyTip(r)" />
-                <Button v-if="canAward(r)" label="采纳悬赏" icon="pi pi-gift" severity="success"
+                <Button v-if="canAward(r)" :label="$t('threads.detail.award')" icon="pi pi-gift" severity="success"
                   text size="small" @click="awardBounty(r)" />
-                <Button v-if="canDelete(r)" label="删除" icon="pi pi-trash" severity="danger" text
+                <Button v-if="canDelete(r)" :label="$t('threads.common.delete')" icon="pi pi-trash" severity="danger" text
                   size="small" @click="removeReply(r)" />
               </span>
             </div>
             <div class="markdownBody replyBody" v-html="render(r.content_md)"></div>
           </div>
         </div>
-        <div v-else class="replyEmpty">还没有回复，来抢沙发吧</div>
+        <div v-else class="replyEmpty">{{ $t('threads.detail.noReplies') }}</div>
 
         <!-- 回复打赏弹窗 -->
-        <Dialog v-model:visible="tipOn" header="打赏回复 🪙" modal :style="{ width: '360px' }">
+        <Dialog v-model:visible="tipOn" :header="$t('threads.detail.tipDialogTitle')" modal :style="{ width: '360px' }">
           <div class="tipBody">
-            <div class="tipHint">用 MoeCoin 感谢 <b>{{ tipTarget && tipTarget.author_name }}</b> 的回复</div>
+            <i18n-t keypath="threads.detail.tipHint" tag="div" class="tipHint">
+              <template #name><b>{{ tipTarget && tipTarget.author_name }}</b></template>
+            </i18n-t>
             <InputNumber v-model="tipForm.amount" :min="tipMin" :max="1000000" :useGrouping="false"
-              placeholder="打赏数量" class="tipAmount" />
-            <InputText v-model="tipForm.message" maxlength="200" placeholder="留句话（可选）" class="tipMsg" />
-            <div class="tipBalance" v-if="walletBalance !== null">
-              我的余额：<b>{{ formatCoin(walletBalance) }}</b> MoeCoin
-            </div>
+              :placeholder="$t('threads.detail.tipAmountPlaceholder')" class="tipAmount" />
+            <InputText v-model="tipForm.message" maxlength="200" :placeholder="$t('threads.detail.tipMessagePlaceholder')" class="tipMsg" />
+            <i18n-t v-if="walletBalance !== null" keypath="threads.detail.myBalance" tag="div" class="tipBalance">
+              <template #amount><b>{{ formatCoin(walletBalance) }}</b></template>
+            </i18n-t>
           </div>
           <template #footer>
-            <Button label="取消" severity="secondary" text @click="tipOn = false" />
-            <Button label="确认打赏" icon="pi pi-heart" :loading="tipping"
+            <Button :label="$t('threads.common.cancel')" severity="secondary" text @click="tipOn = false" />
+            <Button :label="$t('threads.detail.confirmTip')" icon="pi pi-heart" :loading="tipping"
               :disabled="!tipForm.amount || tipForm.amount < tipMin" @click="doReplyTip" />
           </template>
         </Dialog>
 
         <div v-if="logined" class="replyComposer">
           <div class="replyEditorTabs">
-            <Button label="编辑" size="small" text :severity="replyPreview ? 'secondary' : 'primary'"
+            <Button :label="$t('threads.detail.tabEdit')" size="small" text :severity="replyPreview ? 'secondary' : 'primary'"
               :outlined="!replyPreview" @click="replyPreview = false" />
-            <Button label="预览" size="small" text :severity="replyPreview ? 'primary' : 'secondary'"
+            <Button :label="$t('threads.detail.tabPreview')" size="small" text :severity="replyPreview ? 'primary' : 'secondary'"
               :outlined="replyPreview" @click="replyPreview = true" />
           </div>
           <Textarea v-if="!replyPreview" v-model="replyContent" class="replyInput" rows="4" autoResize
-            placeholder="写下你的回复（支持 Markdown）" />
+            :placeholder="$t('threads.detail.replyPlaceholder')" />
           <div v-else class="replyMarkdownPreview markdownBody">
             <div v-if="replyContent.trim()" v-html="render(replyContent)"></div>
-            <span v-else class="previewPlaceholder">输入回复内容后可在此预览 Markdown 效果</span>
+            <span v-else class="previewPlaceholder">{{ $t('threads.detail.replyPreviewEmpty') }}</span>
           </div>
           <div class="composerActions">
-            <span class="hint">Enter 换行，点击按钮发送</span>
-            <Button label="发表回复" icon="pi pi-send" :loading="submitting"
+            <span class="hint">{{ $t('threads.detail.composerHint') }}</span>
+            <Button :label="$t('threads.detail.submitReply')" icon="pi pi-send" :loading="submitting"
               :disabled="!replyContent.trim()" @click="submitReply" />
           </div>
         </div>
         <div v-else class="loginHint">
-          <i class="pi pi-lock"></i> 登录后即可回复
+          <i class="pi pi-lock"></i> {{ $t('threads.detail.loginToReply') }}
         </div>
       </section>
     </template>
 
     <div v-else-if="!loading" class="notFound">
       <i class="pi pi-exclamation-circle"></i>
-      <p>帖子不存在或已被删除</p>
-      <router-link to="/threads">返回讨论区</router-link>
+      <p>{{ $t('threads.detail.notFound') }}</p>
+      <router-link to="/threads">{{ $t('threads.detail.backPlain') }}</router-link>
     </div>
   </div>
 </template>
@@ -259,11 +261,14 @@ export default {
     },
     awardBounty(reply) {
       this.confirmService.require({
-        message: `确认把 ${this.thread.bounty} MoeCoin 悬赏采纳给「${reply.author_name}」的回复？采纳后不可撤销`,
-        header: '采纳悬赏',
+        message: this.$t('threads.detail.awardConfirm', {
+          amount: this.thread.bounty,
+          name: reply.author_name,
+        }),
+        header: this.$t('threads.detail.awardHeader'),
         icon: 'pi pi-gift',
-        acceptLabel: '采纳',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('threads.detail.awardAccept'),
+        rejectLabel: this.$t('threads.common.cancel'),
         accept: async () => {
           try {
             const res = await axios.post(
@@ -273,16 +278,21 @@ export default {
             )
             this.toast.add({
               severity: 'success',
-              summary: `悬赏已发放 +${res.data.amount} MoeCoin`,
-              detail: `已采纳「${reply.author_name}」的回复`,
+              summary: this.$t('threads.detail.awardSuccess', {
+                amount: res.data.amount,
+              }),
+              detail: this.$t('threads.detail.awardSuccessDetail', {
+                name: reply.author_name,
+              }),
               life: 3000,
             })
             this.load()
           } catch (err) {
-            const msg = err.response?.data?.error || '采纳失败'
+            const msg =
+              err.response?.data?.error || this.$t('threads.detail.awardFailed')
             this.toast.add({
               severity: 'error',
-              summary: '采纳失败',
+              summary: this.$t('threads.detail.awardFailed'),
               detail: msg,
               life: 3000,
             })
@@ -304,8 +314,10 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: `打赏成功 +${this.tipForm.amount} MoeCoin`,
-          detail: '感谢对回复作者的支持！',
+          summary: this.$t('threads.detail.tipSuccess', {
+            amount: this.tipForm.amount,
+          }),
+          detail: this.$t('threads.detail.tipSuccessDetail'),
           life: 3000,
         })
         this.replyTips = {
@@ -317,10 +329,11 @@ export default {
         this.tipTarget = null
         this.tipForm = { amount: null, message: '' }
       } catch (err) {
-        const msg = err.response?.data?.error || '打赏失败'
+        const msg =
+          err.response?.data?.error || this.$t('threads.detail.tipFailed')
         this.toast.add({
           severity: 'error',
-          summary: '打赏失败',
+          summary: this.$t('threads.detail.tipFailed'),
           detail: msg,
           life: 3000,
         })
@@ -357,23 +370,28 @@ export default {
         )
         this.thread.is_pinned = res.data.is_pinned
         this.thread.is_locked = res.data.is_locked
-        this.toast.add({ severity: 'success', summary: '已更新', life: 1500 })
+        this.toast.add({
+          severity: 'success',
+          summary: this.$t('threads.detail.updated'),
+          life: 1500,
+        })
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
-          detail: err.response?.data?.error || '请稍后重试',
+          summary: this.$t('threads.detail.actionFailed'),
+          detail:
+            err.response?.data?.error || this.$t('threads.detail.retryLater'),
           life: 3000,
         })
       }
     },
     removeThread() {
       this.confirmService.require({
-        message: '删除后该帖将从讨论区隐藏（软删除，不会物理清除）',
-        header: '删除帖子',
+        message: this.$t('threads.detail.deleteThreadConfirm'),
+        header: this.$t('threads.detail.deleteThreadHeader'),
         icon: 'pi pi-exclamation-triangle',
-        acceptLabel: '删除',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('threads.common.delete'),
+        rejectLabel: this.$t('threads.common.cancel'),
         accept: async () => {
           try {
             await axios.delete(GetApi(`/thread/${this.thread.id}`), {
@@ -381,15 +399,17 @@ export default {
             })
             this.toast.add({
               severity: 'success',
-              summary: '帖子已删除',
+              summary: this.$t('threads.detail.threadDeleted'),
               life: 2000,
             })
             this.$router.push('/threads')
           } catch (err) {
-            const msg = err.response?.data?.error || '删除失败'
+            const msg =
+              err.response?.data?.error ||
+              this.$t('threads.common.deleteFailed')
             this.toast.add({
               severity: 'error',
-              summary: '删除失败',
+              summary: this.$t('threads.common.deleteFailed'),
               detail: msg,
               life: 3000,
             })
@@ -399,11 +419,11 @@ export default {
     },
     removeReply(reply) {
       this.confirmService.require({
-        message: '确认删除这条回复？（软删除，前台隐藏）',
-        header: '删除回复',
+        message: this.$t('threads.detail.deleteReplyConfirm'),
+        header: this.$t('threads.detail.deleteReplyHeader'),
         icon: 'pi pi-exclamation-triangle',
-        acceptLabel: '删除',
-        rejectLabel: '取消',
+        acceptLabel: this.$t('threads.common.delete'),
+        rejectLabel: this.$t('threads.common.cancel'),
         accept: async () => {
           try {
             await axios.delete(GetApi(`/thread/reply/${reply.id}`), {
@@ -411,15 +431,17 @@ export default {
             })
             this.toast.add({
               severity: 'success',
-              summary: '回复已删除',
+              summary: this.$t('threads.detail.replyDeleted'),
               life: 2000,
             })
             await this.load()
           } catch (err) {
-            const msg = err.response?.data?.error || '删除失败'
+            const msg =
+              err.response?.data?.error ||
+              this.$t('threads.common.deleteFailed')
             this.toast.add({
               severity: 'error',
-              summary: '删除失败',
+              summary: this.$t('threads.common.deleteFailed'),
               detail: msg,
               life: 3000,
             })
@@ -439,13 +461,18 @@ export default {
           { headers: { Authorization: `Bearer ${GetToken()}` } },
         )
         this.replyContent = ''
-        this.toast.add({ severity: 'success', summary: '回复成功', life: 2000 })
+        this.toast.add({
+          severity: 'success',
+          summary: this.$t('threads.detail.replySuccess'),
+          life: 2000,
+        })
         await this.load()
       } catch (err) {
-        const msg = err.response?.data?.error || '回复失败'
+        const msg =
+          err.response?.data?.error || this.$t('threads.detail.replyFailed')
         this.toast.add({
           severity: 'error',
-          summary: '回复失败',
+          summary: this.$t('threads.detail.replyFailed'),
           detail: msg,
           life: 3000,
         })

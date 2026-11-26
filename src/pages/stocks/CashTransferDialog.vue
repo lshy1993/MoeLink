@@ -2,28 +2,28 @@
   <Dialog
     v-model:visible="dialogVisible"
     modal
-    header="证券账户 · 入金 / 出金"
+    :header="$t('stocks.cashTransfer.title')"
     :style="{ width: 'min(440px, 92vw)' }"
   >
     <div class="transferBody">
       <div class="sideSwitch">
-        <button :class="{ active: side === 'deposit' }" @click="setSide('deposit')">入金</button>
-        <button :class="{ active: side === 'withdraw' }" @click="setSide('withdraw')">出金</button>
+        <button :class="{ active: side === 'deposit' }" @click="setSide('deposit')">{{ $t('stocks.cashTransfer.deposit') }}</button>
+        <button :class="{ active: side === 'withdraw' }" @click="setSide('withdraw')">{{ $t('stocks.cashTransfer.withdraw') }}</button>
       </div>
 
       <div class="balanceGrid">
         <div>
-          <span>MoeCoin 钱包</span>
+          <span>{{ $t('stocks.cashTransfer.wallet') }}</span>
           <b>{{ formatCoin(localWallet) }}</b>
         </div>
         <div>
-          <span>证券账户</span>
+          <span>{{ $t('stocks.cashTransfer.account') }}</span>
           <b>{{ formatCoin(localAccount) }}</b>
         </div>
       </div>
 
       <div class="amountRow">
-        <label for="cashAmount">金额（MoeCoin）</label>
+        <label for="cashAmount">{{ $t('stocks.cashTransfer.amount') }}</label>
         <InputNumber
           v-model="amount"
           :min="1"
@@ -36,24 +36,28 @@
 
       <div class="quickRow">
         <button v-for="q in quickAmounts" :key="q.label" @click="applyQuick(q.ratio)">
-          {{ q.label }}
+          {{ q.labelKey ? $t(q.labelKey) : q.label }}
         </button>
       </div>
 
       <p class="hint">
         {{
           side === 'deposit'
-            ? '从 MoeCoin 钱包转入证券账户，用于买卖股票。'
-            : '从证券账户转回 MoeCoin 钱包，卖出所得也可随时转出。'
+            ? $t('stocks.cashTransfer.depositHint')
+            : $t('stocks.cashTransfer.withdrawHint')
         }}
-        即时到账，暂不收费。
+        {{ $t('stocks.cashTransfer.instantNote') }}
       </p>
     </div>
 
     <template #footer>
-      <Button label="取消" severity="secondary" text @click="dialogVisible = false" />
+      <Button :label="$t('stocks.cashTransfer.cancel')" severity="secondary" text @click="dialogVisible = false" />
       <Button
-        :label="side === 'deposit' ? '确认入金' : '确认出金'"
+        :label="
+          side === 'deposit'
+            ? $t('stocks.cashTransfer.confirmDeposit')
+            : $t('stocks.cashTransfer.confirmWithdraw')
+        "
         :loading="submitting"
         :disabled="!canSubmit"
         @click="submit"
@@ -94,7 +98,7 @@ export default {
       quickAmounts: [
         { label: '25%', ratio: 0.25 },
         { label: '50%', ratio: 0.5 },
-        { label: '全部', ratio: 1 },
+        { labelKey: 'stocks.cashTransfer.all', ratio: 1 },
       ],
     }
   },
@@ -108,14 +112,20 @@ export default {
       },
     },
     maxAmount() {
-      const value = this.side === 'deposit' ? this.localWallet : this.localAccount
+      const value =
+        this.side === 'deposit' ? this.localWallet : this.localAccount
       return Math.max(1, Number(value) || 0)
     },
     canSubmit() {
-      const available = this.side === 'deposit' ? this.localWallet : this.localAccount
+      const available =
+        this.side === 'deposit' ? this.localWallet : this.localAccount
       const n = Number(this.amount)
       return (
-        available >= 1 && Number.isInteger(n) && n >= 1 && n <= available && !this.submitting
+        available >= 1 &&
+        Number.isInteger(n) &&
+        n >= 1 &&
+        n <= available &&
+        !this.submitting
       )
     },
   },
@@ -156,7 +166,10 @@ export default {
       if (!this.canSubmit) return
       this.submitting = true
       try {
-        const url = this.side === 'deposit' ? '/stock-market/deposit' : '/stock-market/withdraw'
+        const url =
+          this.side === 'deposit'
+            ? '/stock-market/deposit'
+            : '/stock-market/withdraw'
         const res = await axios.post(
           GetApi(url),
           { amount: Number(this.amount) },
@@ -166,7 +179,10 @@ export default {
         this.localWallet = res.data.wallet_balance || 0
         this.toast.add({
           severity: 'success',
-          summary: this.side === 'deposit' ? '入金成功' : '出金成功',
+          summary:
+            this.side === 'deposit'
+              ? this.$t('stocks.cashTransfer.depositSuccess')
+              : this.$t('stocks.cashTransfer.withdrawSuccess'),
           detail: `${formatCoin(res.data.amount)} MoeCoin`,
           life: 3000,
         })
@@ -177,7 +193,10 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: this.side === 'deposit' ? '入金失败' : '出金失败',
+          summary:
+            this.side === 'deposit'
+              ? this.$t('stocks.cashTransfer.depositFailed')
+              : this.$t('stocks.cashTransfer.withdrawFailed'),
           detail: err.response?.data?.error || err.message,
           life: 4000,
         })

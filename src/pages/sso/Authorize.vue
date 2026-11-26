@@ -4,7 +4,7 @@
       <i :class="icon"></i>
       <h1>{{ title }}</h1>
       <p v-if="message">{{ message }}</p>
-      <router-link v-if="state === 'error'" to="/">回到首页</router-link>
+      <router-link v-if="state === 'error'" to="/">{{ $t('sso.backHome') }}</router-link>
     </div>
   </div>
 </template>
@@ -18,7 +18,7 @@ import { GetAuthBase } from '@/utils/auth'
 export default {
   name: 'SsoAuthorize',
   data() {
-    return { state: 'working', clientName: '', message: '' }
+    return { state: 'working', clientName: '', messageKey: '', rawMessage: '' }
   },
   computed: {
     icon() {
@@ -29,9 +29,16 @@ export default {
       }[this.state]
     },
     title() {
-      if (this.state === 'login') return '请先登录 MoeLink'
-      if (this.state === 'error') return '无法继续'
-      return this.clientName ? `正在登录到 ${this.clientName}…` : '正在验证…'
+      if (this.state === 'login') return this.$t('sso.title.login')
+      if (this.state === 'error') return this.$t('sso.title.error')
+      return this.clientName
+        ? this.$t('sso.title.loggingInto', { client: this.clientName })
+        : this.$t('sso.title.verifying')
+    },
+    message() {
+      if (this.rawMessage) return this.rawMessage
+      if (!this.messageKey) return ''
+      return this.$t(`sso.message.${this.messageKey}`, { client: this.clientName })
     },
   },
   mounted() {
@@ -52,26 +59,27 @@ export default {
         code_challenge_method: String(q.code_challenge_method || ''),
       }
     },
-    fail(message) {
+    fail(messageKey, rawMessage = '') {
       this.state = 'error'
-      this.message = message
+      this.messageKey = messageKey
+      this.rawMessage = rawMessage
     },
     async start() {
       const params = this.params()
       if (!params.client_id || !params.redirect_uri) {
-        this.fail('缺少应用信息，请从应用内重新发起登录。')
+        this.fail('missingClient')
         return
       }
       try {
         const res = await axios.get(`${GetAuthBase()}/auth/sso/client`, { params: { client_id: params.client_id } })
         this.clientName = res.data.name
       } catch {
-        this.fail('未知的应用，无法继续登录。')
+        this.fail('unknownClient')
         return
       }
       if (!GetToken()) {
         this.state = 'login'
-        this.message = `登录后将自动返回 ${this.clientName}。请点击右上角的「登录 / 注册」。`
+        this.messageKey = 'loginHint'
         return
       }
       await this.authorize(params)
@@ -80,7 +88,8 @@ export default {
     onAuthChanged() {
       if (this.state === 'login' && GetToken()) {
         this.state = 'working'
-        this.message = ''
+        this.messageKey = ''
+        this.rawMessage = ''
         this.authorize(this.params())
       }
     },
@@ -89,7 +98,7 @@ export default {
         const res = await axios.post(`${GetAuthBase()}/auth/sso/authorize`, params, { withCredentials: true })
         window.location.replace(res.data.redirect_to)
       } catch (err) {
-        this.fail(err.response?.data?.error || '授权失败，请稍后重试。')
+        this.fail('authorizeFailed', err.response?.data?.error || '')
       }
     },
   },

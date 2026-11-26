@@ -4,8 +4,8 @@
       <div class="heroInner">
         <h1 class="logo">MoeLink</h1>
         <div class="heroStat" v-if="stats">
-          <span>已注册用户 <b>{{ stats.total }}</b></span>
-          <span>本周新增 <b>+{{ stats.new_week }}</b></span>
+          <span>{{ $t('home.registeredUsers') }} <b>{{ stats.total }}</b></span>
+          <span>{{ $t('home.newThisWeek') }} <b>+{{ stats.new_week }}</b></span>
         </div>
       </div>
     </section>
@@ -13,14 +13,14 @@
     <section class="sectionGrid">
       <!-- 讨论区 -->
       <router-link class="card cardWide" to="/threads">
-        <div class="cardHead"><span class="icon">💬</span><h2>讨论区</h2></div>
-        <p>社区的建设原地 —— 话题、回复、投票。建设中，敬请期待。</p>
-        <div class="cardTag">即将上线</div>
+        <div class="cardHead"><span class="icon">💬</span><h2>{{ $t('nav.forum') }}</h2></div>
+        <p>{{ $t('home.forumDesc') }}</p>
+        <div class="cardTag">{{ $t('home.comingSoon') }}</div>
       </router-link>
 
       <!-- 博客 -->
       <router-link class="card cardWide" to="/blog">
-        <div class="cardHead"><span class="icon">📝</span><h2>博客</h2></div>
+        <div class="cardHead"><span class="icon">📝</span><h2>{{ $t('nav.blog') }}</h2></div>
         <template v-if="posts.length">
           <ul class="postLine">
             <li v-for="p in posts" :key="p.id">
@@ -28,59 +28,59 @@
               <span class="postDate">{{ formatDate(p.published_at) }}</span>
             </li>
           </ul>
-          <span class="cardTag">点此进入博客列表</span>
+          <span class="cardTag">{{ $t('home.blogEnter') }}</span>
         </template>
         <template v-else>
-          <p>站长Blog：技术笔记、日常与项目日志。</p>
-          <span class="cardTag">敬请期待首篇博文</span>
+          <p>{{ $t('home.blogDesc') }}</p>
+          <span class="cardTag">{{ $t('home.blogFirstPost') }}</span>
         </template>
       </router-link>
 
       <!-- 萌购 -->
       <router-link class="card" to="/shop">
-        <div class="cardHead"><span class="icon">🛒</span><h2>萌购</h2></div>
-        <p>用 MoeCoin 兑换周边与商品。</p>
-        <div class="cardTag">进入</div>
+        <div class="cardHead"><span class="icon">🛒</span><h2>{{ $t('nav.shop') }}</h2></div>
+        <p>{{ $t('home.shopDesc') }}</p>
+        <div class="cardTag">{{ $t('home.enter') }}</div>
       </router-link>
 
       <!-- Cos 日程 -->
       <router-link class="card" to="/cos">
-        <div class="cardHead"><span class="icon">🎭</span><h2>Cos 日程</h2></div>
-        <p>日本 Cosplay 活动聚合，支持按地区检索与 .ics 日历订阅。</p>
-        <div class="cardTag">进入</div>
+        <div class="cardHead"><span class="icon">🎭</span><h2>{{ $t('nav.cos') }}</h2></div>
+        <p>{{ $t('home.cosDesc') }}</p>
+        <div class="cardTag">{{ $t('home.enter') }}</div>
       </router-link>
 
       <!-- 模拟股市 -->
       <router-link class="card" to="/stocks">
-        <div class="cardHead"><span class="icon">📈</span><h2>模拟股市</h2></div>
-        <p>用 MoeCoin 交易虚拟股票，体验涨跌人生。</p>
-        <div class="cardTag">进入</div>
+        <div class="cardHead"><span class="icon">📈</span><h2>{{ $t('nav.stocks') }}</h2></div>
+        <p>{{ $t('home.stocksDesc') }}</p>
+        <div class="cardTag">{{ $t('home.enter') }}</div>
       </router-link>
 
       <!-- genshin quiz -->
       <a class="card" :href="quizUrl" target="_blank" rel="noopener">
-        <div class="cardHead"><span class="icon">🎯</span><h2>原神问答</h2></div>
-        <p>原神答题平台：题库、题集、答题记录与排行。</p>
-        <div class="cardTag">立即体验 ↗</div>
+        <div class="cardHead"><span class="icon">🎯</span><h2>{{ $t('nav.quiz') }}</h2></div>
+        <p>{{ $t('home.quizDesc') }}</p>
+        <div class="cardTag">{{ $t('home.tryNow') }}</div>
       </a>
 
       <!-- AlphaSoul -->
       <router-link class="card" to="/alphasoul">
         <div class="cardHead"><span class="icon">🀄</span><h2>AlphaSoul</h2></div>
-        <p>雀魂 online：人工智障点炮机与联机对战工具。</p>
-        <div class="cardTag">进入</div>
+        <p>{{ $t('home.alphasoulDesc') }}</p>
+        <div class="cardTag">{{ $t('home.enter') }}</div>
       </router-link>
     </section>
 
-    <nav class="quickNav" aria-label="更多内容">
+    <nav class="quickNav" :aria-label="$t('home.moreAria')">
       <router-link class="quickLink" to="/links">
-        <span aria-hidden="true">🔗</span>友链
+        <span aria-hidden="true">🔗</span>{{ $t('nav.links') }}
       </router-link>
       <router-link class="quickLink" to="/miao">
-        <span aria-hidden="true">🏠</span>小屋
+        <span aria-hidden="true">🏠</span>{{ $t('nav.cabin') }}
       </router-link>
       <router-link class="quickLink" to="/sudoku">
-        <span aria-hidden="true">🧩</span>数独世界
+        <span aria-hidden="true">🧩</span>{{ $t('nav.sudoku') }}
       </router-link>
     </nav>
 
@@ -93,6 +93,7 @@
 
 <script>
 import axios from 'axios'
+import { localeTag } from '@/i18n'
 import { GetApi, GetQuizUrl } from '@/utils'
 
 export default {
@@ -112,7 +113,7 @@ export default {
       const d = new Date(this.buildTime)
       return Number.isNaN(d.getTime())
         ? ''
-        : `构建时间：${d.toLocaleString('zh-CN', { hour12: false })}`
+        : this.$t('app.buildTime', { time: d.toLocaleString(localeTag.value, { hour12: false }) })
     },
   },
   mounted() {
@@ -140,7 +141,7 @@ export default {
     },
     formatDate(d) {
       if (!d) return ''
-      return new Date(d).toLocaleDateString('zh-CN')
+      return new Date(d).toLocaleDateString(localeTag.value)
     },
   },
 }

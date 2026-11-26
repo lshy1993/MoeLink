@@ -1,8 +1,8 @@
 <template>
   <div class="miaoListPage">
     <header class="pageHead">
-      <h1>小屋</h1>
-      <p>消息 · 作品</p>
+      <h1>{{ $t('miao.list.title') }}</h1>
+      <p>{{ $t('miao.list.subtitle') }}</p>
       <div class="cats">
         <button v-for="c in cats" :key="c.value" :class="{ on: category === c.value }" @click="setCat(c.value)">{{ c.label }}</button>
       </div>
@@ -14,26 +14,27 @@
         <p class="postSummary">{{ p.summary }}</p>
         <div class="postMeta">
           <span>{{ formatDate(p.published_at) }}</span>
-          <span class="readMore">阅读全文 →</span>
+          <span class="readMore">{{ $t('miao.list.readMore') }}</span>
         </div>
       </router-link>
     </div>
 
     <div v-else-if="!loading" class="emptyBox">
-      <p>还没有已发布的文章，敬请期待。</p>
+      <p>{{ $t('miao.list.empty') }}</p>
     </div>
 
     <div class="pager" v-if="posts.length && total > posts.length">
-      <button v-if="canLoadMore" @click="loadMore">加载更多</button>
+      <button v-if="canLoadMore" @click="loadMore">{{ $t('miao.list.loadMore') }}</button>
     </div>
   </div>
 </template>
 
 <script>
-import axios from 'axios';
-import { GetApi } from '@/utils';
+import axios from 'axios'
+import { localeTag } from '@/i18n'
+import { GetApi } from '@/utils'
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 10
 
 export default {
   name: 'MiaoList',
@@ -44,48 +45,61 @@ export default {
       offset: 0,
       loading: true,
       category: '',
-      cats: [{ label: '全部', value: '' }, { label: '消息', value: 'news' }, { label: '作品', value: 'works' }]
     }
   },
   computed: {
+    cats() {
+      return [
+        { label: this.$t('miao.list.all'), value: '' },
+        { label: this.$t('miao.list.news'), value: 'news' },
+        { label: this.$t('miao.list.works'), value: 'works' },
+      ]
+    },
     canLoadMore() {
-      return this.posts.length < this.total;
-    }
+      return this.posts.length < this.total
+    },
   },
   mounted() {
-    this.load();
+    this.load()
   },
   methods: {
     catLabel(c) {
-      return c === 'works' ? '作品' : '消息';
+      return c === 'works'
+        ? this.$t('miao.list.works')
+        : this.$t('miao.list.news')
     },
     setCat(v) {
-      this.category = v;
-      this.posts = [];
-      this.offset = 0;
-      this.load();
+      this.category = v
+      this.posts = []
+      this.offset = 0
+      this.load()
     },
     async load() {
-      this.loading = true;
+      this.loading = true
       try {
-        const res = await axios.get(GetApi('/miao/list'),
-          { params: { limit: PAGE_SIZE, offset: this.offset, category: this.category || undefined } });
-        this.posts = this.posts.concat(res.data.posts || []);
-        this.total = res.data.total || 0;
+        const res = await axios.get(GetApi('/miao/list'), {
+          params: {
+            limit: PAGE_SIZE,
+            offset: this.offset,
+            category: this.category || undefined,
+          },
+        })
+        this.posts = this.posts.concat(res.data.posts || [])
+        this.total = res.data.total || 0
       } catch (err) {
-        console.error('博客列表加载失败', err);
+        console.error('博客列表加载失败', err)
       }
-      this.loading = false;
+      this.loading = false
     },
     loadMore() {
-      this.offset += PAGE_SIZE;
-      this.load();
+      this.offset += PAGE_SIZE
+      this.load()
     },
     formatDate(d) {
-      if (!d) return '';
-      return new Date(d).toLocaleDateString('zh-CN');
-    }
-  }
+      if (!d) return ''
+      return new Date(d).toLocaleDateString(localeTag.value)
+    },
+  },
 }
 </script>
 

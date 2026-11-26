@@ -1,0 +1,31 @@
+{
+  "list": {
+    "title": "Blog",
+    "subtitle": "Tech notes · Project logs · Daily life",
+    "write": "✏️ Write / My posts",
+    "readMore": "Read more →",
+    "empty": "No published posts yet. Stay tuned.",
+    "loadMore": "Load more"
+  },
+  "detail": {
+    "tipCount": "Tips: {n}",
+    "tip": "Tip",
+    "tipDialogTitle": "Tip the author 🪙",
+    "tipHint": "Support the author with MoeCoin: {title}",
+    "tipAmountPlaceholder": "Tip amount",
+    "tipMessagePlaceholder": "Leave a message (optional)",
+    "myBalance": "My balance: {amount} MoeCoin",
+    "cancel": "Cancel",
+    "confirmTip": "Send tip",
+    "tipSuccess": "Tip sent +{amount} MoeCoin",
+    "tipSuccessDetail": "Thanks for supporting the author!",
+    "tipFailed": "Failed to send tip",
+    "notFound": "This post does not exist or has not been published yet.",
+    "backToList": "← Back to blog list"
+  },
+  "manage": {
+    "back": "← Back to Blog",
+    "heading": "Blog posts",
+    "loginHint": "Please log in to write posts."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "categories": {
+    "title": "カテゴリーとモデレーター",
+    "new": "カテゴリーを新規作成",
+    "category": "カテゴリー",
+    "moderators": "モデレーター",
+    "noModerators": "なし",
+    "status": "状態",
+    "active": "有効",
+    "inactive": "無効",
+    "actions": "操作",
+    "moderatorsBtn": "モデレーター",
+    "edit": "編集",
+    "disable": "無効にする",
+    "enable": "有効にする"
+  },
+  "categoryDialog": {
+    "editTitle": "カテゴリーを編集",
+    "slug": "識別子（slug、作成後は変更不可）",
+    "slugPlaceholder": "例: guide",
+    "name": "名前",
+    "namePlaceholder": "例: 攻略",
+    "color": "色",
+    "description": "説明（任意）"
+  },
+  "severity": {
+    "secondary": "グレー",
+    "info": "青",
+    "success": "緑",
+    "warn": "オレンジ",
+    "danger": "赤",
+    "contrast": "黒"
+  },
+  "moderatorDialog": {
+    "title": "「{name}」のモデレーター",
+    "hint": "モデレーターは、担当カテゴリー内のスレッドと返信のみ管理できます（削除・固定・ロック）。",
+    "empty": "モデレーターはまだいません",
+    "placeholder": "ユーザーのメールアドレスまたはユーザー ID",
+    "appoint": "任命"
+  },
+  "stats": {
+    "threads": "スレッド",
+    "replies": "返信",
+    "hiddenThreads": "非表示のスレッド",
+    "hiddenReplies": "非表示の返信"
+  },
+  "list": {
+    "includeHidden": "非表示のコンテンツを含める",
+    "refresh": "更新",
+    "category": "カテゴリー",
+    "title": "タイトル",
+    "author": "投稿者",
+    "replies": "返信",
+    "status": "状態",
+    "hidden": "非表示",
+    "normal": "通常",
+    "lastActivity": "最終更新",
+    "actions": "操作",
+    "hide": "非表示",
+    "restore": "復元",
+    "softDeleteHint": "論理削除について：非表示にしたスレッドとその返信は公開側に表示されませんが、データは保持され、いつでも復元できます。"
+  },
+  "confirm": {
+    "header": "スレッドを非表示",
+    "message": "「{title}」を非表示にしますか？このスレッドと返信は公開側から消えます（論理削除）"
+  },
+  "toast": {
+    "categoriesLoadFailed": "カテゴリーの読み込みに失敗しました",
+    "saved": "保存しました",
+    "saveFailed": "保存に失敗しました",
+    "actionFailed": "操作に失敗しました",
+    "appointed": "任命しました",
+    "appointFailed": "任命に失敗しました",
+    "loadFailed": "読み込みに失敗しました",
+    "forumLoadFailed": "フォーラムのデータの読み込みに失敗しました",
+    "hidden": "非表示にしました",
+    "restored": "復元しました",
+    "restoreFailed": "復元に失敗しました"
+  }
+}

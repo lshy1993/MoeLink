@@ -1,0 +1,31 @@
+{
+  "list": {
+    "title": "博客",
+    "subtitle": "技术笔记 · 项目日志 · 日常",
+    "write": "✏️ 写文章 / 我的文章",
+    "readMore": "阅读全文 →",
+    "empty": "还没有已发布的文章，敬请期待。",
+    "loadMore": "加载更多"
+  },
+  "detail": {
+    "tipCount": "已有 {n} 次打赏",
+    "tip": "打赏",
+    "tipDialogTitle": "打赏作者 🪙",
+    "tipHint": "用 MoeCoin 支持作者：{title}",
+    "tipAmountPlaceholder": "打赏数量",
+    "tipMessagePlaceholder": "留句话（可选）",
+    "myBalance": "我的余额：{amount} MoeCoin",
+    "cancel": "取消",
+    "confirmTip": "确认打赏",
+    "tipSuccess": "打赏成功 +{amount} MoeCoin",
+    "tipSuccessDetail": "感谢对作者的支持！",
+    "tipFailed": "打赏失败",
+    "notFound": "文章不存在或尚未发布。",
+    "backToList": "← 返回博客列表"
+  },
+  "manage": {
+    "back": "← 返回博客",
+    "heading": "博客文章",
+    "loginHint": "请先登录后再写文章。"
+  }
+}

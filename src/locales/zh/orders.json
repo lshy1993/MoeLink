@@ -1,0 +1,25 @@
+{
+  "login": {
+    "title": "请先登录",
+    "hint": "登录后即可查看订单",
+    "back": "返回萌购"
+  },
+  "title": "我的订单",
+  "groupRecords": "我的拼团记录",
+  "item": "x{quantity} · {price}/件",
+  "contact": "留言：{contact}",
+  "empty": "还没有订单，去萌购逛逛吧",
+  "goShop": "进入萌购 →",
+  "loadMore": "加载更多",
+  "payStatus": {
+    "pending": "待支付",
+    "paid": "已支付",
+    "refunded": "已退款"
+  },
+  "fulfillStatus": {
+    "pending_ship": "待发货",
+    "shipped": "已发货",
+    "done": "已完成",
+    "cancelled": "已取消"
+  }
+}

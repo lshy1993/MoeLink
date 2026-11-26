@@ -1,0 +1,68 @@
+{
+  "title": "拼团审核与纠纷",
+  "subtitle": "新拼团审核通过后才开放；分发链接审核通过后发放托管款。举报需管理员核实。",
+  "refresh": "刷新",
+  "tabs": {
+    "groups": "拼团审核",
+    "cases": "举报 / 超时"
+  },
+  "group": {
+    "summary": "发起者 UID {uid} · {members}/{target} 人 · 总价 {price} MoeCoin",
+    "status": "状态：",
+    "openCases": " · 待处理举报 {n}",
+    "open": "打开拼团",
+    "noDescription": "（无商品描述）",
+    "image": "图片：",
+    "deliveryLink": "分发链接：",
+    "latestNote": "最近备注：",
+    "deadline": "截止 {date} · 截止后价格 {price} MoeCoin",
+    "approve": "审核通过",
+    "rejectRefund": "拒绝并退款",
+    "approveDelivery": "审核链接并放款",
+    "rejectDelivery": "拒绝链接，要求更新",
+    "empty": "暂无拼团记录"
+  },
+  "status": {
+    "pendingReview": "待审核",
+    "open": "进行中",
+    "successful": "已成团 · {delivery}",
+    "failed": "未成团",
+    "cancelled": "已取消",
+    "rejected": "审核拒绝",
+    "refunded": "已退款"
+  },
+  "cases": {
+    "deliveryTimeout": "⏰ 分发超时",
+    "memberReport": "🚩 成员举报",
+    "meta": "发起者 UID {creator} · 举报者 {reporter} · {date}",
+    "system": "系统",
+    "statusOpen": "待处理",
+    "statusRefunded": "已退款",
+    "statusDismissed": "已驳回",
+    "currentLink": "当前链接：",
+    "resolution": "处理记录：",
+    "dismiss": "核实无误 / 驳回举报",
+    "refund": "判定需退款并全额退款",
+    "empty": "暂无举报或待处理事项"
+  },
+  "prompt": {
+    "note": "填写审核/处理备注（可选）"
+  },
+  "confirm": {
+    "rejectGroup": "拒绝拼团「{title}」并退回发起者预付款？",
+    "approveDelivery": "确认审核通过拼团「{title}」的分发链接并发放托管款？",
+    "refundAll": "确认处理拼团「{title}」的争议并对全体购买者全额退款？已放款部分将从发起者钱包扣回。"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "loadFailedDetail": "拼团审核信息加载失败",
+    "actionFailed": "操作失败",
+    "retryLater": "请稍后重试",
+    "groupApproved": "拼团已通过审核",
+    "groupRejected": "已拒绝并退款",
+    "deliveryApproved": "分发已审核并放款",
+    "deliveryRejected": "已拒绝链接，发起者需更新",
+    "refunded": "已全额退款",
+    "caseDismissed": "举报已驳回"
+  }
+}

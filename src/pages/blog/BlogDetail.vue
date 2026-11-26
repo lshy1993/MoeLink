@@ -5,36 +5,36 @@
       <div class="metaRow">
         <div class="meta">{{ formatDate(post.published_at) }}</div>
         <div class="metaRight">
-          <span v-if="tips" class="tipsSummary" :title="`已有 ${tips.count} 次打赏`">
+          <span v-if="tips" class="tipsSummary" :title="$t('blog.detail.tipCount', { n: tips.count })">
             <i class="pi pi-heart-fill"></i>{{ formatCoin(tips.total) }} MoeCoin
           </span>
-          <Button v-if="canTip" label="打赏" icon="pi pi-heart" size="small" outlined
+          <Button v-if="canTip" :label="$t('blog.detail.tip')" icon="pi pi-heart" size="small" outlined
             severity="warn" @click="tipOn = true" />
         </div>
       </div>
       <div class="content" v-html="html"></div>
 
       <!-- 打赏弹窗 -->
-      <Dialog v-model:visible="tipOn" header="打赏作者 🪙" modal :style="{ width: '360px' }">
+      <Dialog v-model:visible="tipOn" :header="$t('blog.detail.tipDialogTitle')" modal :style="{ width: '360px' }">
         <div class="tipBody">
-          <div class="tipHint">用 MoeCoin 支持作者：{{ post.title }}</div>
+          <div class="tipHint">{{ $t('blog.detail.tipHint', { title: post.title }) }}</div>
           <InputNumber v-model="tipForm.amount" :min="tipMin" :max="1000000" :useGrouping="false"
-            placeholder="打赏数量" class="tipAmount" />
-          <InputText v-model="tipForm.message" maxlength="200" placeholder="留句话（可选）" class="tipMsg" />
-          <div class="tipBalance" v-if="walletBalance !== null">
-            我的余额：<b>{{ formatCoin(walletBalance) }}</b> MoeCoin
-          </div>
+            :placeholder="$t('blog.detail.tipAmountPlaceholder')" class="tipAmount" />
+          <InputText v-model="tipForm.message" maxlength="200" :placeholder="$t('blog.detail.tipMessagePlaceholder')" class="tipMsg" />
+          <i18n-t v-if="walletBalance !== null" keypath="blog.detail.myBalance" tag="div" class="tipBalance">
+            <template #amount><b>{{ formatCoin(walletBalance) }}</b></template>
+          </i18n-t>
         </div>
         <template #footer>
-          <Button label="取消" severity="secondary" text @click="tipOn = false" />
-          <Button label="确认打赏" icon="pi pi-heart" :loading="tipping"
+          <Button :label="$t('blog.detail.cancel')" severity="secondary" text @click="tipOn = false" />
+          <Button :label="$t('blog.detail.confirmTip')" icon="pi pi-heart" :loading="tipping"
             :disabled="!tipForm.amount || tipForm.amount < tipMin" @click="doTip" />
         </template>
       </Dialog>
     </div>
     <div v-else-if="!loading" class="emptyBox">
-      <p>文章不存在或尚未发布。</p>
-      <router-link to="/blog">← 返回博客列表</router-link>
+      <p>{{ $t('blog.detail.notFound') }}</p>
+      <router-link to="/blog">{{ $t('blog.detail.backToList') }}</router-link>
     </div>
   </div>
 </template>
@@ -48,6 +48,7 @@ import InputNumber from 'primevue/inputnumber'
 import InputText from 'primevue/inputtext'
 import { useToast } from 'primevue/usetoast'
 import { formatCoin } from '@/pages/wallet/shared'
+import { localeTag } from '@/i18n'
 import { userInstance as User } from '@/types/User'
 import { GetApi, GetToken } from '@/utils'
 
@@ -135,8 +136,10 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: `打赏成功 +${this.tipForm.amount} MoeCoin`,
-          detail: '感谢对作者的支持！',
+          summary: this.$t('blog.detail.tipSuccess', {
+            amount: this.tipForm.amount,
+          }),
+          detail: this.$t('blog.detail.tipSuccessDetail'),
           life: 3000,
         })
         this.tips = res.data.tips || this.tips
@@ -144,10 +147,11 @@ export default {
         this.tipOn = false
         this.tipForm = { amount: null, message: '' }
       } catch (err) {
-        const msg = err.response?.data?.error || '打赏失败'
+        const msg =
+          err.response?.data?.error || this.$t('blog.detail.tipFailed')
         this.toast.add({
           severity: 'error',
-          summary: '打赏失败',
+          summary: this.$t('blog.detail.tipFailed'),
           detail: msg,
           life: 3000,
         })
@@ -156,7 +160,7 @@ export default {
     },
     formatDate(d) {
       if (!d) return ''
-      return new Date(d).toLocaleDateString('zh-CN')
+      return new Date(d).toLocaleDateString(localeTag.value)
     },
   },
 }

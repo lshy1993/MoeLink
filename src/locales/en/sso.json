@@ -1,0 +1,15 @@
+{
+  "backHome": "Back to home",
+  "title": {
+    "login": "Please log in to MoeLink first",
+    "error": "Unable to continue",
+    "loggingInto": "Logging in to {client}…",
+    "verifying": "Verifying…"
+  },
+  "message": {
+    "missingClient": "Missing app information. Please start the login again from the app.",
+    "unknownClient": "Unknown app. Unable to continue logging in.",
+    "loginHint": "After logging in you will be returned to {client} automatically. Click \"Log in / Sign up\" at the top right.",
+    "authorizeFailed": "Authorization failed. Please try again later."
+  }
+}

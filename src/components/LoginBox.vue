@@ -2,42 +2,42 @@
     <div class="loginBox" @click.stop @mousedown.stop>
         <form class="loginForm" autocomplete="on">
             <div class="inputLine">
-                <label for="login-email">Email</label>
+                <label for="login-email">{{ $t('login.email') }}</label>
                 <InputText
                     id="login-email"
                     v-model="email"
                     type="email"
                     fluid
-                    :placeholder="loginHint.email"
+                    :placeholder="$t('login.emailPlaceholder')"
                     autocomplete="email"
                     @blur="checkUserOK()"
                 />
-                <span class="errMsg">{{ loginErrMsg.email }}</span>
+                <span class="errMsg">{{ loginErrMsg.email ? $t(loginErrMsg.email) : '' }}</span>
             </div>
             <div class="inputLine">
-                <label for="login-pwd">PassWord</label>
+                <label for="login-pwd">{{ $t('login.password') }}</label>
                 <InputText
                     id="login-pwd"
                     v-model="password"
                     type="password"
                     fluid
-                    :placeholder="loginHint.pwd"
+                    :placeholder="$t('login.passwordPlaceholder')"
                     :autocomplete="registerMode ? 'new-password' : 'current-password'"
                     @keyup.enter="handleLogin()"
                 />
-                <span class="errMsg">{{ loginErrMsg.pwd }}</span>
+                <span class="errMsg">{{ loginErrMsg.pwd ? $t(loginErrMsg.pwd) : '' }}</span>
             </div>
             <div v-if="serverError" class="serverError">{{ serverError }}</div>
             <button type="button" class="btn-primary clickable" @click="handleLogin()">
-                <span>{{ email ? registerMode ? "注册" : "登录" : "注册 or 登录" }}</span>
+                <span>{{ email ? registerMode ? $t('login.signUp') : $t('login.logIn') : $t('login.signUpOrLogIn') }}</span>
             </button>
             <div class="oauthOptions">
-                <span class="oauthDivider">或使用第三方账号</span>
+                <span class="oauthDivider">{{ $t('login.orThirdParty') }}</span>
                 <Button
                     type="button"
                     class="oauthButton"
                     icon="pi pi-google"
-                    label="使用 Google 登录"
+                    :label="$t('login.withGoogle')"
                     severity="secondary"
                     outlined
                     @click="startOAuth('google')"
@@ -46,7 +46,7 @@
                     type="button"
                     class="oauthButton"
                     icon="pi pi-github"
-                    label="使用 GitHub 登录"
+                    :label="$t('login.withGitHub')"
                     severity="secondary"
                     outlined
                     @click="startOAuth('github')"
@@ -73,10 +73,7 @@ export default {
     data() {
         return {
             registerMode: false,
-            loginHint: {
-                email: '邮箱',
-                pwd: '密码'
-            },
+            // 存放文案 key，渲染时再翻译，这样切换语言后错误提示也会更新
             loginErrMsg: {
                 email: '',
                 pwd: ''
@@ -133,11 +130,11 @@ export default {
             // 检测邮箱是否合法
             this.loginErrMsg.email = '';
             if (!this.email) {
-                this.loginErrMsg.email = "邮箱不能为空";
+                this.loginErrMsg.email = 'login.errors.emailRequired';
                 return false;
             }
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email)) {
-                this.loginErrMsg.email = "邮箱格式不正确";
+                this.loginErrMsg.email = 'login.errors.emailInvalid';
                 return false;
             }
             return true;
@@ -148,11 +145,11 @@ export default {
             // 检测密码是否合法
             this.loginErrMsg.pwd = '';
             if (!this.password) {
-                this.loginErrMsg.pwd = "请输入密码";
+                this.loginErrMsg.pwd = 'login.errors.passwordRequired';
                 return false;
             }
             if (this.password.length < 6) {
-                this.loginErrMsg.pwd = "密码长度过小";
+                this.loginErrMsg.pwd = 'login.errors.passwordTooShort';
                 return false;
             }
             return true;

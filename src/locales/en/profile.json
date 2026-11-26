@@ -1,0 +1,123 @@
+{
+  "title": "Profile",
+  "loginPrompt": {
+    "title": "Please log in",
+    "desc": "Log in to manage your profile and linked accounts",
+    "backHome": "Back to home"
+  },
+  "avatar": {
+    "change": "Click to change avatar"
+  },
+  "info": {
+    "noNickname": "No nickname set",
+    "registeredAt": "Registered: ",
+    "lastLogin": "Last login: ",
+    "loginIp": "Login IP: ",
+    "hideIp": "Hide",
+    "showIp": "Click to show"
+  },
+  "email": {
+    "verified": "Verified",
+    "unverified": "Not verified",
+    "sendVerify": "Send verification email"
+  },
+  "form": {
+    "nickname": "Nickname",
+    "bio": "Bio",
+    "email": "Email",
+    "gender": "Gender",
+    "birthday": "Birthday",
+    "country": "Country / Region",
+    "notSet": "Not set",
+    "language": "Language",
+    "save": "Save profile"
+  },
+  "gender": {
+    "unknown": "Prefer not to say",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other"
+  },
+  "visibility": {
+    "private": "Only me",
+    "public": "Public"
+  },
+  "password": {
+    "changeTitle": "Change password",
+    "setTitle": "Set password",
+    "noPasswordHint": "This account signs in through a third-party service and has no password yet. Once you set one, you can log in with your email {email} and password.",
+    "newPassword": "New password (at least 6 characters)",
+    "confirmPassword": "Confirm new password",
+    "currentPassword": "Current password"
+  },
+  "providers": {
+    "title": "Linked third-party accounts",
+    "hint": "Once linked, you can log in directly with that platform. Each platform can be linked to one account only.",
+    "linked": "Linked",
+    "notLinked": "Not linked",
+    "unlink": "Unlink",
+    "link": "Link",
+    "onlyLoginMethod": "This is your only login method. Link another account before unlinking it."
+  },
+  "countries": {
+    "CN": "China",
+    "TW": "Taiwan, China",
+    "HK": "Hong Kong, China",
+    "MO": "Macao, China",
+    "JP": "Japan",
+    "KR": "South Korea",
+    "US": "United States",
+    "CA": "Canada",
+    "GB": "United Kingdom",
+    "DE": "Germany",
+    "FR": "France",
+    "AU": "Australia",
+    "SG": "Singapore",
+    "MY": "Malaysia",
+    "TH": "Thailand",
+    "VN": "Vietnam",
+    "ID": "Indonesia",
+    "PH": "Philippines",
+    "IN": "India",
+    "RU": "Russia",
+    "BR": "Brazil"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "profileLoadFailed": "Failed to load profile",
+    "identitiesLoadFailed": "Failed to load linked accounts",
+    "fileTooLarge": "File too large",
+    "avatarTooLarge": "Avatar must not exceed 2MB",
+    "updated": "Updated",
+    "avatarUpdated": "Avatar updated",
+    "uploadFailed": "Upload failed",
+    "avatarUploadFailed": "Failed to upload avatar",
+    "saved": "Saved",
+    "profileSaved": "Profile updated",
+    "saveFailed": "Save failed",
+    "profileSaveFailed": "Failed to save profile",
+    "sent": "Sent",
+    "verifySent": "Verification email sent to your inbox",
+    "sendFailed": "Failed to send",
+    "verifySendFailed": "Failed to send verification email",
+    "mismatch": "Passwords don't match",
+    "mismatchDetail": "Please confirm your new password again",
+    "changed": "Changed",
+    "passwordChanged": "Password changed successfully",
+    "changeFailed": "Change failed",
+    "passwordChangeFailed": "Failed to change password. Please check your current password",
+    "setDone": "Password set",
+    "passwordSet": "Password set. You can now log in with your email and password",
+    "setFailed": "Failed to set",
+    "passwordSetFailed": "Failed to set password",
+    "linkSuccess": "Linked",
+    "linked": "{provider} account linked",
+    "thirdParty": "third-party",
+    "linkFailed": "Link failed",
+    "linkFailedRetry": "Failed to link. Please try again",
+    "confirmUnlink": "Unlink your {provider} account?",
+    "unlinked": "Unlinked",
+    "unlinkedDetail": "{provider} account unlinked",
+    "unlinkFailed": "Failed to unlink"
+  }
+}

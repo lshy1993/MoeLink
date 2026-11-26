@@ -1,0 +1,103 @@
+{
+  "stats": {
+    "registered": "注册用户",
+    "newThisWeek": "本周新增",
+    "admins": "管理员"
+  },
+  "toolbar": {
+    "searchPlaceholder": "搜索邮箱 / 昵称",
+    "search": "搜索",
+    "refresh": "刷新"
+  },
+  "columns": {
+    "emailUuid": "邮箱 / UUID",
+    "nickname": "昵称",
+    "role": "权限",
+    "status": "状态",
+    "postsReplies": "发帖 / 回复",
+    "regLogin": "注册 / 登录"
+  },
+  "copy": {
+    "copyEmail": "复制邮箱",
+    "copyUuid": "复制 UUID",
+    "email": "邮箱",
+    "copied": "已复制"
+  },
+  "role": {
+    "admin": "管理员",
+    "user": "普通用户",
+    "cannotEditSelf": "不能修改自己的权限",
+    "clickToEdit": "点击修改权限",
+    "moderatorBadge": "版主 {n}",
+    "dialogTitle": "权限",
+    "adminAccess": "可访问全部管理后台",
+    "noAccess": "无后台权限",
+    "moderatedSection": "版主分区",
+    "adminAllSections": "管理员拥有全部分区的管理权限。",
+    "noModerated": "未担任任何分区的版主。",
+    "appointHint": "任命或移除请在「讨论区」后台的分区管理中操作。",
+    "updated": "权限已更新",
+    "updateFailed": "修改失败"
+  },
+  "status": {
+    "ban": "封号 {until}",
+    "mute": "禁言 {until}",
+    "noReason": "无理由",
+    "normal": "正常",
+    "sanctionButton": "禁言 / 封号",
+    "permanent": "永久",
+    "until": "至 {date}"
+  },
+  "time": {
+    "registeredAt": "注册于 {time}",
+    "loggedInAt": "登录于 {time}",
+    "neverLoggedIn": "从未登录"
+  },
+  "pager": {
+    "loadMore": "加载更多（{loaded}/{total}）"
+  },
+  "sanction": {
+    "title": "用户处罚",
+    "unban": "解封",
+    "unmute": "解除禁言",
+    "type": "类型",
+    "duration": "时长",
+    "typeMute": "禁言",
+    "typeBan": "封号",
+    "hour1": "1 小时",
+    "day1": "1 天",
+    "day3": "3 天",
+    "day7": "7 天",
+    "day30": "30 天",
+    "permanent": "永久",
+    "custom": "自定义…",
+    "customSuffix": " 小时",
+    "customPlaceholder": "自定义小时数",
+    "reasonPlaceholder": "理由（会通知用户，可选）",
+    "hint": "禁言：不能发帖、回复、发布博客；封号：无法使用 MoeLink 的所有需登录功能。同类型处罚会被新设置覆盖。",
+    "confirmBan": "确认封号",
+    "confirmMute": "确认禁言",
+    "banned": "已封号",
+    "muted": "已禁言",
+    "unbanned": "已解封",
+    "unmuted": "已解除禁言",
+    "failed": "操作失败",
+    "retryLater": "请稍后重试"
+  },
+  "grant": {
+    "title": "发放 MoeCoin 奖励",
+    "amountPlaceholder": "数量（负数为扣减）",
+    "notePlaceholder": "备注（可选）",
+    "confirm": "确认",
+    "confirmGrant": "确认发放",
+    "confirmDeduct": "确认扣减",
+    "success": "操作成功",
+    "successDetail": "UID {uid} 余额现为 {balance} MoeCoin",
+    "failed": "操作失败"
+  },
+  "actions": {
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "loadFailed": "加载失败"
+}

@@ -1,0 +1,25 @@
+{
+  "login": {
+    "title": "Please log in first",
+    "hint": "Log in to view your orders",
+    "back": "Back to Moe Shop"
+  },
+  "title": "My orders",
+  "groupRecords": "My Group Buy history",
+  "item": "x{quantity} · {price}/item",
+  "contact": "Message: {contact}",
+  "empty": "No orders yet — go check out Moe Shop",
+  "goShop": "Go to Moe Shop →",
+  "loadMore": "Load more",
+  "payStatus": {
+    "pending": "Awaiting payment",
+    "paid": "Paid",
+    "refunded": "Refunded"
+  },
+  "fulfillStatus": {
+    "pending_ship": "To ship",
+    "shipped": "Shipped",
+    "done": "Completed",
+    "cancelled": "Cancelled"
+  }
+}

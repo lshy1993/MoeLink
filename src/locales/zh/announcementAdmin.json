@@ -1,0 +1,84 @@
+{
+  "title": "全局公告",
+  "hint": "用户进入前台时会自动弹出当前生效的公告（每位用户每条仅弹一次），通知铃铛第一行始终置顶该公告。多条公告同时生效时，只展示最新发布的一条，其余归入历史。",
+  "tabs": {
+    "all": "全部"
+  },
+  "status": {
+    "published": "已发布",
+    "scheduled": "定时中",
+    "history": "历史",
+    "withdrawn": "已撤回"
+  },
+  "kind": {
+    "text": "文字",
+    "image": "图片",
+    "imageTitle": "（图片）"
+  },
+  "columns": {
+    "type": "类型",
+    "content": "内容",
+    "status": "状态",
+    "publishAt": "发布时间",
+    "actions": "操作"
+  },
+  "actions": {
+    "create": "新建公告",
+    "refresh": "刷新",
+    "preview": "预览",
+    "edit": "编辑",
+    "cancelPublish": "取消发布",
+    "withdraw": "撤回",
+    "delete": "删除",
+    "cancel": "取消"
+  },
+  "empty": "暂无公告",
+  "editor": {
+    "createTitle": "新建公告",
+    "editTitle": "编辑公告 #{id}",
+    "type": "类型",
+    "kindText": "纯文字",
+    "kindImage": "纯图片",
+    "remarkName": "备注名（仅后台可见）",
+    "titleLabel": "标题",
+    "body": "正文",
+    "image": "图片",
+    "imageHint": "PNG / JPEG / GIF / WebP，不超过 3MB",
+    "imageHintEdit": "PNG / JPEG / GIF / WebP，不超过 3MB；不选择则保留原图",
+    "previewAlt": "预览",
+    "publishMode": "发布方式",
+    "publishNow": "立即发布",
+    "publishSchedule": "定时发布",
+    "alreadyPublished": "已发布，发布时间不可修改",
+    "saveChanges": "保存修改",
+    "createScheduled": "创建定时公告"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "loadFailedDetail": "公告列表加载失败",
+    "imageTooLarge": "图片过大",
+    "imageTooLargeDetail": "图片不能超过 3MB",
+    "selectPublishTime": "请选择发布时间",
+    "scheduleMustBeFuture": "定时发布时间必须在未来",
+    "selectImage": "请选择图片",
+    "selectImageFirst": "请先选择图片",
+    "saved": "已保存",
+    "created": "已创建",
+    "saveFailed": "保存失败",
+    "withdrawn": "已撤回",
+    "actionFailed": "操作失败",
+    "deleted": "已删除",
+    "deleteFailed": "删除失败"
+  },
+  "confirm": {
+    "accept": "确认",
+    "reject": "取消",
+    "cancelScheduledMessage": "确认取消定时公告 #{id}？",
+    "withdrawMessage": "确认撤回公告 #{id}？撤回后前台立即不再展示。",
+    "cancelScheduledHeader": "取消发布",
+    "withdrawHeader": "撤回公告",
+    "deleteMessage": "确认永久删除公告 #{id}？",
+    "deleteHeader": "删除公告",
+    "delete": "删除"
+  }
+}

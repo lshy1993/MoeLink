@@ -1,0 +1,84 @@
+{
+  "title": "Global Announcements",
+  "hint": "The currently active announcement pops up automatically when a user enters the site (once per announcement per user), and is always pinned to the top of the notification bell. If several announcements are active at once, only the most recently published one is shown and the rest move to history.",
+  "tabs": {
+    "all": "All"
+  },
+  "status": {
+    "published": "Published",
+    "scheduled": "Scheduled",
+    "history": "History",
+    "withdrawn": "Withdrawn"
+  },
+  "kind": {
+    "text": "Text",
+    "image": "Image",
+    "imageTitle": "(Image)"
+  },
+  "columns": {
+    "type": "Type",
+    "content": "Content",
+    "status": "Status",
+    "publishAt": "Published at",
+    "actions": "Actions"
+  },
+  "actions": {
+    "create": "New announcement",
+    "refresh": "Refresh",
+    "preview": "Preview",
+    "edit": "Edit",
+    "cancelPublish": "Cancel schedule",
+    "withdraw": "Withdraw",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "empty": "No announcements",
+  "editor": {
+    "createTitle": "New announcement",
+    "editTitle": "Edit announcement #{id}",
+    "type": "Type",
+    "kindText": "Text only",
+    "kindImage": "Image only",
+    "remarkName": "Note (admin only)",
+    "titleLabel": "Title",
+    "body": "Body",
+    "image": "Image",
+    "imageHint": "PNG / JPEG / GIF / WebP, up to 3MB",
+    "imageHintEdit": "PNG / JPEG / GIF / WebP, up to 3MB; leave empty to keep the current image",
+    "previewAlt": "Preview",
+    "publishMode": "Publish",
+    "publishNow": "Publish now",
+    "publishSchedule": "Schedule",
+    "alreadyPublished": "Already published; the publish time can't be changed",
+    "saveChanges": "Save changes",
+    "createScheduled": "Create scheduled announcement"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "loadFailedDetail": "Failed to load the announcement list",
+    "imageTooLarge": "Image too large",
+    "imageTooLargeDetail": "Image must not exceed 3MB",
+    "selectPublishTime": "Please choose a publish time",
+    "scheduleMustBeFuture": "The scheduled time must be in the future",
+    "selectImage": "Please choose an image",
+    "selectImageFirst": "Please choose an image first",
+    "saved": "Saved",
+    "created": "Created",
+    "saveFailed": "Failed to save",
+    "withdrawn": "Withdrawn",
+    "actionFailed": "Action failed",
+    "deleted": "Deleted",
+    "deleteFailed": "Failed to delete"
+  },
+  "confirm": {
+    "accept": "Confirm",
+    "reject": "Cancel",
+    "cancelScheduledMessage": "Cancel scheduled announcement #{id}?",
+    "withdrawMessage": "Withdraw announcement #{id}? It will stop being shown on the site immediately.",
+    "cancelScheduledHeader": "Cancel scheduled",
+    "withdrawHeader": "Withdraw announcement",
+    "deleteMessage": "Permanently delete announcement #{id}?",
+    "deleteHeader": "Delete announcement",
+    "delete": "Delete"
+  }
+}

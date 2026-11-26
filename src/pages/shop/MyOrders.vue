@@ -2,15 +2,15 @@
   <div class="myOrdersPage">
     <div v-if="!logined" class="loginPrompt">
       <i class="pi pi-lock"></i>
-      <h1>请先登录</h1>
-      <p>登录后即可查看订单</p>
-      <router-link to="/shop">返回萌购</router-link>
+      <h1>{{ $t('orders.login.title') }}</h1>
+      <p>{{ $t('orders.login.hint') }}</p>
+      <router-link to="/shop">{{ $t('orders.login.back') }}</router-link>
     </div>
 
     <template v-else>
       <header class="pageHead">
-        <h1 class="pageTitle">我的订单</h1>
-        <router-link class="groupOrdersLink" to="/orders/groups">我的拼团记录</router-link>
+        <h1 class="pageTitle">{{ $t('orders.title') }}</h1>
+        <router-link class="groupOrdersLink" to="/orders/groups">{{ $t('orders.groupRecords') }}</router-link>
       </header>
 
       <div v-if="orders.length" class="orderList">
@@ -22,7 +22,7 @@
           <div class="orderMain">
             <div class="orderProduct">
               <b>{{ o.product_title }}</b>
-              <span class="qty">x{{ o.quantity }} · {{ formatCoin(o.product_price) }}/件</span>
+              <span class="qty">{{ $t('orders.item', { quantity: o.quantity, price: formatCoin(o.product_price) }) }}</span>
             </div>
             <div class="orderSide">
               <b class="total">{{ formatCoin(o.total_price) }} MoeCoin</b>
@@ -32,17 +32,17 @@
               </div>
             </div>
           </div>
-          <div v-if="o.contact" class="orderContact">留言：{{ o.contact }}</div>
+          <div v-if="o.contact" class="orderContact">{{ $t('orders.contact', { contact: o.contact }) }}</div>
         </div>
       </div>
       <div v-else-if="!loading" class="emptyBox">
         <i class="pi pi-shopping-bag emptyIcon"></i>
-        <p>还没有订单，去萌购逛逛吧</p>
-        <router-link to="/shop" class="goShop">进入萌购 →</router-link>
+        <p>{{ $t('orders.empty') }}</p>
+        <router-link to="/shop" class="goShop">{{ $t('orders.goShop') }}</router-link>
       </div>
 
       <div class="pager" v-if="orders.length && orders.length < total">
-        <Button label="加载更多" text :loading="loading" @click="loadMore" />
+        <Button :label="$t('orders.loadMore')" text :loading="loading" @click="loadMore" />
       </div>
     </template>
   </div>
@@ -57,14 +57,7 @@ import { GetApi, GetToken } from '@/utils'
 
 const PAGE_SIZE = 20
 
-const PAY_LABELS = { pending: '待支付', paid: '已支付', refunded: '已退款' }
 const PAY_SEV = { pending: 'warn', paid: 'success', refunded: 'info' }
-const FULFILL_LABELS = {
-  pending_ship: '待发货',
-  shipped: '已发货',
-  done: '已完成',
-  cancelled: '已取消',
-}
 const FULFILL_SEV = {
   pending_ship: 'warn',
   shipped: 'info',
@@ -91,13 +84,15 @@ export default {
     formatCoin,
     formatTime,
     payLabel(o) {
-      return PAY_LABELS[o.payment_status] || o.payment_status
+      const key = `orders.payStatus.${o.payment_status}`
+      return this.$te(key) ? this.$t(key) : o.payment_status
     },
     paySeverity(o) {
       return PAY_SEV[o.payment_status] || 'secondary'
     },
     fulfillLabel(o) {
-      return FULFILL_LABELS[o.fulfillment_status] || o.fulfillment_status
+      const key = `orders.fulfillStatus.${o.fulfillment_status}`
+      return this.$te(key) ? this.$t(key) : o.fulfillment_status
     },
     fulfillSeverity(o) {
       return FULFILL_SEV[o.fulfillment_status] || 'secondary'

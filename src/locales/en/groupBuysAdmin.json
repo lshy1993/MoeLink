@@ -1,0 +1,68 @@
+{
+  "title": "Group Buy reviews & disputes",
+  "subtitle": "New Group Buys open only after approval; escrowed funds are released after the delivery link is approved. Reports must be verified by an admin.",
+  "refresh": "Refresh",
+  "tabs": {
+    "groups": "Group Buy review",
+    "cases": "Reports / Timeouts"
+  },
+  "group": {
+    "summary": "Organizer UID {uid} · {members}/{target} members · Total {price} MoeCoin",
+    "status": "Status: ",
+    "openCases": " · Open reports: {n}",
+    "open": "Open Group Buy",
+    "noDescription": "(No product description)",
+    "image": "Image: ",
+    "deliveryLink": "Delivery link: ",
+    "latestNote": "Latest note: ",
+    "deadline": "Deadline {date} · Price after deadline {price} MoeCoin",
+    "approve": "Approve",
+    "rejectRefund": "Reject & refund",
+    "approveDelivery": "Approve link & release funds",
+    "rejectDelivery": "Reject link, request update",
+    "empty": "No Group Buys yet"
+  },
+  "status": {
+    "pendingReview": "Pending review",
+    "open": "In progress",
+    "successful": "Succeeded · {delivery}",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "rejected": "Rejected",
+    "refunded": "Refunded"
+  },
+  "cases": {
+    "deliveryTimeout": "⏰ Delivery timeout",
+    "memberReport": "🚩 Member report",
+    "meta": "Organizer UID {creator} · Reporter {reporter} · {date}",
+    "system": "System",
+    "statusOpen": "Open",
+    "statusRefunded": "Refunded",
+    "statusDismissed": "Dismissed",
+    "currentLink": "Current link: ",
+    "resolution": "Resolution: ",
+    "dismiss": "Verified / Dismiss report",
+    "refund": "Rule for refund & refund in full",
+    "empty": "No reports or pending items"
+  },
+  "prompt": {
+    "note": "Enter a review/resolution note (optional)"
+  },
+  "confirm": {
+    "rejectGroup": "Reject Group Buy \"{title}\" and refund the organizer's prepayment?",
+    "approveDelivery": "Approve the delivery link of Group Buy \"{title}\" and release the escrowed funds?",
+    "refundAll": "Resolve the dispute of Group Buy \"{title}\" and fully refund all buyers? Funds already released will be recovered from the organizer's wallet."
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "loadFailedDetail": "Failed to load Group Buy review data",
+    "actionFailed": "Action failed",
+    "retryLater": "Please try again later",
+    "groupApproved": "Group Buy approved",
+    "groupRejected": "Rejected and refunded",
+    "deliveryApproved": "Delivery approved and funds released",
+    "deliveryRejected": "Link rejected; the organizer must update it",
+    "refunded": "Fully refunded",
+    "caseDismissed": "Report dismissed"
+  }
+}

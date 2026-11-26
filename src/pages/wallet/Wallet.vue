@@ -3,15 +3,15 @@
 
     <div v-if="!logined" class="loginPrompt">
       <i class="pi pi-wallet"></i>
-      <h1>请先登录</h1>
-      <p>登录后即可使用 MoeCoin 钱包</p>
-      <router-link to="/threads">回到讨论区</router-link>
+      <h1>{{ $t('wallet.login.title') }}</h1>
+      <p>{{ $t('wallet.login.desc') }}</p>
+      <router-link to="/threads">{{ $t('wallet.login.backToForum') }}</router-link>
     </div>
 
     <template v-else>
       <div class="pageTitleRow">
-        <h1 class="pageTitle">MoeCoin 钱包</h1>
-        <Button label="转账" icon="pi pi-send" @click="transferDialogVisible = true" />
+        <h1 class="pageTitle">{{ $t('wallet.title') }}</h1>
+        <Button :label="$t('wallet.transfer.button')" icon="pi pi-send" @click="transferDialogVisible = true" />
       </div>
 
       <!-- 余额 + 签到 -->
@@ -19,23 +19,27 @@
         <div class="balanceCard">
           <div class="coinIcon"><i class="pi pi-wallet"></i></div>
           <div class="balanceNum">{{ formatCoin(wallet.balance) }}</div>
-          <div class="balanceLabel">MoeCoin 余额</div>
+          <div class="balanceLabel">{{ $t('wallet.balance.label') }}</div>
           <div v-if="wallet.settings" class="limitLine">
-            今日已转出 {{ formatCoin(wallet.sent_today) }} / {{ wallet.settings.transfer_daily_limit || '不限' }}
-            · 本月 {{ formatCoin(wallet.sent_month) }} / {{ wallet.settings.transfer_monthly_limit || '不限' }}
+            {{ $t('wallet.balance.limitLine', {
+              todaySent: formatCoin(wallet.sent_today),
+              todayLimit: wallet.settings.transfer_daily_limit || $t('wallet.balance.unlimited'),
+              monthSent: formatCoin(wallet.sent_month),
+              monthLimit: wallet.settings.transfer_monthly_limit || $t('wallet.balance.unlimited'),
+            }) }}
           </div>
         </div>
 
         <div class="checkinCard" :class="{ done: wallet.checked_today }">
           <div class="checkinInfo">
-            <h2><i class="pi pi-calendar-plus"></i> 每日签到</h2>
+            <h2><i class="pi pi-calendar-plus"></i> {{ $t('wallet.checkin.title') }}</h2>
             <template v-if="!wallet.checked_today">
-              <p>连续签到奖励更多</p>
-              <Button label="立即签到" icon="pi pi-star" :loading="checkingIn" @click="doCheckin" />
+              <p>{{ $t('wallet.checkin.hint') }}</p>
+              <Button :label="$t('wallet.checkin.now')" icon="pi pi-star" :loading="checkingIn" @click="doCheckin" />
             </template>
             <template v-else>
               <Button
-                :label="`今天已签到 · 连续 ${wallet.last_streak || 0} 天`"
+                :label="$t('wallet.checkin.doneButton', { n: wallet.last_streak || 0 })"
                 icon="pi pi-calendar"
                 severity="success"
                 outlined
@@ -44,8 +48,11 @@
               />
             </template>
             <div v-if="wallet.settings" class="ruleLine">
-              奖励 = {{ wallet.settings.checkin_base_reward }} + 连击加成
-              （每天 +{{ wallet.settings.checkin_streak_bonus }}，封顶 {{ wallet.settings.checkin_streak_cap }} 天）
+              {{ $t('wallet.checkin.rule', {
+                base: wallet.settings.checkin_base_reward,
+                bonus: wallet.settings.checkin_streak_bonus,
+                cap: wallet.settings.checkin_streak_cap,
+              }) }}
             </div>
           </div>
         </div>
@@ -54,7 +61,7 @@
       <Dialog v-model:visible="checkinCalendarVisible" modal
         :style="{ width: 'min(380px, 92vw)' }">
         <div class="checkinCalendar">
-          <div class="calendarCaption"><i class="pi pi-check-circle"></i> 已签到日期</div>
+          <div class="calendarCaption"><i class="pi pi-check-circle"></i> {{ $t('wallet.checkin.calendarTitle') }}</div>
           <DatePicker inline :manualInput="false" :modelValue="null" @month-change="loadCheckinDates">
             <template #date="{ date }">
               <span class="calendarDay" :class="{ checked: isCheckedIn(date) }">
@@ -63,37 +70,37 @@
               </span>
             </template>
           </DatePicker>
-          <div class="calendarLegend"><span class="checkedDot"></span>已签到</div>
+          <div class="calendarLegend"><span class="checkedDot"></span>{{ $t('wallet.checkin.calendarLegend') }}</div>
         </div>
       </Dialog>
 
       <!-- 流水 -->
       <div class="card txCard">
-        <h2><i class="pi pi-list"></i> 收支明细</h2>
+        <h2><i class="pi pi-list"></i> {{ $t('wallet.tx.title') }}</h2>
         <div class="txSummary">
-          <div class="summaryIncome"><span>{{ summaryPrefix }}收入</span><strong>+{{ formatCoin(txSummary.income) }}</strong></div>
-          <div class="summaryExpense"><span>{{ summaryPrefix }}支出</span><strong>-{{ formatCoin(txSummary.expense) }}</strong></div>
+          <div class="summaryIncome"><span>{{ $t(timeGranularity === 'all' ? 'wallet.tx.incomeTotal' : 'wallet.tx.incomePeriod') }}</span><strong>+{{ formatCoin(txSummary.income) }}</strong></div>
+          <div class="summaryExpense"><span>{{ $t(timeGranularity === 'all' ? 'wallet.tx.expenseTotal' : 'wallet.tx.expensePeriod') }}</span><strong>-{{ formatCoin(txSummary.expense) }}</strong></div>
         </div>
-        <div class="txFilters" aria-label="按收支筛选">
+        <div class="txFilters" :aria-label="$t('wallet.tx.filterAria')">
           <Button v-for="filter in txFilters" :key="filter.value" :label="filter.label"
             :severity="txDirection === filter.value ? 'primary' : 'secondary'"
             :outlined="txDirection !== filter.value" size="small" @click="setTxDirection(filter.value)" />
           <Select v-model="timeGranularity" :options="timeGranularityOptions"
-            optionLabel="label" optionValue="value" aria-label="时间范围" class="timeGranularity"
+            optionLabel="label" optionValue="value" :aria-label="$t('wallet.tx.granularityAria')" class="timeGranularity"
             @change="setTimeGranularity" />
           <Select v-if="timeGranularity !== 'all'" v-model="selectedYear"
             :options="yearOptions" optionLabel="label" optionValue="value"
-            aria-label="年份" class="timeSelect" @change="setTimeFilter" />
+            :aria-label="$t('wallet.tx.yearAria')" class="timeSelect" @change="setTimeFilter" />
           <Select v-if="timeGranularity === 'month'" v-model="selectedMonth"
             :options="monthOptions" optionLabel="label" optionValue="value"
-            aria-label="月份" class="timeSelect" @change="setTimeFilter" />
+            :aria-label="$t('wallet.tx.monthAria')" class="timeSelect" @change="setTimeFilter" />
         </div>
         <div v-if="tx.length" class="txList">
           <div v-for="t in tx" :key="t.id" class="txRow">
             <div class="txMain">
               <Tag :value="txMeta(t.type).label" :severity="txMeta(t.type).severity" class="txTag" />
               <span class="txNote">{{ t.note || txMeta(t.type).label }}</span>
-              <span v-if="t.counterparty_uid" class="txParty">对方 UID {{ t.counterparty_uid }}</span>
+              <span v-if="t.counterparty_uid" class="txParty">{{ $t('wallet.tx.counterparty', { uid: t.counterparty_uid }) }}</span>
             </div>
             <div class="txSide">
               <b :class="t.amount >= 0 ? 'in' : 'out'">
@@ -104,27 +111,27 @@
           </div>
         </div>
         <div v-else-if="!loading" class="txEmpty">
-          {{ txDirection === 'all' ? '还没有收支记录，去签到赚第一枚 MoeCoin 吧' : '没有符合条件的收支记录' }}
+          {{ $t(txDirection === 'all' ? 'wallet.tx.emptyAll' : 'wallet.tx.emptyFiltered') }}
         </div>
         <div class="pager" v-if="tx.length && tx.length < total">
-          <Button label="加载更多" text :loading="loading" @click="loadMore" />
+          <Button :label="$t('wallet.tx.loadMore')" text :loading="loading" @click="loadMore" />
         </div>
       </div>
 
-      <Dialog v-model:visible="transferDialogVisible" modal header="转账给其他用户 🪙"
+      <Dialog v-model:visible="transferDialogVisible" modal :header="$t('wallet.transfer.dialogTitle')"
         :style="{ width: 'min(460px, 92vw)' }">
         <div class="transferForm">
-          <InputNumber v-model="transferForm.to_uid" placeholder="对方用户 UID" :useGrouping="false"
+          <InputNumber v-model="transferForm.to_uid" :placeholder="$t('wallet.transfer.toUid')" :useGrouping="false"
             class="w-full" />
-          <InputNumber v-model="transferForm.amount" placeholder="MoeCoin 数量" :min="1"
+          <InputNumber v-model="transferForm.amount" :placeholder="$t('wallet.transfer.amount')" :min="1"
             :useGrouping="false" class="w-full" />
           <InputText v-model="transferForm.message" class="w-full" maxlength="200"
-            placeholder="附言（可选，200 字以内）" />
-          <span v-if="myUid" class="transferHint">我的 UID：{{ myUid }}（对方可在个人资料中查看 UID）</span>
+            :placeholder="$t('wallet.transfer.message')" />
+          <span v-if="myUid" class="transferHint">{{ $t('wallet.transfer.myUid', { uid: myUid }) }}</span>
         </div>
         <template #footer>
-          <Button label="取消" severity="secondary" text @click="transferDialogVisible = false" />
-          <Button label="确认转账" icon="pi pi-send" :loading="transferring"
+          <Button :label="$t('wallet.transfer.cancel')" severity="secondary" text @click="transferDialogVisible = false" />
+          <Button :label="$t('wallet.transfer.confirm')" icon="pi pi-send" :loading="transferring"
             :disabled="!transferForm.to_uid || !transferForm.amount" @click="doTransfer" />
         </template>
       </Dialog>
@@ -180,21 +187,7 @@ export default {
       timeGranularity: 'all',
       selectedYear: new Date().getFullYear(),
       selectedMonth: new Date().getMonth() + 1,
-      timeGranularityOptions: [
-        { label: '全部时间', value: 'all' },
-        { label: '按月', value: 'month' },
-        { label: '按年', value: 'year' },
-      ],
-      monthOptions: Array.from({ length: 12 }, (_, i) => ({
-        label: `${i + 1}月`,
-        value: i + 1,
-      })),
       txSummary: { income: 0, expense: 0 },
-      txFilters: [
-        { label: '全部', value: 'all' },
-        { label: '收入', value: 'income' },
-        { label: '支出', value: 'expense' },
-      ],
       loading: false,
       checkingIn: false,
       checkinCalendarVisible: false,
@@ -215,15 +208,30 @@ export default {
     myUid() {
       return User.logined ? User.info.uid : null
     },
+    timeGranularityOptions() {
+      return ['all', 'month', 'year'].map((value) => ({
+        label: this.$t(`wallet.tx.granularity.${value}`),
+        value,
+      }))
+    },
+    monthOptions() {
+      return Array.from({ length: 12 }, (_, i) => ({
+        label: this.$t('wallet.tx.monthOption', { n: i + 1 }),
+        value: i + 1,
+      }))
+    },
+    txFilters() {
+      return ['all', 'income', 'expense'].map((value) => ({
+        label: this.$t(`wallet.tx.filters.${value}`),
+        value,
+      }))
+    },
     yearOptions() {
       const currentYear = new Date().getFullYear()
       return Array.from({ length: 20 }, (_, i) => ({
-        label: `${currentYear - i}年`,
+        label: this.$t('wallet.tx.yearOption', { n: currentYear - i }),
         value: currentYear - i,
       }))
-    },
-    summaryPrefix() {
-      return this.timeGranularity === 'all' ? '累计' : '期间'
     },
   },
   mounted() {
@@ -257,8 +265,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '签到日历加载失败',
+          summary: this.$t('wallet.toast.loadFailed'),
+          detail: this.$t('wallet.toast.calendarLoadFailed'),
           life: 3000,
         })
       } finally {
@@ -282,8 +290,8 @@ export default {
         }
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '钱包信息加载失败',
+          summary: this.$t('wallet.toast.loadFailed'),
+          detail: this.$t('wallet.toast.walletLoadFailed'),
           life: 3000,
         })
       }
@@ -313,8 +321,8 @@ export default {
         if (!(err.response && err.response.status === 401)) {
           this.toast.add({
             severity: 'error',
-            summary: '加载失败',
-            detail: '收支明细加载失败',
+            summary: this.$t('wallet.toast.loadFailed'),
+            detail: this.$t('wallet.toast.txLoadFailed'),
             life: 3000,
           })
         }
@@ -351,8 +359,8 @@ export default {
         const { reward, streak, balance } = res.data
         this.toast.add({
           severity: 'success',
-          summary: `签到成功 +${reward} MoeCoin`,
-          detail: `已连续签到 ${streak} 天`,
+          summary: this.$t('wallet.toast.checkinSuccess', { reward }),
+          detail: this.$t('wallet.toast.checkinStreak', { streak }),
           life: 3000,
         })
         this.wallet.balance = balance
@@ -367,14 +375,15 @@ export default {
           this.loadCheckinDates()
           this.toast.add({
             severity: 'info',
-            summary: '今天已经签到过了',
+            summary: this.$t('wallet.toast.alreadyCheckedIn'),
             life: 3000,
           })
         } else {
-          const msg = err.response?.data?.error || '签到失败'
+          const msg =
+            err.response?.data?.error || this.$t('wallet.toast.checkinFailed')
           this.toast.add({
             severity: 'error',
-            summary: '签到失败',
+            summary: this.$t('wallet.toast.checkinFailed'),
             detail: msg,
             life: 3000,
           })
@@ -397,8 +406,12 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: `已转账 ${this.transferForm.amount} MoeCoin`,
-          detail: `对方余额已到账，当前余额 ${res.data.balance}`,
+          summary: this.$t('wallet.toast.transferSuccess', {
+            amount: this.transferForm.amount,
+          }),
+          detail: this.$t('wallet.toast.transferSuccessDetail', {
+            balance: res.data.balance,
+          }),
           life: 3000,
         })
         this.transferForm = { to_uid: null, amount: null, message: '' }
@@ -407,10 +420,11 @@ export default {
         this.offset = 0
         this.load()
       } catch (err) {
-        const msg = err.response?.data?.error || '转账失败'
+        const msg =
+          err.response?.data?.error || this.$t('wallet.toast.transferFailed')
         this.toast.add({
           severity: 'error',
-          summary: '转账失败',
+          summary: this.$t('wallet.toast.transferFailed'),
           detail: msg,
           life: 4000,
         })

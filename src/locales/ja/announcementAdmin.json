@@ -1,0 +1,84 @@
+{
+  "title": "全体のお知らせ",
+  "hint": "ユーザーがフロントに入ると、現在有効なお知らせが自動でポップアップ表示されます（ユーザーごとに1件につき1回のみ）。通知ベルの先頭には常にこのお知らせが固定されます。複数のお知らせが同時に有効な場合は、最新の1件のみ表示され、残りは履歴になります。",
+  "tabs": {
+    "all": "すべて"
+  },
+  "status": {
+    "published": "公開中",
+    "scheduled": "予約中",
+    "history": "履歴",
+    "withdrawn": "取り下げ済み"
+  },
+  "kind": {
+    "text": "テキスト",
+    "image": "画像",
+    "imageTitle": "（画像）"
+  },
+  "columns": {
+    "type": "種類",
+    "content": "内容",
+    "status": "状態",
+    "publishAt": "公開日時",
+    "actions": "操作"
+  },
+  "actions": {
+    "create": "お知らせを作成",
+    "refresh": "更新",
+    "preview": "プレビュー",
+    "edit": "編集",
+    "cancelPublish": "公開をキャンセル",
+    "withdraw": "取り下げ",
+    "delete": "削除",
+    "cancel": "キャンセル"
+  },
+  "empty": "お知らせはありません",
+  "editor": {
+    "createTitle": "お知らせを作成",
+    "editTitle": "お知らせを編集 #{id}",
+    "type": "種類",
+    "kindText": "テキストのみ",
+    "kindImage": "画像のみ",
+    "remarkName": "メモ名（管理画面のみ表示）",
+    "titleLabel": "タイトル",
+    "body": "本文",
+    "image": "画像",
+    "imageHint": "PNG / JPEG / GIF / WebP、3MB まで",
+    "imageHintEdit": "PNG / JPEG / GIF / WebP、3MB まで。選択しない場合は元の画像を維持します",
+    "previewAlt": "プレビュー",
+    "publishMode": "公開方法",
+    "publishNow": "今すぐ公開",
+    "publishSchedule": "予約公開",
+    "alreadyPublished": "公開済みのため、公開日時は変更できません",
+    "saveChanges": "変更を保存",
+    "createScheduled": "予約お知らせを作成"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "loadFailedDetail": "お知らせ一覧の読み込みに失敗しました",
+    "imageTooLarge": "画像が大きすぎます",
+    "imageTooLargeDetail": "画像は 3MB 以下にしてください",
+    "selectPublishTime": "公開日時を選択してください",
+    "scheduleMustBeFuture": "予約公開の日時は未来にしてください",
+    "selectImage": "画像を選択してください",
+    "selectImageFirst": "先に画像を選択してください",
+    "saved": "保存しました",
+    "created": "作成しました",
+    "saveFailed": "保存に失敗しました",
+    "withdrawn": "取り下げました",
+    "actionFailed": "操作に失敗しました",
+    "deleted": "削除しました",
+    "deleteFailed": "削除に失敗しました"
+  },
+  "confirm": {
+    "accept": "確認",
+    "reject": "キャンセル",
+    "cancelScheduledMessage": "予約お知らせ #{id} をキャンセルしますか？",
+    "withdrawMessage": "お知らせ #{id} を取り下げますか？取り下げるとフロントでは直ちに表示されなくなります。",
+    "cancelScheduledHeader": "公開をキャンセル",
+    "withdrawHeader": "お知らせを取り下げ",
+    "deleteMessage": "お知らせ #{id} を完全に削除しますか？",
+    "deleteHeader": "お知らせを削除",
+    "delete": "削除"
+  }
+}

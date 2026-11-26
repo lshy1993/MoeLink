@@ -1,0 +1,150 @@
+{
+  "common": {
+    "title": "株式シミュレーター",
+    "buy": "買い",
+    "sell": "売り",
+    "depositWithdraw": "入金 / 出金",
+    "shares": "{n}株",
+    "wallet": "ウォレット {amount}",
+    "updatedAt": "{time} 更新"
+  },
+  "range": {
+    "1h": "1時間",
+    "1d": "1日",
+    "7d": "7日"
+  },
+  "volume": {
+    "yi": "{n}億",
+    "wan": "{n}万"
+  },
+  "status": {
+    "active": "取引中",
+    "halted": "取引停止中",
+    "delisted": "上場廃止",
+    "unknown": "不明"
+  },
+  "accountTx": {
+    "deposit": "入金",
+    "withdraw": "出金",
+    "buy": "株式購入",
+    "sell": "株式売却",
+    "other": "その他"
+  },
+  "cashTransfer": {
+    "title": "証券口座 · 入金 / 出金",
+    "deposit": "入金",
+    "withdraw": "出金",
+    "wallet": "MoeCoin ウォレット",
+    "account": "証券口座",
+    "amount": "金額（MoeCoin）",
+    "all": "全額",
+    "depositHint": "MoeCoin ウォレットから証券口座へ入金し、株式の売買に使えます。",
+    "withdrawHint": "証券口座から MoeCoin ウォレットへ戻します。売却代金もいつでも出金できます。",
+    "instantNote": "即時反映・手数料無料。",
+    "cancel": "キャンセル",
+    "confirmDeposit": "入金を確定",
+    "confirmWithdraw": "出金を確定",
+    "depositSuccess": "入金しました",
+    "withdrawSuccess": "出金しました",
+    "depositFailed": "入金に失敗しました",
+    "withdrawFailed": "出金に失敗しました"
+  },
+  "market": {
+    "subtitle": "MoeCoin で仮想株を売買 · あなたの売買が株価を実際に動かします · 10秒ごとに自動更新",
+    "summary": {
+      "totalAssets": "証券総資産",
+      "totalAssetsHint": "利用可能額 + 保有時価",
+      "available": "口座残高",
+      "availableHint": "証券口座の MoeCoin",
+      "marketValue": "保有時価",
+      "totalPnl": "累計損益",
+      "pnlHint": "評価損益 {unrealized} · 確定損益 {realized}"
+    },
+    "cashNote": "ウォレット残高 {amount} MoeCoin · 「入金 / 出金」からウォレットと証券口座の間で資金を移動できます",
+    "loginHint": "ログインすると入金・保有の確認・MoeCoin での株式売買ができます（右上の「ログイン / 新規登録」から）",
+    "quotes": {
+      "title": "相場",
+      "refreshing": "更新中…",
+      "holdBadge": "保有 {n}株",
+      "high": "高 {price}",
+      "low": "安 {price}",
+      "volume": "出来高 {volume}",
+      "loading": "相場を読み込み中…"
+    },
+    "holdings": {
+      "title": "保有銘柄",
+      "count": "{n} 銘柄",
+      "stock": "銘柄",
+      "held": "保有数",
+      "avgCost": "取得単価",
+      "price": "現在値",
+      "marketValue": "時価",
+      "unrealizedPnl": "評価損益",
+      "pct": "（{pct}）",
+      "trade": "取引",
+      "empty": "保有銘柄はまだありません。上の相場から選んでみましょう"
+    },
+    "trades": {
+      "title": "最近の約定",
+      "qty": "{shares}株 {'@'} {price}",
+      "empty": "約定履歴はまだありません"
+    },
+    "account": {
+      "title": "証券口座の入出金履歴",
+      "balance": "残高 {amount}",
+      "empty": "入出金履歴はありません。まず入金して取引を始めましょう"
+    }
+  },
+  "detail": {
+    "back": "← 株式シミュレーターに戻る",
+    "quoteHint": "MoeCoin / 株 · {updated}",
+    "stats": {
+      "prevClose": "前日終値",
+      "open": "始値",
+      "high": "高値",
+      "low": "安値",
+      "volume": "出来高",
+      "liquidity": "マーケットメイク深度",
+      "status": "状態"
+    },
+    "chart": {
+      "title": "チャート",
+      "empty": "チャートデータはありません",
+      "price": "価格",
+      "prevClose": "前日終値 {price}"
+    },
+    "trade": {
+      "title": "取引",
+      "price": "現在値",
+      "account": "証券口座",
+      "holding": "保有数",
+      "quantity": "数量（株）",
+      "estimateBuy": "概算コスト",
+      "estimateSell": "概算受取額",
+      "execPrice": "想定約定価格 {from} → {to}",
+      "confirmBuy": "買い注文を確定",
+      "confirmSell": "売り注文を確定",
+      "halted": "この銘柄は取引停止中です",
+      "noHolding": "保有がないため売却できません",
+      "insufficient": "証券口座の残高が不足しています。先に入金してください",
+      "rule": "約定価格には売買の影響が含まれます（1回あたり最大 ±5%）· 買えば割高、売れば割安 · 手数料無料",
+      "loginRequired": "右上の「ログイン / 新規登録」から取引してください",
+      "buySuccess": "買い注文が成立しました",
+      "sellSuccess": "売り注文が成立しました",
+      "failed": "取引に失敗しました",
+      "fillMoved": "{from} → {to} MoeCoin · {shares}株",
+      "fill": "{shares}株 {'@'} {price} MoeCoin"
+    },
+    "holding": {
+      "title": "保有銘柄",
+      "held": "保有数",
+      "avgCost": "取得単価",
+      "marketValue": "時価",
+      "unrealizedPnl": "評価損益"
+    },
+    "notFound": {
+      "message": "銘柄が存在しないか、上場廃止になりました",
+      "back": "相場に戻る"
+    }
+  }
+}

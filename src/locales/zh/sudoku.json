@@ -1,0 +1,45 @@
+{
+  "common": {
+    "player": "玩家",
+    "listSeparator": "、",
+    "solvedBy": "已由 {name} 完成",
+    "solvedByAt": "已由 {name} 完成 · {time}",
+    "zoomedInToFill": "放大后可填写"
+  },
+  "page": {
+    "title": "数独世界",
+    "subtitle": "所有玩家共享同一张巨大谱面 · 完成后永久锁定",
+    "online": "在线 {count}",
+    "chunk": "区块 {x}, {y}",
+    "jumpToChunk": "跳转区块",
+    "zoomOut": "缩小",
+    "zoomIn": "放大",
+    "resetView": "重置视角",
+    "goHome": "回到原点",
+    "hint": "点击空格后用键盘 1-9 或右下角键盘填写，0 / Backspace 清除。 滚轮缩放；中键或空格 + 左键拖拽地图，直接拖拽棋盘/空白也可以平移（移动超过 5px 才会进入拖拽）。 区块左上角显示正在做的玩家；绿色题目已被完成，悬停可看解题者和时间。"
+  },
+  "jump": {
+    "title": "跳转到区块",
+    "rangeHint": "坐标范围 -{radius} ~ {radius}",
+    "confirm": "跳转",
+    "cancel": "取消"
+  },
+  "pad": {
+    "givenLocked": "题目给定数字不可修改",
+    "loginToFill": "登录后可填写",
+    "chooseDigit": "选择数字",
+    "close": "关闭",
+    "erase": "清除"
+  },
+  "toast": {
+    "invalidChunk": "区块坐标无效",
+    "invalidChunkDetail": "请输入 -{radius} ~ {radius} 之间的整数",
+    "solved": "完成！",
+    "solvedDetail": "题目 #{id} 已被锁定",
+    "solvedByOthers": "这道题刚被其他玩家完成",
+    "notSolved": "盘面还有错误",
+    "notSolvedDetail": "检查红色冲突数字后再试",
+    "submitFailed": "提交失败",
+    "loginFirst": "请先登录"
+  }
+}

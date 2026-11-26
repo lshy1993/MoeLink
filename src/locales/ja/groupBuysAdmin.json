@@ -1,0 +1,68 @@
+{
+  "title": "グループ購入の審査とトラブル対応",
+  "subtitle": "新しいグループ購入は審査通過後に公開されます。配布リンクの審査通過後にエスクロー資金が支払われます。通報は管理者の確認が必要です。",
+  "refresh": "更新",
+  "tabs": {
+    "groups": "グループ購入の審査",
+    "cases": "通報 / 期限切れ"
+  },
+  "group": {
+    "summary": "開始者 UID {uid} · {members}/{target} 人 · 合計 {price} MoeCoin",
+    "status": "状態：",
+    "openCases": " · 未処理の通報 {n}",
+    "open": "グループ購入を開く",
+    "noDescription": "（商品説明なし）",
+    "image": "画像：",
+    "deliveryLink": "配布リンク：",
+    "latestNote": "最新のメモ：",
+    "deadline": "締切 {date} · 締切後の価格 {price} MoeCoin",
+    "approve": "承認",
+    "rejectRefund": "却下して返金",
+    "approveDelivery": "リンクを承認して支払い",
+    "rejectDelivery": "リンクを却下して更新を依頼",
+    "empty": "グループ購入の記録はありません"
+  },
+  "status": {
+    "pendingReview": "審査待ち",
+    "open": "募集中",
+    "successful": "成立 · {delivery}",
+    "failed": "不成立",
+    "cancelled": "キャンセル済み",
+    "rejected": "審査却下",
+    "refunded": "返金済み"
+  },
+  "cases": {
+    "deliveryTimeout": "⏰ 配布期限切れ",
+    "memberReport": "🚩 メンバーからの通報",
+    "meta": "開始者 UID {creator} · 通報者 {reporter} · {date}",
+    "system": "システム",
+    "statusOpen": "未処理",
+    "statusRefunded": "返金済み",
+    "statusDismissed": "却下済み",
+    "currentLink": "現在のリンク：",
+    "resolution": "対応記録：",
+    "dismiss": "確認済み / 通報を却下",
+    "refund": "返金対象と判定して全額返金",
+    "empty": "通報や未処理の案件はありません"
+  },
+  "prompt": {
+    "note": "審査・対応メモを入力してください（任意）"
+  },
+  "confirm": {
+    "rejectGroup": "グループ購入「{title}」を却下し、開始者の前払い金を返金しますか？",
+    "approveDelivery": "グループ購入「{title}」の配布リンクを承認し、エスクロー資金を支払いますか？",
+    "refundAll": "グループ購入「{title}」のトラブルを処理し、全購入者に全額返金しますか？支払い済みの分は開始者のウォレットから回収されます。"
+  },
+  "toast": {
+    "loadFailed": "読み込みに失敗しました",
+    "loadFailedDetail": "グループ購入の審査情報の読み込みに失敗しました",
+    "actionFailed": "操作に失敗しました",
+    "retryLater": "しばらくしてからもう一度お試しください",
+    "groupApproved": "グループ購入を承認しました",
+    "groupRejected": "却下して返金しました",
+    "deliveryApproved": "配布を承認し、支払いました",
+    "deliveryRejected": "リンクを却下しました。開始者による更新が必要です",
+    "refunded": "全額返金しました",
+    "caseDismissed": "通報を却下しました"
+  }
+}

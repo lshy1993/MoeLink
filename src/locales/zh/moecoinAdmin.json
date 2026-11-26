@@ -1,0 +1,57 @@
+{
+  "stats": {
+    "totalSupply": "MoeCoin 总发行量",
+    "wallets": "钱包数",
+    "checkinsToday": "今日签到",
+    "tipsToday": "今日打赏额",
+    "transfersToday": "今日转账额"
+  },
+  "settings": {
+    "title": "签到与限额参数",
+    "save": "保存参数",
+    "unlimited": "不限",
+    "hint": "当前签到最大单日收益约 {maxReward} MoeCoin；普通用户每日最多转出 {daily}、每月 {monthly}（管理员不受限）。",
+    "fields": {
+      "checkin_base_reward": "签到基础奖励",
+      "checkin_streak_bonus": "连击每天额外奖励",
+      "checkin_streak_cap": "连击加成封顶天数",
+      "transfer_daily_limit": "每日转出上限（0=不限）",
+      "transfer_monthly_limit": "每月转出上限（0=不限）",
+      "transfer_min": "单笔转账最小值",
+      "tip_min": "单次打赏最小值",
+      "bounty_min": "悬赏发帖下限",
+      "initial_bonus": "新用户钱包礼包"
+    }
+  },
+  "grant": {
+    "title": "发放 / 扣减 MoeCoin",
+    "desc": "管理员操作不受任何限额约束；金额为负数即扣减（余额不足会失败）。",
+    "targetUid": "目标用户 UID",
+    "amount": "金额（可负）",
+    "note": "备注",
+    "notePlaceholder": "操作原因（可选）",
+    "confirm": "确认操作",
+    "confirmGrant": "确认发放",
+    "confirmDeduct": "确认扣减"
+  },
+  "tx": {
+    "title": "最近流水（全部用户）",
+    "time": "时间",
+    "user": "用户",
+    "type": "类型",
+    "amount": "金额",
+    "balance": "余额",
+    "counterparty": "对方",
+    "note": "备注"
+  },
+  "toast": {
+    "loadFailed": "加载失败",
+    "settingsLoadFailed": "参数加载失败",
+    "txLoadFailed": "流水加载失败",
+    "settingsSaved": "参数已保存",
+    "saveFailed": "保存失败",
+    "grantSuccess": "操作成功",
+    "grantDetail": "UID {uid} 余额现为 {balance} MoeCoin",
+    "actionFailed": "操作失败"
+  }
+}

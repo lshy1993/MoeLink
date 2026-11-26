@@ -1,10 +1,10 @@
 <template>
   <div class="manageWrap">
-    <router-link to="/blog" class="back">← 返回博客</router-link>
+    <router-link to="/blog" class="back">{{ $t('blog.manage.back') }}</router-link>
     <div v-if="logined">
-      <BlogAdmin base="/blog" scope="mine" heading="博客文章" />
+      <BlogAdmin base="/blog" scope="mine" :heading="$t('blog.manage.heading')" />
     </div>
-    <p v-else class="hint">请先登录后再写文章。</p>
+    <p v-else class="hint">{{ $t('blog.manage.loginHint') }}</p>
   </div>
 </template>
 

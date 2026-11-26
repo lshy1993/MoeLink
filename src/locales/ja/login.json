@@ -1,0 +1,18 @@
+{
+  "email": "メールアドレス",
+  "password": "パスワード",
+  "emailPlaceholder": "メールアドレス",
+  "passwordPlaceholder": "パスワード",
+  "signUp": "新規登録",
+  "logIn": "ログイン",
+  "signUpOrLogIn": "新規登録 / ログイン",
+  "orThirdParty": "または外部アカウントで",
+  "withGoogle": "Google でログイン",
+  "withGitHub": "GitHub でログイン",
+  "errors": {
+    "emailRequired": "メールアドレスを入力してください",
+    "emailInvalid": "メールアドレスの形式が正しくありません",
+    "passwordRequired": "パスワードを入力してください",
+    "passwordTooShort": "パスワードが短すぎます"
+  }
+}

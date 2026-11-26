@@ -1,0 +1,118 @@
+{
+  "tabs": {
+    "products": "🛍️ Products",
+    "orders": "📦 Orders",
+    "settings": "⚙️ Settings"
+  },
+  "stats": {
+    "products": "Products ({published} listed)",
+    "orders": "Total orders",
+    "pendingShip": "To ship",
+    "revenueTotal": "Total revenue",
+    "revenueToday": "Revenue today"
+  },
+  "products": {
+    "title": "All products",
+    "new": "List new product",
+    "product": "Product",
+    "price": "Price",
+    "stock": "Stock",
+    "unlimited": "Unlimited",
+    "sold": "Sold",
+    "status": "Status",
+    "actions": "Actions",
+    "edit": "Edit",
+    "publish": "List",
+    "archive": "Unlist",
+    "delete": "Delete"
+  },
+  "productStatus": {
+    "published": "Listed",
+    "draft": "Draft",
+    "archived": "Unlisted"
+  },
+  "statusOptions": {
+    "draft": "Draft",
+    "published": "Listed",
+    "archived": "Unlisted"
+  },
+  "dialog": {
+    "editTitle": "Edit product #{id}",
+    "titlePlaceholder": "Product name",
+    "emojiPlaceholder": "Cover emoji",
+    "pricePlaceholder": "Price (MoeCoin)",
+    "stockPlaceholder": "Stock (-1 = unlimited)",
+    "imagePlaceholder": "Image URL (optional, emoji cover is used if empty)",
+    "detailLabel": "Product details (Markdown)",
+    "contentPlaceholder": "# Product description\n\n**Material**, size, shipping notes, etc.",
+    "preview": "Preview",
+    "previewEmpty": "Type Markdown to see a live preview",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "create": "Create product"
+  },
+  "orders": {
+    "title": "Orders",
+    "allStatuses": "All statuses",
+    "orderNo": "Order no.",
+    "buyer": "Buyer",
+    "product": "Product",
+    "amount": "Amount",
+    "payment": "Payment",
+    "fulfillment": "Fulfillment",
+    "createdAt": "Ordered",
+    "actions": "Actions",
+    "ship": "Ship",
+    "complete": "Complete",
+    "refund": "Refund"
+  },
+  "payment": {
+    "paid": "Paid",
+    "refunded": "Refunded",
+    "pending": "Unpaid"
+  },
+  "fulfillment": {
+    "pending_ship": "To ship",
+    "shipped": "Shipped",
+    "done": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "settings": {
+    "title": "Moe Shop settings",
+    "revenueUid": "Revenue account UID",
+    "hint": "All product sales revenue (MoeCoin) goes to this account's wallet; refunds are also deducted from it.",
+    "save": "Save settings"
+  },
+  "confirm": {
+    "deleteHeader": "Delete product",
+    "deleteMessage": "Permanently delete \"{title}\"? Past orders will keep a snapshot of the product.",
+    "refundHeader": "Refund order",
+    "refundMessage": "Refund order {orderNo}? ({amount} MoeCoin will be returned to buyer UID {uid} and stock will be restored)",
+    "refundAccept": "Confirm refund"
+  },
+  "toast": {
+    "loadFailed": "Failed to load",
+    "productsLoadFailed": "Failed to load the product list",
+    "ordersLoadFailed": "Failed to load orders",
+    "productUpdated": "Product updated",
+    "productCreated": "Product created",
+    "saveFailed": "Failed to save",
+    "status": {
+      "published": "Listed",
+      "archived": "Unlisted"
+    },
+    "statusFailed": {
+      "published": "Failed to list",
+      "archived": "Failed to unlist"
+    },
+    "deleted": "Deleted",
+    "deleteFailed": "Failed to delete",
+    "shipped": "Shipped",
+    "shipFailed": "Failed to ship",
+    "actionFailed": "Action failed",
+    "orderCompleted": "Order completed",
+    "refunded": "Refunded",
+    "refundFailed": "Failed to refund",
+    "settingsSaved": "Settings saved"
+  }
+}

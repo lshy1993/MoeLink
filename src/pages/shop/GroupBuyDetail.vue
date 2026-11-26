@@ -1,6 +1,6 @@
 <template>
   <div class="detailPage">
-    <router-link class="backLink" to="/shop">← 返回萌购</router-link>
+    <router-link class="backLink" to="/shop">{{ $t('groupBuy.common.backToShop') }}</router-link>
     <div v-if="group" class="detailCard">
       <div class="hero">
         <img v-if="group.image_url" :src="group.image_url" :alt="group.title">
@@ -11,54 +11,54 @@
           <h1>{{ group.title }}</h1>
           <Tag :value="statusLabel" :severity="statusSeverity" />
         </div>
-        <p class="description">{{ group.description || '发起者尚未填写商品介绍。' }}</p>
+        <p class="description">{{ group.description || $t('groupBuy.detail.noDescription') }}</p>
         <div class="stats">
-          <div><span>拼团总价</span><b>{{ formatCoin(group.total_price) }} MoeCoin</b></div>
-          <div><span>目标人数（含发起者）</span><b>{{ group.member_count }} / {{ group.target_count }}</b></div>
-          <div><span>截止时间</span><b>{{ formatDate(group.expires_at) }}</b></div>
-          <div><span>截止后单独购买</span><b>{{ formatCoin(group.late_price) }} MoeCoin</b></div>
+          <div><span>{{ $t('groupBuy.detail.totalPrice') }}</span><b>{{ formatCoin(group.total_price) }} MoeCoin</b></div>
+          <div><span>{{ $t('groupBuy.detail.target') }}</span><b>{{ group.member_count }} / {{ group.target_count }}</b></div>
+          <div><span>{{ $t('groupBuy.detail.deadline') }}</span><b>{{ formatDate(group.expires_at) }}</b></div>
+          <div><span>{{ $t('groupBuy.detail.latePrice') }}</span><b>{{ formatCoin(group.late_price) }} MoeCoin</b></div>
         </div>
         <ProgressBar :value="progress" :showValue="false" />
-        <div class="explain">每位成员先预付 {{ formatCoin(contribution) }} MoeCoin；达标后按实际人数结算，未达标全额退款。</div>
+        <div class="explain">{{ $t('groupBuy.detail.explain', { amount: formatCoin(contribution) }) }}</div>
 
         <div v-if="group.delivery_status === 'approved' && group.delivery_url && group.is_member" class="deliveryBox">
-          <b>共用分发链接（仅拼团成员可见）</b>
+          <b>{{ $t('groupBuy.detail.deliveryTitle') }}</b>
           <a :href="group.delivery_url" target="_blank" rel="noopener noreferrer">{{ group.delivery_url }}</a>
         </div>
         <div v-else-if="group.status === 'successful'" class="deliveryBox pending">
-          发起者尚未提交并通过管理员审核分发链接。
-          <span v-if="group.delivery_deadline_at">提交期限：{{ formatDate(group.delivery_deadline_at) }}</span>
+          {{ $t('groupBuy.detail.deliveryPending') }}
+          <span v-if="group.delivery_deadline_at">{{ $t('groupBuy.detail.deliveryDeadline', { time: formatDate(group.delivery_deadline_at) }) }}</span>
         </div>
         <div class="actions">
           <Button v-if="group.status === 'open' && new Date(group.expires_at) > new Date() && !group.is_member && !isCreator"
-            label="参加拼团" icon="pi pi-users" :loading="busy" @click="join" />
+            :label="$t('groupBuy.detail.join')" icon="pi pi-users" :loading="busy" @click="join" />
           <Button v-if="group.status === 'successful' && !isCreator && !group.has_late_purchase"
-            :label="`单独购买 · ${formatCoin(group.late_price)} MoeCoin`" icon="pi pi-shopping-cart"
+            :label="$t('groupBuy.detail.buyLate', { price: formatCoin(group.late_price) })" icon="pi pi-shopping-cart"
             :loading="busy" @click="buyAfterDeadline" />
           <Button v-if="isCreator && ['pending_review', 'open'].includes(group.status)"
-            label="取消拼团并退款" severity="danger" outlined :loading="busy" @click="cancel" />
+            :label="$t('groupBuy.detail.cancel')" severity="danger" outlined :loading="busy" @click="cancel" />
         </div>
 
         <div v-if="isCreator && group.status === 'successful' && ['waiting_link', 'approved'].includes(group.delivery_status)" class="linkForm">
-          <label>共用分发链接</label>
+          <label>{{ $t('groupBuy.detail.linkLabel') }}</label>
           <div class="linkRow">
             <InputText v-model="deliveryUrl" placeholder="https://..." maxlength="1000" />
-            <Button label="提交管理员审核" :loading="busy" @click="submitLink" />
+            <Button :label="$t('groupBuy.detail.linkSubmit')" :loading="busy" @click="submitLink" />
           </div>
-          <small>审核通过后托管款才会发放；链接失效时可在此更新。</small>
+          <small>{{ $t('groupBuy.detail.linkHint') }}</small>
         </div>
 
         <div v-if="group.is_member && group.status === 'successful'" class="reportForm">
-          <label>分发问题举报</label>
+          <label>{{ $t('groupBuy.detail.reportLabel') }}</label>
           <div class="linkRow">
-            <InputText v-model="reportReason" maxlength="2000" placeholder="说明链接失效或分发问题（至少 5 个字符）" />
-            <Button label="提交举报" severity="warn" outlined :loading="busy" @click="report" />
+            <InputText v-model="reportReason" maxlength="2000" :placeholder="$t('groupBuy.detail.reportPlaceholder')" />
+            <Button :label="$t('groupBuy.detail.reportSubmit')" severity="warn" outlined :loading="busy" @click="report" />
           </div>
-          <small>举报将交由管理员核实；待处理期间不会向发起者放款。</small>
+          <small>{{ $t('groupBuy.detail.reportHint') }}</small>
         </div>
       </div>
     </div>
-    <div v-else-if="!loading" class="notFound">拼团不存在或暂不可见</div>
+    <div v-else-if="!loading" class="notFound">{{ $t('groupBuy.detail.notFound') }}</div>
   </div>
 </template>
 
@@ -69,6 +69,7 @@ import InputText from 'primevue/inputtext'
 import ProgressBar from 'primevue/progressbar'
 import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
+import { localeTag } from '@/i18n'
 import { formatCoin } from '@/pages/wallet/shared'
 import { GetApi, GetToken } from '@/utils'
 
@@ -112,17 +113,8 @@ export default {
     },
     statusLabel() {
       if (!this.group) return ''
-      return (
-        {
-          open: '进行中',
-          successful: '已成团',
-          failed: '未成团',
-          cancelled: '已取消',
-          rejected: '未通过审核',
-          refunded: '已退款',
-          pending_review: '待管理员审核',
-        }[this.group.status] || this.group.status
-      )
+      const key = `groupBuy.detail.status.${this.group.status}`
+      return this.$te(key) ? this.$t(key) : this.group.status
     },
     statusSeverity() {
       return this.group?.status === 'open'
@@ -158,14 +150,14 @@ export default {
       }
     },
     formatDate(value) {
-      return value ? new Date(value).toLocaleString('zh-CN') : '—'
+      return value ? new Date(value).toLocaleString(localeTag.value) : '—'
     },
     async perform(action, message) {
       if (!GetToken()) {
         this.toast.add({
           severity: 'warn',
-          summary: '请先登录',
-          detail: '登录后才能操作拼团',
+          summary: this.$t('groupBuy.detail.loginFirst'),
+          detail: this.$t('groupBuy.detail.loginToAct'),
           life: 3000,
         })
         return
@@ -178,8 +170,9 @@ export default {
       } catch (err) {
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
-          detail: err.response?.data?.error || '请稍后重试',
+          summary: this.$t('groupBuy.detail.actionFailed'),
+          detail:
+            err.response?.data?.error || this.$t('groupBuy.common.retryLater'),
           life: 3500,
         })
       } finally {
@@ -194,7 +187,7 @@ export default {
             {},
             { headers: this.headers() },
           ),
-        '已参加拼团',
+        this.$t('groupBuy.detail.joined'),
       )
     },
     buyAfterDeadline() {
@@ -205,7 +198,7 @@ export default {
             {},
             { headers: this.headers() },
           ),
-        '已购买，款项暂存并等待分发审核',
+        this.$t('groupBuy.detail.boughtLate'),
       )
     },
     cancel() {
@@ -216,7 +209,7 @@ export default {
             {},
             { headers: this.headers() },
           ),
-        '拼团已取消并退款',
+        this.$t('groupBuy.detail.cancelled'),
       )
     },
     submitLink() {
@@ -227,7 +220,7 @@ export default {
             { delivery_url: this.deliveryUrl },
             { headers: this.headers() },
           ),
-        '链接已提交管理员审核',
+        this.$t('groupBuy.detail.linkSubmitted'),
       )
     },
     report() {
@@ -238,7 +231,7 @@ export default {
             { reason: this.reportReason },
             { headers: this.headers() },
           ),
-        '举报已提交，等待管理员核实',
+        this.$t('groupBuy.detail.reportSubmitted'),
       )
     },
   },

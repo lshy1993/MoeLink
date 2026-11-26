@@ -2,15 +2,15 @@
   <div class="stockPage">
     <header class="pageHead">
       <div>
-        <h1>模拟股市 <small class="enName">MoeStock</small></h1>
-        <p>用 MoeCoin 交易虚拟股票 · 你的买卖会真实推动股价 · 页面每 10 秒刷新</p>
+        <h1>{{ $t('stocks.common.title') }} <small class="enName">MoeStock</small></h1>
+        <p>{{ $t('stocks.market.subtitle') }}</p>
       </div>
       <div v-if="logined" class="headActions">
         <button class="cashBtn" @click="transferOpen = true">
-          <i class="pi pi-arrow-right-arrow-left"></i> 入金 / 出金
+          <i class="pi pi-arrow-right-arrow-left"></i> {{ $t('stocks.common.depositWithdraw') }}
         </button>
         <router-link class="walletChip" to="/wallet">
-          <i class="pi pi-wallet"></i>钱包 {{ formatCoin(portfolio.wallet_balance) }}
+          <i class="pi pi-wallet"></i>{{ $t('stocks.common.wallet', { amount: formatCoin(portfolio.wallet_balance) }) }}
         </router-link>
       </div>
     </header>
@@ -18,41 +18,46 @@
     <!-- 资产总览 -->
     <div v-if="logined" class="summaryGrid">
       <div class="summaryCard">
-        <span class="sLabel">证券总资产</span>
+        <span class="sLabel">{{ $t('stocks.market.summary.totalAssets') }}</span>
         <strong>{{ formatCoin(portfolio.securities_assets) }}</strong>
-        <small>可用 + 持仓市值</small>
+        <small>{{ $t('stocks.market.summary.totalAssetsHint') }}</small>
       </div>
       <div class="summaryCard">
-        <span class="sLabel">账户可用</span>
+        <span class="sLabel">{{ $t('stocks.market.summary.available') }}</span>
         <strong>{{ formatCoin(portfolio.account_balance) }}</strong>
-        <small>证券账户 MoeCoin</small>
+        <small>{{ $t('stocks.market.summary.availableHint') }}</small>
       </div>
       <div class="summaryCard">
-        <span class="sLabel">持仓市值</span>
+        <span class="sLabel">{{ $t('stocks.market.summary.marketValue') }}</span>
         <strong>{{ formatCoin(portfolio.total_market_value) }}</strong>
         <small>MoeCoin</small>
       </div>
       <div class="summaryCard" :class="changeClass(portfolio.total_pnl)">
-        <span class="sLabel">累计盈亏</span>
+        <span class="sLabel">{{ $t('stocks.market.summary.totalPnl') }}</span>
         <strong>{{ signed(portfolio.total_pnl) }}</strong>
         <small>
-          浮动 {{ signed(portfolio.unrealized_pnl) }} · 已实现 {{ signed(portfolio.realized_pnl) }}
+          {{
+            $t('stocks.market.summary.pnlHint', {
+              unrealized: signed(portfolio.unrealized_pnl),
+              realized: signed(portfolio.realized_pnl),
+            })
+          }}
         </small>
       </div>
     </div>
     <p v-if="logined" class="cashNote">
-      钱包余额 {{ formatCoin(portfolio.wallet_balance) }} MoeCoin · 点击「入金 / 出金」在钱包与证券账户之间划转
+      {{ $t('stocks.market.cashNote', { amount: formatCoin(portfolio.wallet_balance) }) }}
     </p>
     <div v-else class="loginHint">
       <i class="pi pi-lock"></i>
-      <span>登录后即可入金、查看持仓并用 MoeCoin 买卖股票（点击右上角「登录 / 注册」）</span>
+      <span>{{ $t('stocks.market.loginHint') }}</span>
     </div>
 
     <!-- 行情 -->
     <section class="panel">
       <div class="panelHead">
-        <h2><i class="pi pi-chart-line"></i> 行情</h2>
-        <span class="refreshHint">{{ refreshing ? '刷新中…' : lastUpdated }}</span>
+        <h2><i class="pi pi-chart-line"></i> {{ $t('stocks.market.quotes.title') }}</h2>
+        <span class="refreshHint">{{ refreshing ? $t('stocks.market.quotes.refreshing') : lastUpdatedText }}</span>
       </div>
 
       <div v-if="stocks.length" class="stockGrid">
@@ -63,41 +68,41 @@
               <b>{{ s.name }}</b>
               <span class="symbol">{{ s.symbol }}</span>
             </div>
-            <span v-if="holdingMap[s.id]" class="holdBadge">持 {{ holdingMap[s.id].shares }} 股</span>
+            <span v-if="holdingMap[s.id]" class="holdBadge">{{ $t('stocks.market.quotes.holdBadge', { n: holdingMap[s.id].shares }) }}</span>
           </div>
           <div class="quoteRow" :class="changeClass(s.change)">
             <strong>{{ formatCoin(s.price) }}</strong>
             <span class="change">{{ signed(s.change) }} · {{ signedPct(s.change_pct) }}</span>
           </div>
           <div class="stockMeta">
-            <span>高 {{ formatCoin(s.high) }}</span>
-            <span>低 {{ formatCoin(s.low) }}</span>
-            <span>量 {{ formatVolume(s.volume) }}</span>
+            <span>{{ $t('stocks.market.quotes.high', { price: formatCoin(s.high) }) }}</span>
+            <span>{{ $t('stocks.market.quotes.low', { price: formatCoin(s.low) }) }}</span>
+            <span>{{ $t('stocks.market.quotes.volume', { volume: formatVolume(s.volume) }) }}</span>
           </div>
         </router-link>
       </div>
       <div v-else class="emptyBox">
         <i class="pi pi-spin pi-spinner emptyIcon"></i>
-        <p>行情加载中…</p>
+        <p>{{ $t('stocks.market.quotes.loading') }}</p>
       </div>
     </section>
 
     <!-- 我的持仓 -->
     <section v-if="logined" class="panel">
       <div class="panelHead">
-        <h2><i class="pi pi-briefcase"></i> 我的持仓</h2>
-        <span class="refreshHint">{{ portfolio.positions.length }} 只</span>
+        <h2><i class="pi pi-briefcase"></i> {{ $t('stocks.market.holdings.title') }}</h2>
+        <span class="refreshHint">{{ $t('stocks.market.holdings.count', { n: portfolio.positions.length }) }}</span>
       </div>
       <div v-if="portfolio.positions.length" class="tableWrap">
         <table class="dataTable">
           <thead>
             <tr>
-              <th>股票</th>
-              <th>持有</th>
-              <th>成本价</th>
-              <th>现价</th>
-              <th>市值</th>
-              <th>浮动盈亏</th>
+              <th>{{ $t('stocks.market.holdings.stock') }}</th>
+              <th>{{ $t('stocks.market.holdings.held') }}</th>
+              <th>{{ $t('stocks.market.holdings.avgCost') }}</th>
+              <th>{{ $t('stocks.market.holdings.price') }}</th>
+              <th>{{ $t('stocks.market.holdings.marketValue') }}</th>
+              <th>{{ $t('stocks.market.holdings.unrealizedPnl') }}</th>
               <th></th>
             </tr>
           </thead>
@@ -110,16 +115,16 @@
                   <small>{{ p.symbol }}</small>
                 </router-link>
               </td>
-              <td>{{ p.shares }} 股</td>
+              <td>{{ $t('stocks.common.shares', { n: p.shares }) }}</td>
               <td>{{ p.avg_cost }}</td>
               <td>{{ formatCoin(p.price) }}</td>
               <td>{{ formatCoin(p.market_value) }}</td>
               <td :class="changeClass(p.unrealized_pnl)">
                 {{ signed(p.unrealized_pnl) }}
-                <small>（{{ signedPct(p.unrealized_pct) }}）</small>
+                <small>{{ $t('stocks.market.holdings.pct', { pct: signedPct(p.unrealized_pct) }) }}</small>
               </td>
               <td>
-                <router-link class="tradeLink" :to="`/stocks/${p.stock_id}`">交易</router-link>
+                <router-link class="tradeLink" :to="`/stocks/${p.stock_id}`">{{ $t('stocks.market.holdings.trade') }}</router-link>
               </td>
             </tr>
           </tbody>
@@ -127,22 +132,26 @@
       </div>
       <div v-else class="emptyBox">
         <i class="pi pi-briefcase emptyIcon"></i>
-        <p>还没有持仓，去上面的行情里挑一只吧</p>
+        <p>{{ $t('stocks.market.holdings.empty') }}</p>
       </div>
     </section>
 
     <!-- 最近成交 -->
     <section v-if="logined" class="panel">
       <div class="panelHead">
-        <h2><i class="pi pi-history"></i> 最近成交</h2>
+        <h2><i class="pi pi-history"></i> {{ $t('stocks.market.trades.title') }}</h2>
       </div>
       <div v-if="trades.length" class="tradeList">
         <div v-for="t in trades" :key="t.id" class="tradeRow">
-          <span class="sideTag" :class="t.side">{{ t.side === 'buy' ? '买入' : '卖出' }}</span>
+          <span class="sideTag" :class="t.side">{{
+            t.side === 'buy' ? $t('stocks.common.buy') : $t('stocks.common.sell')
+          }}</span>
           <span class="tradeName">
             {{ t.stock_name }} <small>{{ t.stock_symbol }}</small>
           </span>
-          <span class="tradeQty">{{ t.shares }} 股 @ {{ formatCoin(t.price) }}</span>
+          <span class="tradeQty">{{
+            $t('stocks.market.trades.qty', { shares: t.shares, price: formatCoin(t.price) })
+          }}</span>
           <span class="tradeAmount" :class="t.side">
             {{ t.side === 'buy' ? '-' : '+' }}{{ formatCoin(t.total) }}
           </span>
@@ -151,20 +160,22 @@
       </div>
       <div v-else class="emptyBox">
         <i class="pi pi-history emptyIcon"></i>
-        <p>还没有成交记录</p>
+        <p>{{ $t('stocks.market.trades.empty') }}</p>
       </div>
     </section>
 
     <!-- 证券账户流水 -->
     <section v-if="logined" class="panel">
       <div class="panelHead">
-        <h2><i class="pi pi-wallet"></i> 证券账户流水</h2>
+        <h2><i class="pi pi-wallet"></i> {{ $t('stocks.market.account.title') }}</h2>
       </div>
       <div v-if="accountTx.length" class="tradeList">
         <div v-for="t in accountTx" :key="t.id" class="tradeRow">
           <span class="sideTag" :class="accountTxClass(t.type)">{{ accountTxLabel(t.type) }}</span>
           <span class="tradeName">{{ t.note || accountTxLabel(t.type) }}</span>
-          <span class="tradeQty">余额 {{ formatCoin(t.balance_after) }}</span>
+          <span class="tradeQty">{{
+            $t('stocks.market.account.balance', { amount: formatCoin(t.balance_after) })
+          }}</span>
           <span class="tradeAmount" :class="t.amount >= 0 ? 'sell' : 'buy'">
             {{ t.amount >= 0 ? '+' : '' }}{{ formatCoin(t.amount) }}
           </span>
@@ -173,7 +184,7 @@
       </div>
       <div v-else class="emptyBox">
         <i class="pi pi-wallet emptyIcon"></i>
-        <p>暂无资金流水，先入金开始交易吧</p>
+        <p>{{ $t('stocks.market.account.empty') }}</p>
       </div>
     </section>
 
@@ -189,6 +200,7 @@
 <script>
 import axios from 'axios'
 import { formatCoin, formatTime } from '@/pages/wallet/shared'
+import { localeTag } from '@/i18n'
 import { GetApi, GetToken } from '@/utils'
 import CashTransferDialog from './CashTransferDialog.vue'
 import {
@@ -224,7 +236,7 @@ export default {
       accountTx: [],
       transferOpen: false,
       refreshing: false,
-      lastUpdated: '',
+      lastUpdated: null,
       timer: null,
     }
   },
@@ -233,6 +245,14 @@ export default {
       const map = {}
       for (const p of this.portfolio.positions || []) map[p.stock_id] = p
       return map
+    },
+    lastUpdatedText() {
+      if (!this.lastUpdated) return ''
+      return this.$t('stocks.common.updatedAt', {
+        time: this.lastUpdated.toLocaleTimeString(localeTag.value, {
+          hour12: false,
+        }),
+      })
     },
   },
   mounted() {
@@ -266,8 +286,14 @@ export default {
         if (this.logined) {
           const [pfRes, tradeRes, accountTxRes] = await Promise.all([
             axios.get(GetApi('/stock-market/portfolio'), { headers }),
-            axios.get(GetApi('/stock-market/trades'), { headers, params: { limit: 8 } }),
-            axios.get(GetApi('/stock-market/account/tx'), { headers, params: { limit: 8 } }),
+            axios.get(GetApi('/stock-market/trades'), {
+              headers,
+              params: { limit: 8 },
+            }),
+            axios.get(GetApi('/stock-market/account/tx'), {
+              headers,
+              params: { limit: 8 },
+            }),
           ])
           this.portfolio = { ...this.portfolio, ...pfRes.data }
           this.portfolio.positions = pfRes.data.positions || []
@@ -275,7 +301,7 @@ export default {
           this.accountTx = accountTxRes.data.tx || []
         }
 
-        this.lastUpdated = `更新于 ${new Date().toLocaleTimeString('zh-CN', { hour12: false })}`
+        this.lastUpdated = new Date()
       } catch (err) {
         if (err.response?.status === 401) {
           this.logined = false

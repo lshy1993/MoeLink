@@ -1,0 +1,65 @@
+{
+  "common": {
+    "backToShop": "← 萌購に戻る",
+    "backToShopPlain": "萌購に戻る",
+    "free": "無料",
+    "stockPlenty": "在庫あり",
+    "soldOut": "売り切れ",
+    "stockLeft": "残り {n} 点",
+    "sold": "販売数 {n}"
+  },
+  "list": {
+    "title": "萌購",
+    "subtitle": "萌購の商品やグループ購入の商品を見て、MoeCoin でお気に入りを手に入れよう",
+    "publishGroup": "グループ購入商品を出品",
+    "searchPlaceholder": "商品名または説明を検索",
+    "search": "検索",
+    "clear": "クリア",
+    "groupBadge": "グループ購入商品",
+    "perPerson": "MoeCoin / 人",
+    "groupTotal": "グループ購入の合計価格 {price} MoeCoin",
+    "members": "{current}/{target} 人",
+    "deadlineTooltip": "締切：{time}",
+    "emptySearch": "該当する商品が見つかりません",
+    "emptyShelf": "棚は空っぽです。商品を準備中です",
+    "prev": "前のページ",
+    "next": "次のページ",
+    "pageInfo": "{page} / {pages} ページ · 全 {total} 件",
+    "groupPriceSuccessful": "現在の単独購入価格",
+    "groupPricePrepaid": "現在の前払い購入価格",
+    "groupStatus": {
+      "pendingReview": "審査待ち",
+      "successful": "成立済み",
+      "ended": "グループ購入は終了しました"
+    },
+    "deadline": {
+      "soon": "まもなく締切",
+      "minutes": "{n}分後",
+      "hours": "{n}時間後",
+      "days": "{n}日後"
+    }
+  },
+  "detail": {
+    "buyNow": "今すぐ購入",
+    "loginToBuy": "ログインすると購入できます",
+    "cannotBuy": "この商品は現在購入できません（売り切れまたは販売終了）",
+    "sectionTitle": "商品詳細",
+    "perItem": "{price} MoeCoin / 点",
+    "dialogTitle": "購入の確認 🛒",
+    "quantity": "数量",
+    "paymentMethod": "支払い方法",
+    "contact": "連絡先 / メッセージ",
+    "contactPlaceholder": "お届け先または連絡先（デジタル商品は空欄で可）",
+    "total": "合計 {amount} MoeCoin",
+    "balance": "（残高 {balance}）",
+    "cancel": "キャンセル",
+    "confirmPay": "支払いを確定",
+    "notFound": "商品が存在しないか、販売を終了しました",
+    "comingSoon": "{label}（近日対応予定）",
+    "moecoinPay": "MoeCoin 残高で支払い",
+    "loginFirst": "先にログインしてください",
+    "buySuccess": "購入しました",
+    "buySuccessDetail": "注文 {orderNo} の {total} MoeCoin を支払いました",
+    "buyFailed": "購入に失敗しました"
+  }
+}

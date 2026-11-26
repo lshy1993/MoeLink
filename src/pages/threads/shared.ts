@@ -1,6 +1,7 @@
 // 讨论区共享常量与展示工具
 import axios from 'axios'
 import { ref } from 'vue'
+import { localeTag, t as i18nT } from '@/i18n'
 import { GetApi } from '@/utils'
 
 export interface ThreadCategoryItem {
@@ -13,10 +14,34 @@ export interface ThreadCategoryItem {
 
 // 分区由后台维护；接口返回前先用内置默认值占位，避免首屏空白
 const DEFAULT_CATEGORIES: ThreadCategoryItem[] = [
-  { value: 'general', label: '综合', severity: 'secondary', description: '', active: true },
-  { value: 'qa', label: '求物', severity: 'info', description: '', active: true },
-  { value: 'share', label: '分享', severity: 'success', description: '', active: true },
-  { value: 'news', label: '公告', severity: 'warn', description: '', active: true },
+  {
+    value: 'general',
+    label: '综合',
+    severity: 'secondary',
+    description: '',
+    active: true,
+  },
+  {
+    value: 'qa',
+    label: '求物',
+    severity: 'info',
+    description: '',
+    active: true,
+  },
+  {
+    value: 'share',
+    label: '分享',
+    severity: 'success',
+    description: '',
+    active: true,
+  },
+  {
+    value: 'news',
+    label: '公告',
+    severity: 'warn',
+    description: '',
+    active: true,
+  },
 ]
 
 export const threadCategories = ref<ThreadCategoryItem[]>(DEFAULT_CATEGORIES)
@@ -70,9 +95,12 @@ export function formatTime(raw: string | null | undefined): string {
   const hour = 60 * minute
   const day = 24 * hour
 
-  if (diff < minute) return '刚刚'
-  if (diff < hour) return `${Math.floor(diff / minute)} 分钟前`
-  if (diff < day) return `${Math.floor(diff / hour)} 小时前`
-  if (diff < 7 * day) return `${Math.floor(diff / day)} 天前`
-  return new Date(raw).toLocaleDateString('zh-CN')
+  if (diff < minute) return i18nT('threads.time.justNow')
+  if (diff < hour)
+    return i18nT('threads.time.minutesAgo', { n: Math.floor(diff / minute) })
+  if (diff < day)
+    return i18nT('threads.time.hoursAgo', { n: Math.floor(diff / hour) })
+  if (diff < 7 * day)
+    return i18nT('threads.time.daysAgo', { n: Math.floor(diff / day) })
+  return new Date(raw).toLocaleDateString(localeTag.value)
 }

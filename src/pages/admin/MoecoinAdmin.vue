@@ -4,54 +4,54 @@
     <div class="statCards" v-if="stats">
       <div class="statCard">
         <div class="num">{{ formatCoin(stats.total_supply) }}</div>
-        <div class="label">MoeCoin 总发行量</div>
+        <div class="label">{{ $t('moecoinAdmin.stats.totalSupply') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ stats.wallets }}</div>
-        <div class="label">钱包数</div>
+        <div class="label">{{ $t('moecoinAdmin.stats.wallets') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ stats.checkins_today }}</div>
-        <div class="label">今日签到</div>
+        <div class="label">{{ $t('moecoinAdmin.stats.checkinsToday') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ formatCoin(stats.tips_today) }}</div>
-        <div class="label">今日打赏额</div>
+        <div class="label">{{ $t('moecoinAdmin.stats.tipsToday') }}</div>
       </div>
       <div class="statCard">
         <div class="num">{{ formatCoin(stats.transfers_today) }}</div>
-        <div class="label">今日转账额</div>
+        <div class="label">{{ $t('moecoinAdmin.stats.transfersToday') }}</div>
       </div>
     </div>
 
     <div class="panes">
       <!-- 参数设置 -->
       <div class="card settingsCard">
-        <h2>签到与限额参数</h2>
+        <h2>{{ $t('moecoinAdmin.settings.title') }}</h2>
         <div class="settingRow" v-for="s in settingDefs" :key="s.key">
-          <label :for="s.key">{{ s.label }}</label>
+          <label :for="s.key">{{ $t(`moecoinAdmin.settings.fields.${s.key}`) }}</label>
           <InputNumber :inputId="s.key" v-model="settingsForm[s.key]" :min="s.min" :max="s.max"
             :useGrouping="false" />
         </div>
         <div class="settingHint">{{ settingsHint }}</div>
-        <Button label="保存参数" icon="pi pi-save" :loading="savingSettings" @click="saveSettings" />
+        <Button :label="$t('moecoinAdmin.settings.save')" icon="pi pi-save" :loading="savingSettings" @click="saveSettings" />
       </div>
 
       <!-- 发放/扣减 -->
       <div class="card grantCard">
-        <h2>发放 / 扣减 MoeCoin</h2>
-        <p class="cardDesc">管理员操作不受任何限额约束；金额为负数即扣减（余额不足会失败）。</p>
+        <h2>{{ $t('moecoinAdmin.grant.title') }}</h2>
+        <p class="cardDesc">{{ $t('moecoinAdmin.grant.desc') }}</p>
         <div class="settingRow">
-          <label for="grantUid">目标用户 UID</label>
+          <label for="grantUid">{{ $t('moecoinAdmin.grant.targetUid') }}</label>
           <InputNumber inputId="grantUid" v-model="grantForm.to_uid" :useGrouping="false" placeholder="UID" />
         </div>
         <div class="settingRow">
-          <label for="grantAmount">金额（可负）</label>
+          <label for="grantAmount">{{ $t('moecoinAdmin.grant.amount') }}</label>
           <InputNumber inputId="grantAmount" v-model="grantForm.amount" :useGrouping="false" />
         </div>
         <div class="settingRow">
-          <label for="grantNote">备注</label>
-          <InputText inputId="grantNote" v-model="grantForm.note" maxlength="200" placeholder="操作原因（可选）" />
+          <label for="grantNote">{{ $t('moecoinAdmin.grant.note') }}</label>
+          <InputText inputId="grantNote" v-model="grantForm.note" maxlength="200" :placeholder="$t('moecoinAdmin.grant.notePlaceholder')" />
         </div>
         <Button :label="grantLabel" icon="pi pi-plus-circle" :loading="granting"
           :disabled="!grantForm.to_uid || !grantForm.amount" @click="doGrant" />
@@ -60,33 +60,33 @@
 
     <!-- 最近流水 -->
     <div class="card txCard">
-      <h2>最近流水（全部用户）</h2>
+      <h2>{{ $t('moecoinAdmin.tx.title') }}</h2>
       <DataTable :value="tx" :loading="loadingTx" dataKey="id">
-        <Column header="时间" style="width: 110px">
+        <Column :header="$t('moecoinAdmin.tx.time')" style="width: 110px">
           <template #body="{ data }">{{ formatTime(data.created_at) }}</template>
         </Column>
-        <Column header="用户" style="width: 80px">
+        <Column :header="$t('moecoinAdmin.tx.user')" style="width: 80px">
           <template #body="{ data }">UID {{ data.user_uid }}</template>
         </Column>
-        <Column header="类型" style="width: 110px">
+        <Column :header="$t('moecoinAdmin.tx.type')" style="width: 110px">
           <template #body="{ data }">
             <Tag :value="txMeta(data.type).label" :severity="txMeta(data.type).severity" />
           </template>
         </Column>
-        <Column header="金额" style="width: 90px">
+        <Column :header="$t('moecoinAdmin.tx.amount')" style="width: 90px">
           <template #body="{ data }">
             <b :class="data.amount >= 0 ? 'in' : 'out'">
               {{ data.amount >= 0 ? '+' : '' }}{{ formatCoin(data.amount) }}
             </b>
           </template>
         </Column>
-        <Column header="余额" style="width: 90px">
+        <Column :header="$t('moecoinAdmin.tx.balance')" style="width: 90px">
           <template #body="{ data }">{{ formatCoin(data.balance_after) }}</template>
         </Column>
-        <Column header="对方" style="width: 80px">
+        <Column :header="$t('moecoinAdmin.tx.counterparty')" style="width: 80px">
           <template #body="{ data }">{{ data.counterparty_uid ? 'UID ' + data.counterparty_uid : '—' }}</template>
         </Column>
-        <Column header="备注" style="min-width: 160px">
+        <Column :header="$t('moecoinAdmin.tx.note')" style="min-width: 160px">
           <template #body="{ data }">{{ data.note || '—' }}</template>
         </Column>
       </DataTable>
@@ -127,40 +127,15 @@ export default {
         initial_bonus: 50,
       },
       settingDefs: [
-        {
-          key: 'checkin_base_reward',
-          label: '签到基础奖励',
-          min: 0,
-          max: 100000,
-        },
-        {
-          key: 'checkin_streak_bonus',
-          label: '连击每天额外奖励',
-          min: 0,
-          max: 100000,
-        },
-        {
-          key: 'checkin_streak_cap',
-          label: '连击加成封顶天数',
-          min: 0,
-          max: 365,
-        },
-        {
-          key: 'transfer_daily_limit',
-          label: '每日转出上限（0=不限）',
-          min: 0,
-          max: 10000000,
-        },
-        {
-          key: 'transfer_monthly_limit',
-          label: '每月转出上限（0=不限）',
-          min: 0,
-          max: 100000000,
-        },
-        { key: 'transfer_min', label: '单笔转账最小值', min: 1, max: 1000000 },
-        { key: 'tip_min', label: '单次打赏最小值', min: 1, max: 1000000 },
-        { key: 'bounty_min', label: '悬赏发帖下限', min: 0, max: 1000000 },
-        { key: 'initial_bonus', label: '新用户钱包礼包', min: 0, max: 1000000 },
+        { key: 'checkin_base_reward', min: 0, max: 100000 },
+        { key: 'checkin_streak_bonus', min: 0, max: 100000 },
+        { key: 'checkin_streak_cap', min: 0, max: 365 },
+        { key: 'transfer_daily_limit', min: 0, max: 10000000 },
+        { key: 'transfer_monthly_limit', min: 0, max: 100000000 },
+        { key: 'transfer_min', min: 1, max: 1000000 },
+        { key: 'tip_min', min: 1, max: 1000000 },
+        { key: 'bounty_min', min: 0, max: 1000000 },
+        { key: 'initial_bonus', min: 0, max: 1000000 },
       ],
       grantForm: {
         to_uid: null,
@@ -176,8 +151,10 @@ export default {
   computed: {
     grantLabel() {
       const amt = Number(this.grantForm.amount)
-      if (!amt) return '确认操作'
-      return amt > 0 ? '确认发放' : '确认扣减'
+      if (!amt) return this.$t('moecoinAdmin.grant.confirm')
+      return amt > 0
+        ? this.$t('moecoinAdmin.grant.confirmGrant')
+        : this.$t('moecoinAdmin.grant.confirmDeduct')
     },
     settingsHint() {
       const f = this.settingsForm
@@ -185,7 +162,12 @@ export default {
         Number(f.checkin_base_reward) +
         Math.min(Number(f.checkin_streak_cap), 999) *
           Number(f.checkin_streak_bonus)
-      return `当前签到最大单日收益约 ${maxReward} MoeCoin；普通用户每日最多转出 ${f.transfer_daily_limit || '不限'}、每月 ${f.transfer_monthly_limit || '不限'}（管理员不受限）。`
+      const unlimited = this.$t('moecoinAdmin.settings.unlimited')
+      return this.$t('moecoinAdmin.settings.hint', {
+        maxReward,
+        daily: f.transfer_daily_limit || unlimited,
+        monthly: f.transfer_monthly_limit || unlimited,
+      })
     },
   },
   mounted() {
@@ -215,8 +197,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '参数加载失败',
+          summary: this.$t('moecoinAdmin.toast.loadFailed'),
+          detail: this.$t('moecoinAdmin.toast.settingsLoadFailed'),
           life: 3000,
         })
       }
@@ -242,8 +224,8 @@ export default {
       } catch (_err) {
         this.toast.add({
           severity: 'error',
-          summary: '加载失败',
-          detail: '流水加载失败',
+          summary: this.$t('moecoinAdmin.toast.loadFailed'),
+          detail: this.$t('moecoinAdmin.toast.txLoadFailed'),
           life: 3000,
         })
       }
@@ -259,7 +241,7 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: '参数已保存',
+          summary: this.$t('moecoinAdmin.toast.settingsSaved'),
           life: 2000,
         })
         if (res.data.settings) {
@@ -269,10 +251,11 @@ export default {
           }
         }
       } catch (err) {
-        const msg = err.response?.data?.error || '保存失败'
+        const msg =
+          err.response?.data?.error || this.$t('moecoinAdmin.toast.saveFailed')
         this.toast.add({
           severity: 'error',
-          summary: '保存失败',
+          summary: this.$t('moecoinAdmin.toast.saveFailed'),
           detail: msg,
           life: 3000,
         })
@@ -293,18 +276,23 @@ export default {
         )
         this.toast.add({
           severity: 'success',
-          summary: `操作成功`,
-          detail: `UID ${res.data.to_uid} 余额现为 ${res.data.balance} MoeCoin`,
+          summary: this.$t('moecoinAdmin.toast.grantSuccess'),
+          detail: this.$t('moecoinAdmin.toast.grantDetail', {
+            uid: res.data.to_uid,
+            balance: res.data.balance,
+          }),
           life: 3000,
         })
         this.grantForm = { to_uid: null, amount: null, note: '' }
         this.loadStats()
         this.loadTx()
       } catch (err) {
-        const msg = err.response?.data?.error || '操作失败'
+        const msg =
+          err.response?.data?.error ||
+          this.$t('moecoinAdmin.toast.actionFailed')
         this.toast.add({
           severity: 'error',
-          summary: '操作失败',
+          summary: this.$t('moecoinAdmin.toast.actionFailed'),
           detail: msg,
           life: 3000,
         })

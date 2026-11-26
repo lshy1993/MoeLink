@@ -1,0 +1,15 @@
+{
+  "title": "MoeLink 管理",
+  "menu": {
+    "users": "用户一览",
+    "blog": "博客管理",
+    "miao": "小屋管理",
+    "threads": "讨论区管理",
+    "cos": "Cos 抓取源",
+    "moecoin": "MoeCoin 管理",
+    "shop": "EC 管理",
+    "groupBuys": "拼团审核",
+    "announcements": "全局公告"
+  },
+  "exitAdminMode": "退出管理模式"
+}

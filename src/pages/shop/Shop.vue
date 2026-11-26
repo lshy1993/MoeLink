@@ -2,12 +2,12 @@
   <div class="shopPage">
     <header class="pageHead">
       <div>
-        <h1>萌购 <small class="enName">MoeBuy</small></h1>
-        <p>浏览萌购商品与拼团商品，用 MoeCoin 购买心仪好物</p>
+        <h1>{{ $t('shop.list.title') }} <small class="enName">MoeBuy</small></h1>
+        <p>{{ $t('shop.list.subtitle') }}</p>
       </div>
       <div class="headActions">
         <router-link v-if="logined" class="myOrdersLink publishLink" to="/shop/groups/new">
-          <i class="pi pi-plus"></i>发布拼团商品
+          <i class="pi pi-plus"></i>{{ $t('shop.list.publishGroup') }}
         </router-link>
       </div>
     </header>
@@ -15,10 +15,10 @@
     <form class="searchBar" @submit.prevent="searchProducts">
       <label class="searchInput">
         <i class="pi pi-search"></i>
-        <input v-model="searchInput" type="search" maxlength="100" placeholder="搜索商品名称或介绍">
+        <input v-model="searchInput" type="search" maxlength="100" :placeholder="$t('shop.list.searchPlaceholder')">
       </label>
-      <Button type="submit" label="搜索" icon="pi pi-search" :loading="loading" />
-      <Button v-if="search" label="清除" severity="secondary" outlined @click="clearSearch" />
+      <Button type="submit" :label="$t('shop.list.search')" icon="pi pi-search" :loading="loading" />
+      <Button v-if="search" :label="$t('shop.list.clear')" severity="secondary" outlined @click="clearSearch" />
     </form>
 
     <div v-if="products.length" class="productGrid">
@@ -32,13 +32,13 @@
         <div class="productCover">
           <img v-if="p.image_url" :src="p.image_url" :alt="p.title">
           <span v-else class="productEmoji">{{ p.emoji || '🛍️' }}</span>
-          <span v-if="p.item_type === 'group_buy'" class="typeBadge">拼团商品</span>
+          <span v-if="p.item_type === 'group_buy'" class="typeBadge">{{ $t('shop.list.groupBadge') }}</span>
         </div>
         <h2 class="productTitle">{{ p.title }}</h2>
         <div v-if="p.item_type === 'group_buy'" class="groupPrice">
           <span class="groupPriceLabel">{{ groupPriceLabel(p) }}</span>
-          <strong>{{ formatCoin(groupPrice(p)) }} <small>MoeCoin / 人</small></strong>
-          <span class="groupTotal">拼团总价 {{ formatCoin(p.price_moecoin) }} MoeCoin</span>
+          <strong>{{ formatCoin(groupPrice(p)) }} <small>{{ $t('shop.list.perPerson') }}</small></strong>
+          <span class="groupTotal">{{ $t('shop.list.groupTotal', { price: formatCoin(p.price_moecoin) }) }}</span>
         </div>
         <div v-if="p.item_type !== 'group_buy'" class="productMeta">
           <span class="priceChip">
@@ -47,27 +47,27 @@
           <span class="stockInfo">{{ stockLabel(p) }}</span>
         </div>
         <div v-if="p.item_type === 'group_buy'" class="groupProgress">
-          <span>{{ p.member_count }}/{{ p.target_count }} 人</span>
+          <span>{{ $t('shop.list.members', { current: p.member_count, target: p.target_count }) }}</span>
           <ProgressBar :value="progress(p)" :showValue="false" />
-          <span v-if="p.status === 'open'" v-tooltip.top="`截止时间：${formatExactDate(p.expires_at)}`" class="groupDeadline">
+          <span v-if="p.status === 'open'" v-tooltip.top="$t('shop.list.deadlineTooltip', { time: formatExactDate(p.expires_at) })" class="groupDeadline">
             <i class="pi pi-clock"></i>{{ relativeDeadline(p.expires_at) }}
           </span>
           <span v-else>{{ groupStatusLabel(p) }}</span>
         </div>
-        <div v-else class="productSold">已售 {{ p.sold }}</div>
+        <div v-else class="productSold">{{ $t('shop.common.sold', { n: p.sold }) }}</div>
       </router-link>
     </div>
 
     <div v-else-if="!loading" class="emptyBox">
       <i class="pi pi-search emptyIcon"></i>
-      <p>{{ search ? '没有找到匹配的商品' : '货架空空如也，商品上架中' }}</p>
+      <p>{{ search ? $t('shop.list.emptySearch') : $t('shop.list.emptyShelf') }}</p>
     </div>
 
     <div v-if="total > pageSize" class="pager">
-      <Button label="上一页" icon="pi pi-chevron-left" severity="secondary" outlined
+      <Button :label="$t('shop.list.prev')" icon="pi pi-chevron-left" severity="secondary" outlined
         :disabled="page === 1 || loading" @click="changePage(page - 1)" />
-      <span>第 {{ page }} / {{ pageCount }} 页 · 共 {{ total }} 件商品</span>
-      <Button label="下一页" icon="pi pi-chevron-right" iconPos="right" severity="secondary" outlined
+      <span>{{ $t('shop.list.pageInfo', { page, pages: pageCount, total }) }}</span>
+      <Button :label="$t('shop.list.next')" icon="pi pi-chevron-right" iconPos="right" severity="secondary" outlined
         :disabled="page >= pageCount || loading" @click="changePage(page + 1)" />
     </div>
   </div>
@@ -78,6 +78,7 @@ import axios from 'axios'
 import Button from 'primevue/button'
 import ProgressBar from 'primevue/progressbar'
 import Tooltip from 'primevue/tooltip'
+import { localeTag } from '@/i18n'
 import { formatCoin } from '@/pages/wallet/shared'
 import { GetApi, GetToken } from '@/utils'
 
@@ -149,7 +150,7 @@ export default {
     },
     priceLabel(product) {
       return product.price_moecoin === 0
-        ? '免费'
+        ? this.$t('shop.common.free')
         : formatCoin(product.price_moecoin)
     },
     groupPrice(product) {
@@ -160,25 +161,28 @@ export default {
     },
     groupPriceLabel(product) {
       return product.status === 'successful'
-        ? '当前单独购入价'
-        : '当前预付购入价'
+        ? this.$t('shop.list.groupPriceSuccessful')
+        : this.$t('shop.list.groupPricePrepaid')
     },
     groupStatusLabel(product) {
-      if (product.status === 'pending_review') return '等待审核'
-      if (product.status === 'successful') return '已成团'
-      return '拼团已结束'
+      if (product.status === 'pending_review')
+        return this.$t('shop.list.groupStatus.pendingReview')
+      if (product.status === 'successful')
+        return this.$t('shop.list.groupStatus.successful')
+      return this.$t('shop.list.groupStatus.ended')
     },
     relativeDeadline(value) {
       const remaining = new Date(value).getTime() - Date.now()
-      if (remaining <= 0) return '即将截止'
+      if (remaining <= 0) return this.$t('shop.list.deadline.soon')
       const minutes = Math.ceil(remaining / 60000)
-      if (minutes < 60) return `${minutes}分钟后`
+      if (minutes < 60)
+        return this.$t('shop.list.deadline.minutes', { n: minutes })
       const hours = Math.ceil(minutes / 60)
-      if (hours < 24) return `${hours}小时后`
-      return `${Math.ceil(hours / 24)}天后`
+      if (hours < 24) return this.$t('shop.list.deadline.hours', { n: hours })
+      return this.$t('shop.list.deadline.days', { n: Math.ceil(hours / 24) })
     },
     formatExactDate(value) {
-      return new Date(value).toLocaleString('zh-CN', { hour12: false })
+      return new Date(value).toLocaleString(localeTag.value, { hour12: false })
     },
     progress(product) {
       return Math.min(
@@ -189,15 +193,15 @@ export default {
       )
     },
     formatDate(value) {
-      return new Date(value).toLocaleString('zh-CN', {
+      return new Date(value).toLocaleString(localeTag.value, {
         dateStyle: 'short',
         timeStyle: 'short',
       })
     },
     stockLabel(p) {
-      if (p.stock === -1) return '库存充足'
-      if (p.stock === 0) return '已售罄'
-      return `剩 ${p.stock} 件`
+      if (p.stock === -1) return this.$t('shop.common.stockPlenty')
+      if (p.stock === 0) return this.$t('shop.common.soldOut')
+      return this.$t('shop.common.stockLeft', { n: p.stock })
     },
   },
 }

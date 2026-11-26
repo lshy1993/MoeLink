@@ -1,21 +1,21 @@
 <template>
   <div class="myGroupsPage">
-    <router-link class="backLink" to="/orders">← 我的订单</router-link>
-    <h1>我的拼团</h1>
+    <router-link class="backLink" to="/orders">{{ $t('groupBuy.mine.back') }}</router-link>
+    <h1>{{ $t('groupBuy.mine.title') }}</h1>
     <div v-if="groups.length" class="groupList">
       <article v-for="group in groups" :key="`${group.id}-${group.purchase_type}`" class="groupCard">
         <div>
           <h2>{{ group.emoji }} {{ group.title }}</h2>
-          <p>{{ group.purchase_type === 'member' ? '拼团成员' : '截止后单独购买' }} · 已支付 {{ formatCoin(group.amount_paid) }} MoeCoin</p>
+          <p>{{ $t('groupBuy.mine.paid', { type: group.purchase_type === 'member' ? $t('groupBuy.mine.member') : $t('groupBuy.mine.lateBuyer'), amount: formatCoin(group.amount_paid) }) }}</p>
           <p v-if="group.purchase_type === 'member' && group.status === 'successful'">
-            实际分摊 {{ formatCoin(group.amount_due) }} · 已退款 {{ formatCoin(group.amount_refunded) }} MoeCoin
+            {{ $t('groupBuy.mine.settled', { due: formatCoin(group.amount_due), refunded: formatCoin(group.amount_refunded) }) }}
           </p>
           <Tag :value="statusLabel(group)" :severity="group.status === 'open' ? 'success' : 'info'" />
         </div>
-        <router-link :to="`/shop/groups/${group.id}`">查看拼团</router-link>
+        <router-link :to="`/shop/groups/${group.id}`">{{ $t('groupBuy.mine.view') }}</router-link>
       </article>
     </div>
-    <p v-else-if="!loading" class="empty">还没有参加或发起拼团。</p>
+    <p v-else-if="!loading" class="empty">{{ $t('groupBuy.mine.empty') }}</p>
   </div>
 </template>
 
@@ -49,17 +49,8 @@ export default {
       }
     },
     statusLabel(group) {
-      return (
-        {
-          pending_review: '审核中',
-          open: '进行中',
-          successful: '已成团',
-          failed: '未成团并退款',
-          cancelled: '已取消并退款',
-          rejected: '审核未通过并退款',
-          refunded: '已退款',
-        }[group.status] || group.status
-      )
+      const key = `groupBuy.mine.status.${group.status}`
+      return this.$te(key) ? this.$t(key) : group.status
     },
   },
 }
