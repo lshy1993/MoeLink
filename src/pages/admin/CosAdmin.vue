@@ -8,7 +8,6 @@
       <div class="headActions">
         <Button :label="t.refresh" icon="pi pi-refresh" text :loading="loading" @click="load" />
         <Button :label="t.add" icon="pi pi-plus" size="small" @click="openEdit()" />
-        <Button :label="t.switchLang" size="small" severity="secondary" outlined @click="toggleLang" />
       </div>
     </header>
 
@@ -123,7 +122,7 @@ import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
 import { onMounted, ref } from 'vue'
 import { api, errorMessage, type RunResult, type Source } from '../cos/cosApi'
-import { t, toggleLang } from '../cos/i18n'
+import { t } from '../cos/i18n'
 
 const EMPTY_FORM = {
   name: '',

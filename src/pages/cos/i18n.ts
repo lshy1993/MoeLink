@@ -1,4 +1,5 @@
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { globalLanguage } from '@/utils/language'
 
 export type Lang = 'zh' | 'ja'
 
@@ -6,7 +7,6 @@ const dict = {
   zh: {
     title: 'Cos 日程',
     subtitle: '日本 Cosplay 活动日程聚合',
-    switchLang: '日本語',
     subscribe: '订阅日历',
     feedUrl: '订阅地址',
     subscribeArea: '订阅范围',
@@ -88,7 +88,6 @@ const dict = {
   ja: {
     title: 'コス日程',
     subtitle: '日本のコスプレイベント日程まとめ',
-    switchLang: '中文',
     subscribe: 'カレンダー購読',
     feedUrl: '購読URL',
     subscribeArea: '購読範囲',
@@ -173,24 +172,8 @@ const dict = {
 
 export type Dict = (typeof dict)['zh']
 
-function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem('cos_lang')
-    if (saved === 'zh' || saved === 'ja') return saved
-  } catch {
-    /* 隐私模式下 localStorage 不可用 */
-  }
-  return navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'zh'
-}
-
-export const lang = ref<Lang>(initialLang())
+// 只有中日两套文案：日语用户用日文，其余语言（含 zh-TW / en）回退到中文
+export const lang = computed<Lang>(() =>
+  globalLanguage.value.toLowerCase().startsWith('ja') ? 'ja' : 'zh',
+)
 export const t = computed<Dict>(() => dict[lang.value] as Dict)
-
-export function toggleLang(): void {
-  lang.value = lang.value === 'zh' ? 'ja' : 'zh'
-  try {
-    localStorage.setItem('cos_lang', lang.value)
-  } catch {
-    /* ignore */
-  }
-}

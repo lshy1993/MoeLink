@@ -5,7 +5,6 @@
         <h1>🎭 {{ t.title }}</h1>
         <p class="muted">{{ t.subtitle }}</p>
       </div>
-      <Button :label="t.switchLang" size="small" severity="secondary" outlined @click="toggleLang" />
     </header>
 
     <section class="panel">
@@ -108,7 +107,7 @@
 import Button from 'primevue/button'
 import { computed, onMounted, ref, watch } from 'vue'
 import { api, type CosEvent, feedBase, feedPath, type Region } from './cosApi'
-import { lang, t, toggleLang } from './i18n'
+import { lang, t } from './i18n'
 
 type Quick = 'upcoming' | 'today' | 'weekend' | 'month' | 'custom'
 const quicks: Quick[] = ['upcoming', 'today', 'weekend', 'month', 'custom']

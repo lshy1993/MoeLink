@@ -45,6 +45,7 @@ import loginBox from '@/components/LoginBox.vue'
 import { userInstance as User } from '@/types/User'
 import { ClearToken, GetApi, GetToken, SaveToken } from '@/utils' // 路径根据你的实际位置调整
 import { endSession, GetAuthBase, syncSession } from '@/utils/auth'
+import { initGlobalLanguage } from '@/utils/language'
 const SEEN_KEY = 'moelink_seen_announcement'
 
 export default {
@@ -81,6 +82,7 @@ export default {
   },
   created() {
     this.debug = process.env.NODE_ENV === 'development'
+    initGlobalLanguage()
     this.checkServer()
   },
   mounted() {
