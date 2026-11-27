@@ -1,6 +1,9 @@
 {
   "title": "Home Blocks",
   "desc": "Change the order of the home page cards and bottom shortcuts, or hide a block for now. Block text and links cannot be edited here.",
+  "preview": "Live preview",
+  "previewHint": "Drag blocks to reorder them. Hidden blocks stay in the list and can be shown again at any time. Cards and shortcuts are sorted independently.",
+  "dragHint": "Drag to reorder",
   "cards": "Home cards",
   "quick": "Bottom shortcuts",
   "shown": "Shown",

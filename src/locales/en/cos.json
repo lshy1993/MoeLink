@@ -41,6 +41,8 @@
   "admin": {
     "title": "Cos Crawl Sources",
     "desc": "Crawl target URLs are stored in the database and can be added, edited or removed at any time without redeploying.",
+    "tabSources": "Crawl sources",
+    "tabEvents": "Crawled events",
     "add": "Add crawl source",
     "edit": "Edit",
     "remove": "Delete",

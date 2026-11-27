@@ -2,15 +2,42 @@
   <div class="cosAdminPage">
     <header class="pageHead">
       <div>
-        <h1>{{ t('cos.admin.title') }}</h1>
-        <p>{{ t('cos.admin.desc') }}</p>
+        <h1>{{ activeTab === 'sources' ? t('cos.admin.title') : t('cos.admin.eventsTitle') }}</h1>
+        <p>{{ activeTab === 'sources' ? t('cos.admin.desc') : t('cos.admin.eventsDesc') }}</p>
       </div>
       <div class="headActions">
-        <Button :label="t('cos.admin.refresh')" icon="pi pi-refresh" text :loading="loading" @click="load" />
-        <Button :label="t('cos.admin.add')" icon="pi pi-plus" size="small" @click="openEdit()" />
+        <template v-if="activeTab === 'sources'">
+          <Button :label="t('cos.admin.refresh')" icon="pi pi-refresh" text :loading="loading" @click="load" />
+          <Button :label="t('cos.admin.add')" icon="pi pi-plus" size="small" @click="openEdit()" />
+        </template>
+        <template v-else>
+          <Button :label="t('cos.admin.refresh')" icon="pi pi-refresh" text :loading="eventLoading" @click="loadEvents(eventOffset)" />
+        </template>
       </div>
     </header>
 
+    <div class="tabs" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'sources'"
+        :class="{ active: activeTab === 'sources' }"
+        @click="activeTab = 'sources'"
+      >
+        {{ t('cos.admin.tabSources') }} <span class="tabCount">{{ sources.length }}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === 'events'"
+        :class="{ active: activeTab === 'events' }"
+        @click="activeTab = 'events'"
+      >
+        {{ t('cos.admin.tabEvents') }} <span class="tabCount">{{ eventTotal }}</span>
+      </button>
+    </div>
+
+    <div v-show="activeTab === 'sources'">
     <p v-if="message" class="notice">{{ message }}</p>
     <div v-if="!loading && !sources.length" class="empty">{{ t('cos.admin.noSources') }}</div>
 
@@ -68,7 +95,9 @@
         </table>
       </div>
     </section>
+    </div>
 
+    <div v-show="activeTab === 'events'">
     <section class="eventsSection">
       <div class="sectionHead">
         <div>
@@ -127,6 +156,7 @@
         <Button icon="pi pi-chevron-right" size="small" text :disabled="eventOffset + eventLimit >= eventTotal" @click="loadEvents(eventOffset + eventLimit)" />
       </div>
     </section>
+    </div>
 
     <div v-if="editing" class="modal" role="dialog" aria-modal="true">
       <form class="modalBody" @submit.prevent="save">
@@ -269,6 +299,7 @@ const EMPTY_FORM = {
 type FormState = typeof EMPTY_FORM
 
 const toast = useToast()
+const activeTab = ref<'sources' | 'events'>('sources')
 const sources = ref<Source[]>([])
 const parserTypes = ref<string[]>(['default'])
 const loading = ref(true)
@@ -278,7 +309,7 @@ const busyId = ref<number | null>(null)
 const editing = ref<{ id: number | null; form: FormState } | null>(null)
 const preview = ref<{ name: string; result: RunResult } | null>(null)
 
-const EVENTS_LIMIT = 50
+const eventLimit = 50
 const EMPTY_EVENT = {
   title: '',
   start_date: '',
@@ -308,7 +339,7 @@ const editingEvent = ref<{ id: number; form: EventForm; source_url: string } | n
 const eventPageText = computed(() => {
   if (!eventTotal.value) return '0 / 0'
   const start = eventOffset.value + 1
-  const end = Math.min(eventOffset.value + EVENTS_LIMIT, eventTotal.value)
+  const end = Math.min(eventOffset.value + eventLimit, eventTotal.value)
   return `${start}–${end} / ${eventTotal.value}`
 })
 
@@ -357,7 +388,7 @@ async function loadEvents(offset = 0) {
   eventMessage.value = ''
   try {
     const params = new URLSearchParams({
-      limit: String(EVENTS_LIMIT),
+      limit: String(eventLimit),
       offset: String(Math.max(0, offset)),
     })
     if (eventQuery.value.trim()) params.set('q', eventQuery.value.trim())
@@ -525,6 +556,11 @@ async function run(s: Source, dryRun: boolean) {
 
 <style lang="scss" scoped>
 .cosAdminPage { width: 100%; max-width: 1150px; }
+.tabs { display: flex; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid #e6e9f5; }
+.tabs button { padding: 9px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #56608a; font: inherit; font-size: 14px; cursor: pointer; }
+.tabs button:hover { color: #2c53c9; }
+.tabs button.active { color: #2c3e77; border-bottom-color: #2c53c9; font-weight: 600; }
+.tabCount { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #eef1fb; color: #56608a; font-size: 11.5px; line-height: 18px; text-align: center; }
 .pageHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
 .headActions { display: flex; gap: 8px; align-items: center; }
 h1 { margin: 0; color: #2c3e77; font-size: 24px; }
@@ -554,7 +590,7 @@ td { padding: 6px 8px; border-top: 1px solid #e6e9f5; vertical-align: top; }
 .grow { flex: 1; }
 input, select, textarea { padding: 8px 10px; border: 1px solid #d9def0; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
 textarea { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
-.eventsSection { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e6e9f5; }
+.eventsSection { margin-top: 0; padding-top: 0; border-top: 0; }
 .sectionHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
 .sectionHead h2 { margin: 0 0 4px; font-size: 18px; color: #2c3e77; }
 .eventFilters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }

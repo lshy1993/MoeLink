@@ -41,6 +41,8 @@
   "admin": {
     "title": "Cos 抓取源管理",
     "desc": "抓取目标 URL 存放在数据库，可随时增删改，无需重新部署。",
+    "tabSources": "抓取源",
+    "tabEvents": "已抓取活动",
     "add": "新增抓取源",
     "edit": "编辑",
     "remove": "删除",
