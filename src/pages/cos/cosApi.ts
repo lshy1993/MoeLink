@@ -28,6 +28,10 @@ export interface CosEvent {
   prefecture?: string
   venue?: string
   source_url?: string
+  status: string
+  manual_override: boolean
+  origin_type?: string
+  source_id?: number
 }
 
 export interface EventsPage {
@@ -35,6 +39,20 @@ export interface EventsPage {
   total: number
   limit: number
   offset: number
+}
+
+export interface EventPatch {
+  title?: string
+  start_date?: string
+  end_date?: string
+  start_time?: string
+  end_time?: string
+  is_all_day?: boolean
+  region?: string
+  prefecture?: string
+  venue?: string
+  status?: string
+  manual_override?: boolean
 }
 
 export interface Source {
@@ -142,5 +160,16 @@ export const api = {
       url: cosApi(`/api/admin/sources/${id}/run`),
       params: dryRun ? { dry_run: true } : undefined,
       timeout: 120_000,
+    }),
+  adminEvents: (params: URLSearchParams) =>
+    adminRequest<EventsPage>({
+      url: cosApi('/api/admin/events'),
+      params,
+    }),
+  updateEvent: (id: number, data: EventPatch) =>
+    adminRequest<CosEvent>({
+      method: 'PATCH',
+      url: cosApi(`/api/admin/events/${id}`),
+      data,
     }),
 }

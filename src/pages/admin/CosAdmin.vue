@@ -69,6 +69,65 @@
       </div>
     </section>
 
+    <section class="eventsSection">
+      <div class="sectionHead">
+        <div>
+          <h2>{{ t('cos.admin.eventsTitle') }}</h2>
+          <p class="meta">{{ t('cos.admin.eventsDesc') }}</p>
+        </div>
+        <div class="eventFilters">
+          <input v-model="eventQuery" :placeholder="t('cos.admin.searchEvents')" @keyup.enter="loadEvents(0)" />
+          <select v-model="eventStatus" @change="loadEvents(0)">
+            <option value="">{{ t('cos.admin.allStatuses') }}</option>
+            <option value="published">{{ t('cos.admin.statusPublished') }}</option>
+            <option value="hidden">{{ t('cos.admin.statusHidden') }}</option>
+            <option value="pending_review">{{ t('cos.admin.statusPendingReview') }}</option>
+            <option value="rejected">{{ t('cos.admin.statusRejected') }}</option>
+          </select>
+          <select v-model.number="eventSource" @change="loadEvents(0)">
+            <option :value="0">{{ t('cos.admin.allSources') }}</option>
+            <option v-for="s in sources" :key="s.id" :value="s.id">{{ s.name }}</option>
+          </select>
+          <Button :label="t('cos.admin.refresh')" icon="pi pi-refresh" text :loading="eventLoading" @click="loadEvents(0)" />
+        </div>
+      </div>
+      <p v-if="eventMessage" class="notice">{{ eventMessage }}</p>
+      <div v-if="!eventLoading && !events.length" class="empty">{{ t('cos.admin.noEvents') }}</div>
+      <div v-else class="scroll">
+        <table class="eventTable">
+          <thead>
+            <tr>
+              <th>{{ t('cos.admin.eventDate') }}</th>
+              <th>{{ t('cos.admin.eventTitle') }}</th>
+              <th>{{ t('cos.admin.venue') }}</th>
+              <th>{{ t('cos.admin.eventStatus') }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="e in events" :key="e.id">
+              <td class="nowrap">
+                {{ e.start_date }}<template v-if="e.end_date !== e.start_date"> → {{ e.end_date }}</template><br />
+                <span class="sub">{{ e.is_all_day ? t('cos.events.allDay') : [e.start_time, e.end_time].filter(Boolean).join('–') }}</span>
+              </td>
+              <td>
+                {{ e.title }}
+                <Tag v-if="e.manual_override" :value="t('cos.admin.locked')" severity="warn" />
+              </td>
+              <td>{{ [e.prefecture, e.venue].filter(Boolean).join(' · ') || '—' }}</td>
+              <td><Tag :value="eventStatusLabel(e.status)" :severity="eventStatusSeverity(e.status)" /></td>
+              <td><Button :label="t('cos.admin.edit')" size="small" text @click="openEvent(e)" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <Button icon="pi pi-chevron-left" size="small" text :disabled="eventOffset === 0" @click="loadEvents(eventOffset - eventLimit)" />
+        <span class="meta">{{ eventPageText }}</span>
+        <Button icon="pi pi-chevron-right" size="small" text :disabled="eventOffset + eventLimit >= eventTotal" @click="loadEvents(eventOffset + eventLimit)" />
+      </div>
+    </section>
+
     <div v-if="editing" class="modal" role="dialog" aria-modal="true">
       <form class="modalBody" @submit.prevent="save">
         <h2>{{ editing.id === null ? t('cos.admin.add') : t('cos.admin.edit') }}</h2>
@@ -113,6 +172,77 @@
         </div>
       </form>
     </div>
+
+    <div v-if="editingEvent" class="modal" role="dialog" aria-modal="true">
+      <form class="modalBody" @submit.prevent="saveEvent">
+        <h2>{{ t('cos.admin.editEvent') }}</h2>
+        <label class="field">
+          <span>{{ t('cos.admin.eventTitle') }}</span>
+          <input v-model="editingEvent.form.title" required maxlength="255" />
+        </label>
+        <div class="row">
+          <label class="field grow">
+            <span>{{ t('cos.admin.startDate') }}</span>
+            <input v-model="editingEvent.form.start_date" type="date" required />
+          </label>
+          <label class="field grow">
+            <span>{{ t('cos.admin.endDate') }}</span>
+            <input v-model="editingEvent.form.end_date" type="date" required />
+          </label>
+        </div>
+        <label class="switch">
+          <input v-model="editingEvent.form.is_all_day" type="checkbox" />
+          <span>{{ t('cos.events.allDay') }}</span>
+        </label>
+        <div v-if="!editingEvent.form.is_all_day" class="row">
+          <label class="field grow">
+            <span>{{ t('cos.admin.startTime') }}</span>
+            <input v-model="editingEvent.form.start_time" type="time" />
+          </label>
+          <label class="field grow">
+            <span>{{ t('cos.admin.endTime') }}</span>
+            <input v-model="editingEvent.form.end_time" type="time" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field grow">
+            <span>{{ t('cos.admin.region') }}</span>
+            <input v-model="editingEvent.form.region" maxlength="32" />
+          </label>
+          <label class="field grow">
+            <span>{{ t('cos.admin.prefecture') }}</span>
+            <input v-model="editingEvent.form.prefecture" maxlength="32" />
+          </label>
+        </div>
+        <label class="field">
+          <span>{{ t('cos.admin.venue') }}</span>
+          <input v-model="editingEvent.form.venue" maxlength="255" />
+        </label>
+        <label class="field">
+          <span>{{ t('cos.admin.eventStatus') }}</span>
+          <select v-model="editingEvent.form.status">
+            <option value="published">{{ t('cos.admin.statusPublished') }}</option>
+            <option value="hidden">{{ t('cos.admin.statusHidden') }}</option>
+            <option value="pending_review">{{ t('cos.admin.statusPendingReview') }}</option>
+            <option value="rejected">{{ t('cos.admin.statusRejected') }}</option>
+          </select>
+        </label>
+        <label class="switch">
+          <input v-model="editingEvent.form.manual_override" type="checkbox" />
+          <span>{{ t('cos.admin.manualOverride') }}</span>
+        </label>
+        <small class="hint">{{ t('cos.admin.manualOverrideHint') }}</small>
+        <p v-if="editingEvent.source_url" class="meta">
+          {{ t('cos.admin.sourceUrl') }}:
+          <a :href="editingEvent.source_url" target="_blank" rel="noopener noreferrer" class="url">{{ editingEvent.source_url }}</a>
+        </p>
+        <p v-if="eventFormError" class="errorText">{{ eventFormError }}</p>
+        <div class="actions">
+          <Button type="submit" :label="t('cos.admin.save')" size="small" />
+          <Button type="button" :label="t('cos.admin.cancel')" size="small" severity="secondary" outlined @click="editingEvent = null" />
+        </div>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -120,10 +250,10 @@
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useToast } from 'primevue/usetoast'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { localeTag } from '@/i18n'
-import { api, errorMessage, type RunResult, type Source } from '../cos/cosApi'
+import { api, errorMessage, type CosEvent, type EventPatch, type RunResult, type Source } from '../cos/cosApi'
 
 const { t } = useI18n()
 
@@ -147,6 +277,54 @@ const formError = ref('')
 const busyId = ref<number | null>(null)
 const editing = ref<{ id: number | null; form: FormState } | null>(null)
 const preview = ref<{ name: string; result: RunResult } | null>(null)
+
+const EVENTS_LIMIT = 50
+const EMPTY_EVENT = {
+  title: '',
+  start_date: '',
+  end_date: '',
+  is_all_day: true,
+  start_time: '',
+  end_time: '',
+  region: '',
+  prefecture: '',
+  venue: '',
+  status: 'published',
+  manual_override: true,
+}
+type EventForm = typeof EMPTY_EVENT
+
+const events = ref<CosEvent[]>([])
+const eventTotal = ref(0)
+const eventOffset = ref(0)
+const eventLoading = ref(false)
+const eventQuery = ref('')
+const eventStatus = ref('')
+const eventSource = ref(0)
+const eventMessage = ref('')
+const eventFormError = ref('')
+const editingEvent = ref<{ id: number; form: EventForm; source_url: string } | null>(null)
+
+const eventPageText = computed(() => {
+  if (!eventTotal.value) return '0 / 0'
+  const start = eventOffset.value + 1
+  const end = Math.min(eventOffset.value + EVENTS_LIMIT, eventTotal.value)
+  return `${start}–${end} / ${eventTotal.value}`
+})
+
+type TagSeverity = 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast'
+const eventStatusLabel = (s: string) =>
+  s === 'published'
+    ? t('cos.admin.statusPublished')
+    : s === 'hidden'
+      ? t('cos.admin.statusHidden')
+      : s === 'pending_review'
+        ? t('cos.admin.statusPendingReview')
+        : s === 'rejected'
+          ? t('cos.admin.statusRejected')
+          : s || '—'
+const eventStatusSeverity = (s: string): TagSeverity =>
+  s === 'published' ? 'success' : s === 'hidden' ? 'secondary' : s === 'pending_review' ? 'warn' : 'danger'
 
 const statusLabel = (s: string) =>
   s === 'success' || s === 'failed' || s === 'partial'
@@ -174,7 +352,83 @@ async function load() {
   }
 }
 
-onMounted(load)
+async function loadEvents(offset = 0) {
+  eventLoading.value = true
+  eventMessage.value = ''
+  try {
+    const params = new URLSearchParams({
+      limit: String(EVENTS_LIMIT),
+      offset: String(Math.max(0, offset)),
+    })
+    if (eventQuery.value.trim()) params.set('q', eventQuery.value.trim())
+    if (eventStatus.value) params.set('status', eventStatus.value)
+    if (eventSource.value) params.set('source_id', String(eventSource.value))
+    const res = await api.adminEvents(params)
+    events.value = res.items
+    eventTotal.value = res.total
+    eventOffset.value = res.offset
+  } catch (err) {
+    eventMessage.value = errorMessage(err)
+  } finally {
+    eventLoading.value = false
+  }
+}
+
+function openEvent(e: CosEvent) {
+  eventFormError.value = ''
+  editingEvent.value = {
+    id: e.id,
+    source_url: e.source_url ?? '',
+    form: {
+      title: e.title,
+      start_date: e.start_date,
+      end_date: e.end_date,
+      is_all_day: e.is_all_day,
+      start_time: e.start_time ?? '',
+      end_time: e.end_time ?? '',
+      region: e.region ?? '',
+      prefecture: e.prefecture ?? '',
+      venue: e.venue ?? '',
+      status: e.status,
+      manual_override: e.manual_override,
+    },
+  }
+}
+
+async function saveEvent() {
+  if (!editingEvent.value) return
+  const { id, form } = editingEvent.value
+  if (form.end_date < form.start_date) {
+    eventFormError.value = t('cos.admin.invalidDateRange')
+    return
+  }
+  const body: EventPatch = {
+    title: form.title,
+    start_date: form.start_date,
+    end_date: form.end_date,
+    is_all_day: form.is_all_day,
+    start_time: form.is_all_day ? '' : form.start_time,
+    end_time: form.is_all_day ? '' : form.end_time,
+    region: form.region,
+    prefecture: form.prefecture,
+    venue: form.venue,
+    status: form.status,
+    manual_override: form.manual_override,
+  }
+  try {
+    await api.updateEvent(id, body)
+    editingEvent.value = null
+    toast.add({ severity: 'success', summary: t('cos.admin.saved'), life: 2500 })
+    await loadEvents(eventOffset.value)
+  } catch (err) {
+    eventFormError.value = errorMessage(err)
+  }
+}
+
+onMounted(() => {
+  load()
+  loadEvents(0)
+})
 
 function openEdit(s?: Source) {
   formError.value = ''
@@ -300,4 +554,14 @@ td { padding: 6px 8px; border-top: 1px solid #e6e9f5; vertical-align: top; }
 .grow { flex: 1; }
 input, select, textarea { padding: 8px 10px; border: 1px solid #d9def0; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
 textarea { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+.eventsSection { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e6e9f5; }
+.sectionHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.sectionHead h2 { margin: 0 0 4px; font-size: 18px; color: #2c3e77; }
+.eventFilters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.eventFilters input { min-width: 180px; }
+.eventTable th { padding: 6px 8px; border-bottom: 1px solid #e6e9f5; text-align: left; color: #56608a; font-weight: 600; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.sub { color: #8791b5; font-size: 11.5px; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+.hint { display: block; margin: -2px 0 10px; color: #8791b5; font-size: 12px; }
 </style>
