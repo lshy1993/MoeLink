@@ -7,6 +7,7 @@ import App from './App.vue'
 import { currentLang, i18n } from './i18n'
 import { PRIME_LOCALES } from './i18n/primevue'
 import router from './router'
+import { initSentry } from './sentry'
 import 'primeicons/primeicons.css'
 
 import axios from 'axios'
@@ -58,9 +59,11 @@ axios.interceptors.response.use(undefined, async (error) => {
 })
 
 async function bootstrap() {
-  await initAuth()
-
   const app = createApp(App)
+  // 尽早初始化，让登录初始化阶段的异常也能上报；DSN 为空时是 no-op。
+  initSentry(app)
+
+  await initAuth()
 
   app.use(router)
   app.use(i18n)
