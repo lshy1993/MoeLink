@@ -6,7 +6,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, markRaw } from 'vue';
 import * as TWEEN from '@tweenjs/tween.js';
 
 export default defineComponent({
@@ -14,7 +14,9 @@ export default defineComponent({
     data() {
         return {
             number: 0,
-            tweenedNumber: 0
+            tweenedNumber: 0,
+            // tween.js 25 不再自动把 tween 加到全局 Group，需要显式 Group
+            tweenGroup: markRaw(new TWEEN.Group())
         }
     },
     methods: {
@@ -31,10 +33,10 @@ export default defineComponent({
         number(newValue: number) {
             const animate = () => {
                 requestAnimationFrame(animate);
-                TWEEN.update();
+                this.tweenGroup.update();
             };
 
-            new TWEEN.Tween({ x: 0 })
+            new TWEEN.Tween({ x: 0 }, this.tweenGroup)
                 .to({ x: 200 }, 1000)
                 .onUpdate((object: { x: number }) => {
                     console.log(object.x);

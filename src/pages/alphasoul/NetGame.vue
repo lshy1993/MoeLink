@@ -237,6 +237,7 @@ import GameAssist from '@/components/alphasoul/GameAssist.vue';
 import FanTool from '@/utils/alphasoul/fan.js';
 import { GetWebSocketUrl } from '@/utils/index.ts';
 import { Howl } from 'howler';
+import { markRaw } from 'vue';
 import * as TWEEN from '@tweenjs/tween.js';
 import async from 'async';
 
@@ -267,6 +268,8 @@ export default {
       tweenedScore: [0, 0, 0, 0],
       fenpei: [0, 0, 0, 0],
       tweenedFenpei: [0, 0, 0, 0],
+      // tween.js 25 不再自动把 tween 加到全局 Group，需要显式 Group
+      tweenGroup: markRaw(new TWEEN.Group()),
       humsg: {},
       huList: [],
       huPos: 0,
@@ -306,10 +309,10 @@ export default {
 
       function animate() {
         requestAnimationFrame(animate);
-        TWEEN.update();
+        vm.tweenGroup.update();
       }
 
-      new TWEEN.Tween(this.tweenedScore)
+      new TWEEN.Tween(this.tweenedScore, this.tweenGroup)
         .to(newValue, 1000)
         .onUpdate(function (obj) {
           vm.tweenedScore = [
@@ -328,10 +331,10 @@ export default {
 
       function animate() {
         requestAnimationFrame(animate);
-        TWEEN.update();
+        vm.tweenGroup.update();
       }
 
-      new TWEEN.Tween(this.tweenedFenpei)
+      new TWEEN.Tween(this.tweenedFenpei, this.tweenGroup)
         .to(newValue, 1000)
         .onUpdate(function (obj) {
           vm.tweenedFenpei = [
