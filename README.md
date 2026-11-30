@@ -25,24 +25,26 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
 
+This project uses [Bun](https://bun.sh/) as its package manager and lockfile format.
+
 ```sh
-npm install
+bun install
 ```
 
 ### Compile and Hot-Reload for Development
 
 ```sh
-npm run dev
+bun run dev
 ```
 
 ### Type-Check, Compile and Minify for Production
 
 ```sh
-npm run build
+bun run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint with [Biome](https://biomejs.dev/)
 
 ```sh
-npm run lint
+bun run check
 ```
